@@ -14,7 +14,7 @@ import mc.mod.meknt.tile.CombustionChamber;
 import mc.mod.meknt.tile.Compressor;
 import mc.mod.meknt.tile.GasElectrolyzer;
 import mc.mod.meknt.tile.IrradiationAssembly;
-import mc.mod.meknt.tile.RTGBlock;
+import mc.mod.meknt.tile.RTGTile;
 import mc.mod.meknt.tile.icf.ICFCasing;
 import mc.mod.meknt.tile.icf.ICFCtrl;
 import mc.mod.meknt.tile.icf.ICFFocusMatrix;
@@ -56,7 +56,7 @@ public final class MekNTBlock {
         public static final Map<IResource, BlockRegistryObject<?, ?>> RES_BLOCKS = new LinkedHashMap<>();
 
         @SuppressWarnings("null")
-        public static final BlockRegistryObject<BlockTileModel<RTGBlock, Generator<RTGBlock>>, ItemBlockTooltip<BlockTileModel<RTGBlock, Generator<RTGBlock>>>> RTG = REG
+        public static final BlockRegistryObject<BlockTileModel<RTGTile, Generator<RTGTile>>, ItemBlockTooltip<BlockTileModel<RTGTile, Generator<RTGTile>>>> RTG = REG
                         .registerDetails("rtg",
                                         () -> new BlockTileModel<>(NTBlockDef.RTG,
                                                         properties -> properties.mapColor(MapColor.METAL)))

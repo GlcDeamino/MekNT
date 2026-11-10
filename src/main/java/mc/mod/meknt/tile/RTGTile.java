@@ -37,7 +37,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
-public class RTGBlock extends Generator {
+public class RTGTile extends Generator {
 
     @SuppressWarnings("removal")
     public static final Predicate<ChemicalStack> HAS_RAD = chemical -> {
@@ -64,7 +64,7 @@ public class RTGBlock extends Generator {
     private long lastProcessTick;
     private int processTicks;
 
-    public RTGBlock(BlockPos pos, BlockState state) {
+    public RTGTile(BlockPos pos, BlockState state) {
         super(MekNTBlock.RTG, pos, state, () -> (long)(MekNTCfg.COMMON.RTG_GEN_FACTOR.get() * 16000));
         delaySupplier = NO_DELAY;
     }

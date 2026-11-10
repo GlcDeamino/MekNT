@@ -12,7 +12,7 @@ import mc.mod.meknt.tile.CombustionChamber;
 import mc.mod.meknt.tile.Compressor;
 import mc.mod.meknt.tile.GasElectrolyzer;
 import mc.mod.meknt.tile.IrradiationAssembly;
-import mc.mod.meknt.tile.RTGBlock;
+import mc.mod.meknt.tile.RTGTile;
 import mc.mod.meknt.tile.msr.MSRCasing;
 import mc.mod.meknt.tile.msr.MSRLogicAdapter;
 import mc.mod.meknt.tile.msr.MSRPort;
@@ -51,7 +51,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  * MekNTBlock
  */
 public class NTBlockDef {
-        public static final Generator<RTGBlock> RTG = GeneratorBuilder
+        public static final Generator<RTGTile> RTG = GeneratorBuilder
                         .createGenerator(() -> MekNTTile.RTG, MekNTLang.DESC_RTG)
                         .withGui(() -> MekNTContainer.RTG, MekNTLang.RTG).withEnergyConfig(new LongSupplier() {
                                 public long getAsLong() {

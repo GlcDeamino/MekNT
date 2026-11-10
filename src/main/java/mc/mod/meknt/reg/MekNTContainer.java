@@ -5,7 +5,7 @@ import mc.mod.meknt.tile.ArcFurnace;
 import mc.mod.meknt.tile.CombustionChamber;
 import mc.mod.meknt.tile.Compressor;
 import mc.mod.meknt.tile.GasElectrolyzer;
-import mc.mod.meknt.tile.RTGBlock;
+import mc.mod.meknt.tile.RTGTile;
 import mc.mod.meknt.tile.msr.MSRCasing;
 import mc.mod.meknt.tile.msr.MSRLogicAdapter;
 import mc.mod.meknt.tile.pwr.PWRCasing;
@@ -21,8 +21,8 @@ public class MekNTContainer {
     public static final ContainerTypeDeferredRegister REG = new ContainerTypeDeferredRegister(MekNT.MODID);
 
 
-    public static final ContainerTypeRegistryObject<MekanismTileContainer<RTGBlock>> RTG = REG
-            .custom("rtg", RTGBlock.class).armorSideBar(-20, 11, 0).build();
+    public static final ContainerTypeRegistryObject<MekanismTileContainer<RTGTile>> RTG = REG
+            .custom("rtg", RTGTile.class).armorSideBar(-20, 11, 0).build();
 
 
     // MSR

@@ -6,7 +6,7 @@ import mc.mod.meknt.tile.CombustionChamber;
 import mc.mod.meknt.tile.Compressor;
 import mc.mod.meknt.tile.GasElectrolyzer;
 import mc.mod.meknt.tile.IrradiationAssembly;
-import mc.mod.meknt.tile.RTGBlock;
+import mc.mod.meknt.tile.RTGTile;
 import mc.mod.meknt.tile.icf.ICFCasing;
 import mc.mod.meknt.tile.icf.ICFCtrl;
 import mc.mod.meknt.tile.icf.ICFFocusMatrix;
@@ -29,8 +29,8 @@ import net.neoforged.neoforge.capabilities.BlockCapability;
 public class MekNTTile {
       public static final TileEntityTypeDeferredRegister REG = new TileEntityTypeDeferredRegister(MekNT.MODID);
 
-      public static final TileEntityTypeRegistryObject<RTGBlock> RTG = REG
-                  .mekBuilder(MekNTBlock.RTG, RTGBlock::new)
+      public static final TileEntityTypeRegistryObject<RTGTile> RTG = REG
+                  .mekBuilder(MekNTBlock.RTG, RTGTile::new)
                   .clientTicker(TileEntityMekanism::tickClient)
                   .serverTicker(TileEntityMekanism::tickServer)
                   .withSimple(Capabilities.CONFIGURABLE)

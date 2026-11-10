@@ -18,11 +18,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import org.jetbrains.annotations.NotNull;
 
-import mc.mod.meknt.tile.RTGBlock;
+import mc.mod.meknt.tile.RTGTile;
 
-public class GUIRTG extends GuiMekanismTile<RTGBlock, MekanismTileContainer<RTGBlock>> {
+public class GUIRTG extends GuiMekanismTile<RTGTile, MekanismTileContainer<RTGTile>> {
 
-    public GUIRTG(MekanismTileContainer<RTGBlock> container, Inventory inv, Component title) {
+    public GUIRTG(MekanismTileContainer<RTGTile> container, Inventory inv, Component title) {
         super(container, inv, title);
         dynamicSlots = true;
     }
