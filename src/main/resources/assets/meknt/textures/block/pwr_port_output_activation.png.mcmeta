@@ -1,0 +1,23 @@
+{
+    "ctm": {
+        "ctm_version": 1,
+        "type": "CTM",
+        "layer": "SOLID",
+        "textures": [
+            "meknt:ctm/pwr_port_output_activation"
+        ],
+        "extra": {
+            "connect_to": [
+                {
+                    "block": "meknt:pwr_casing"
+                },
+                {
+                    "block": "meknt:pwr_port"
+                },
+                {
+                    "block": "meknt:pwr_logic_adapter"
+                }
+            ]
+        }
+    }
+}

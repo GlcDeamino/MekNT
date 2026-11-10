@@ -1,0 +1,12 @@
+{
+    "type": "minecraft:smelting",
+    "category": "misc",
+    "cookingtime": 200,
+    "experience": 0.1,
+    "ingredient": {
+        "item": "meknt:dust_th"
+    },
+    "result": {
+        "id": "meknt:ingot_th"
+    }
+}

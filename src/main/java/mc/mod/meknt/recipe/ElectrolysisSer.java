@@ -1,0 +1,41 @@
+package mc.mod.meknt.recipe;
+
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+
+import mekanism.api.chemical.ChemicalStack;
+import mekanism.api.recipes.ingredients.ChemicalStackIngredient;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+
+
+public class ElectrolysisSer implements RecipeSerializer<Electrolysis> {
+    public static final ElectrolysisSer SER = new ElectrolysisSer();
+
+    public static final MapCodec<Electrolysis> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+        ChemicalStackIngredient.CODEC.fieldOf("in").forGetter(r -> r.in),
+        ChemicalStack.CODEC.fieldOf("left").forGetter(r -> r.left),
+        ChemicalStack.CODEC.fieldOf("right").forGetter(r -> r.right)
+    ).apply(i, Electrolysis::new));
+
+    @SuppressWarnings("null")
+    public static final StreamCodec<RegistryFriendlyByteBuf, Electrolysis> STREAM = 
+        StreamCodec.composite(
+            ChemicalStackIngredient.STREAM_CODEC, r -> r.in, 
+            ChemicalStack.STREAM_CODEC, r -> r.left,
+            ChemicalStack.STREAM_CODEC, r -> r.right,
+            Electrolysis::new
+        );
+
+    @Override
+    public MapCodec<Electrolysis> codec() {
+        return CODEC;
+    }
+
+    @Override
+    public StreamCodec<RegistryFriendlyByteBuf, Electrolysis> streamCodec() {
+        return STREAM;
+    }
+    
+}

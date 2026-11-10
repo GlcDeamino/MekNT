@@ -1,0 +1,14 @@
+{
+  "type": "meknt:nuc_xform",
+  "in": {
+    "item": "minecraft:coal_ore"
+  },
+  "out": {
+    "id": "minecraft:diamond_ore",
+    "count": 1
+  },
+  "radMin": 20,
+  "radMax": 50,
+  "pMin": 0.05,
+  "pMax": 0.3
+}

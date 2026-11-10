@@ -1,0 +1,16 @@
+{
+  "type": "mekanism:washing",
+  "fluid_input": {
+    "amount": 5,
+    "fluid": "minecraft:water"
+  },
+  "chemical_input": {
+    "amount": 1,
+    "chemical": "meknt:dirty_th"
+  },
+  "output": {
+    "amount": 1,
+    "id": "meknt:clean_th"
+  },
+  "per_tick_usage": true
+}

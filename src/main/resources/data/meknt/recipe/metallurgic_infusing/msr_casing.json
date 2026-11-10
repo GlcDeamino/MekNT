@@ -1,0 +1,16 @@
+{
+  "type": "mekanism:metallurgic_infusing",
+  "chemical_input": {
+    "amount": 20,
+    "tag": "mekanism:refined_obsidian"
+  },
+  "item_input": {
+    "count": 1,
+    "item": "meknt:pwr_casing"
+  },
+  "output": {
+    "count": 1,
+    "id": "meknt:msr_casing"
+  },
+  "per_tick_usage": false
+}

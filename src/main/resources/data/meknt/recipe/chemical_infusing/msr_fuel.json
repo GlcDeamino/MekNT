@@ -1,0 +1,15 @@
+{
+    "type": "mekanism:chemical_infusing",
+    "left_input": {
+        "amount": 1,
+        "chemical": "meknt:naf_lif"
+    },
+    "output": {
+        "amount": 1,
+        "id": "meknt:msr_fuel"
+    },
+    "right_input": {
+        "amount": 1,
+        "chemical": "meknt:thf4"
+    }
+}

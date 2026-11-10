@@ -1,0 +1,9 @@
+run
+build
+bin
+.vscode
+.gradle
+gradle
+gen/build
+**/*.out
+**/*.exe

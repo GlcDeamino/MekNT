@@ -1,0 +1,21 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "category": "misc",
+    "key": {
+        "#": {
+            "tag": "c:ingots/ag"
+        },
+        "P": {
+            "item": "meknt:ingot_ag"
+        }
+    },
+    "pattern": [
+        "###",
+        "#P#",
+        "###"
+    ],
+    "result": {
+        "count": 1,
+        "id": "meknt:block_ag"
+    }
+}

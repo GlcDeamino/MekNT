@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "meknt:block/rtg"
+    },
+    "facing=down": {
+      "model": "meknt:block/rtg",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "meknt:block/rtg",
+      "x": -90,
+      "y": 180
+    },
+    "facing=south": {
+      "model": "meknt:block/rtg",
+      "x": -90
+    },
+    "facing=east": {
+      "model": "meknt:block/rtg",
+      "x": -90,
+      "y": -90
+    },
+    "facing=west": {
+      "model": "meknt:block/rtg",
+      "x": -90,
+      "y": 90
+    }
+  }
+}

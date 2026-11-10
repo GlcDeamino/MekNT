@@ -1,0 +1,14 @@
+{
+  "type": "meknt:nuc_xform",
+  "in": {
+    "tag": "minecraft:sand"
+  },
+  "out": {
+    "id": "minecraft:glass",
+    "count": 1
+  },
+  "radMin": 0,
+  "radMax": 1,
+  "pMin": 1,
+  "pMax": 1
+}

@@ -1,0 +1,23 @@
+{
+    "ctm": {
+        "ctm_version": 1,
+        "type": "CTM",
+        "layer": "SOLID",
+        "textures": [
+            "meknt:ctm/msr_logic_adapter"
+        ],
+        "extra": {
+            "connect_to": [
+                {
+                    "block": "meknt:msr_casing"
+                },
+                {
+                    "block": "meknt:msr_port"
+                },
+                {
+                    "block": "meknt:msr_logic_adapter"
+                }
+            ]
+        }
+    }
+}

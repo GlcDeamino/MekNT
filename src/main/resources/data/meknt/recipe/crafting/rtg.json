@@ -1,0 +1,27 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "category": "misc",
+    "key": {
+        "#": {
+            "item": "mekanism:energy_tablet"
+        },
+        "H": {
+            "item": "mekanismgenerators:heat_generator"
+        },
+        "C": {
+            "item": "mekanism:radioactive_waste_barrel"
+        },
+        "I": {
+            "item": "mekanism:alloy_atomic"
+        } 
+    },
+    "pattern": [
+        "IHI",
+        "#C#",
+        "IHI"
+    ],
+    "result": {
+        "count": 1,
+        "id": "meknt:rtg"
+    }
+}

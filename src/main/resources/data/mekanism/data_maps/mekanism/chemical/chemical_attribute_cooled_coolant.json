@@ -1,0 +1,9 @@
+{
+  "values": {
+    "meknt:sc_co2": {
+      "hot_variant": "meknt:sh_sc_co2",
+      "thermal_enthalpy": 25.0,
+      "conductivity": 1.0
+    }
+  }
+}

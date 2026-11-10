@@ -1,0 +1,12 @@
+{
+    "type": "meknt:compress",
+    "in": {
+        "amount": 64,
+        "chemical": "mekanism:carbon"
+    },
+    "out": {
+        "amount": 1,
+        "id": "mekanism:diamond"
+    },
+    "overload": false
+}

@@ -1,0 +1,11 @@
+{
+    "type": "mekanism:crushing",
+    "input": {
+        "count": 1,
+        "tag": "c:clumps/th"
+    },
+    "output": {
+        "count": 1,
+        "id": "meknt:dirty_dust_th"
+    }
+}

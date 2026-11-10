@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "mode=input": {
+      "model": "mekanismgenerators:block/fission/port_input"
+    },
+    "mode=output_coolant": {
+      "model": "mekanismgenerators:block/fission/port_output_coolant"
+    },
+    "mode=output_waste": {
+      "model": "mekanismgenerators:block/fission/port_output_waste"
+    },
+    "mode=output_activation": {
+      "model": "meknt:block/pwr/port_output_activation"
+    }
+  }
+}

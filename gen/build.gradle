@@ -1,0 +1,9 @@
+plugins {
+    id 'cpp-application'
+}
+
+application {
+    binaries.configureEach {
+        compileTask.get().compilerArgs.add('-std=c++23')
+    }
+}

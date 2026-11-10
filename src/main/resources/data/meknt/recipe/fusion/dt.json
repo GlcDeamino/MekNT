@@ -1,0 +1,17 @@
+{
+    "type": "meknt:fusion",
+    "lhs": {
+        "amount": 1,
+        "chemical": "mekanismgenerators:deuterium"
+    },
+    "rhs": {
+        "amount": 1,
+        "chemical": "mekanismgenerators:tritium"
+    },
+    "out": {
+        "amount": 2,
+        "id": "meknt:he"
+    },
+    "ignition_temp": 1e9,
+    "energy_per_op": 1000
+}

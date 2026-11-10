@@ -1,0 +1,222 @@
+package mc.mod.meknt.consts;
+
+import java.util.function.LongSupplier;
+
+import mc.mod.meknt.cfg.MekNTCfg;
+import mc.mod.meknt.MekNTLang;
+import mc.mod.meknt.base.Splr;
+import mc.mod.meknt.reg.MekNTContainer;
+import mc.mod.meknt.reg.MekNTTile;
+import mc.mod.meknt.tile.ArcFurnace;
+import mc.mod.meknt.tile.CombustionChamber;
+import mc.mod.meknt.tile.Compressor;
+import mc.mod.meknt.tile.GasElectrolyzer;
+import mc.mod.meknt.tile.IrradiationAssembly;
+import mc.mod.meknt.tile.RTGBlock;
+import mc.mod.meknt.tile.msr.MSRCasing;
+import mc.mod.meknt.tile.msr.MSRLogicAdapter;
+import mc.mod.meknt.tile.msr.MSRPort;
+import mc.mod.meknt.tile.pwr.PWRCasing;
+import mc.mod.meknt.tile.pwr.PWRLogicAdapter;
+import mc.mod.meknt.tile.pwr.PWRPort;
+import mc.mod.meknt.tile.attr.AttrFissionPortMode;
+import mc.mod.meknt.tile.icf.ICFCasing;
+import mc.mod.meknt.tile.icf.ICFCtrl;
+import mc.mod.meknt.tile.icf.ICFFocusMatrix;
+import mc.mod.meknt.tile.icf.ICFPort;
+import mc.mod.meknt.tile.rbmk.RBMKCasing;
+import mc.mod.meknt.tile.rbmk.RBMKLogicAdapter;
+import mc.mod.meknt.tile.rbmk.RBMKPort;
+import mekanism.api.Upgrade;
+import mekanism.common.block.attribute.Attribute;
+import mekanism.common.block.attribute.AttributeHasBounding.HandleBoundingBlock;
+import mekanism.common.block.attribute.AttributeHasBounding.TriBooleanFunction;
+import mekanism.common.block.attribute.AttributeStateFacing;
+import mekanism.common.block.attribute.AttributeStateFacing.FacePlacementType;
+import mekanism.common.block.attribute.Attributes;
+import mekanism.common.block.attribute.Attributes.AttributeRedstoneEmitter;
+import mekanism.common.content.blocktype.BlockTypeTile;
+import mekanism.common.content.blocktype.BlockTypeTile.BlockTileBuilder;
+import mekanism.common.content.blocktype.Machine;
+import mekanism.common.content.blocktype.Machine.MachineBuilder;
+import mekanism.generators.common.content.blocktype.Generator;
+import mekanism.generators.common.content.blocktype.Generator.GeneratorBuilder;
+import mekanism.generators.common.registries.GeneratorsSounds;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+
+/**
+ * MekNTBlock
+ */
+public class NTBlockDef {
+        public static final Generator<RTGBlock> RTG = GeneratorBuilder
+                        .createGenerator(() -> MekNTTile.RTG, MekNTLang.DESC_RTG)
+                        .withGui(() -> MekNTContainer.RTG, MekNTLang.RTG).withEnergyConfig(new LongSupplier() {
+                                public long getAsLong() {
+                                        return (long) (MekNTCfg.COMMON.RTG_GEN_FACTOR.get() * 16000l);
+                                }
+                        }).with(new AttributeStateFacing(BlockStateProperties.FACING, FacePlacementType.SELECTED_FACE))
+                        .withCustomShape(NTShapeDef.RTG).replace(Attributes.ACTIVE).build();
+
+        public static final BlockTypeTile<MSRCasing> MSR_CASING = BlockTileBuilder
+                        .createBlock(() -> MekNTTile.MSR_CASING, MekNTLang.DESC_MSR_CASING)
+                        .withGui(() -> MekNTContainer.MSR, MekNTLang.MSR)
+                        .withSound(GeneratorsSounds.FISSION_REACTOR)
+                        .externalMultiblock()
+                        .build();
+
+        public static final BlockTypeTile<MSRPort> MSR_PORT = BlockTileBuilder
+                        .createBlock(() -> MekNTTile.MSR_PORT, MekNTLang.DESC_MSR_PORT)
+                        .withGui(() -> MekNTContainer.MSR, MekNTLang.MSR)
+                        .withSound(GeneratorsSounds.FISSION_REACTOR)
+                        .externalMultiblock()
+                        .withComputerSupport("msrPort")
+                        .with(new Attribute[] { new AttrFissionPortMode() })
+                        .build();
+
+        public static final BlockTypeTile<MSRLogicAdapter> MSR_LOGIC_ADAPTER = BlockTileBuilder
+                        .createBlock(() -> MekNTTile.MSR_LOGIC_ADAPTER, MekNTLang.DESC_MSR_LOGIC_ADAPTER)
+                        .withGui(() -> MekNTContainer.MSR_LOGIC_ADAPTER, MekNTLang.MSR_LOGIC_ADAPTER)
+                        .withSound(GeneratorsSounds.FISSION_REACTOR)
+                        .externalMultiblock()
+                        .withComputerSupport("msrLogicAdapter")
+                        .with(new Attribute[] { Attributes.REDSTONE })
+                        .with(new AttributeRedstoneEmitter<>(MSRLogicAdapter::getRedstoneLevel))
+                        .build();
+
+        public static final BlockTypeTile<PWRCasing> PWR_CASING = BlockTileBuilder
+                        .createBlock(() -> MekNTTile.PWR_CASING, MekNTLang.DESC_PWR_CASING)
+                        .withGui(() -> MekNTContainer.PWR, MekNTLang.PWR)
+                        .withSound(GeneratorsSounds.FISSION_REACTOR)
+                        .externalMultiblock()
+                        .build();
+
+        public static final BlockTypeTile<PWRPort> PWR_PORT = BlockTileBuilder
+                        .createBlock(() -> MekNTTile.PWR_PORT, MekNTLang.DESC_PWR_PORT)
+                        .withGui(() -> MekNTContainer.PWR, MekNTLang.PWR)
+                        .withSound(GeneratorsSounds.FISSION_REACTOR)
+                        .externalMultiblock()
+                        .withComputerSupport("pwrPort")
+                        .with(new Attribute[] { new AttrFissionPortMode() })
+                        .build();
+
+        public static final BlockTypeTile<PWRLogicAdapter> PWR_LOGIC_ADAPTER = BlockTileBuilder
+                        .createBlock(() -> MekNTTile.PWR_LOGIC_ADAPTER, MekNTLang.DESC_PWR_LOGIC_ADAPTER)
+                        .withGui(() -> MekNTContainer.PWR_LOGIC_ADAPTER, MekNTLang.PWR_LOGIC_ADAPTER)
+                        .withSound(GeneratorsSounds.FISSION_REACTOR)
+                        .externalMultiblock()
+                        .withComputerSupport("pwrLogicAdapter")
+                        .with(new Attribute[] { Attributes.REDSTONE })
+                        .with(new AttributeRedstoneEmitter<>(PWRLogicAdapter::getRedstoneLevel))
+                        .build();
+
+        public static final BlockTypeTile<RBMKCasing> RBMK_CASING = BlockTileBuilder
+                        .createBlock(() -> MekNTTile.RBMK_CASING, MekNTLang.DESC_RBMK_CASING)
+                        .withGui(() -> MekNTContainer.RBMK, MekNTLang.RBMK)
+                        .withSound(GeneratorsSounds.FISSION_REACTOR)
+                        .externalMultiblock()
+                        .build();
+
+        public static final BlockTypeTile<RBMKPort> RBMK_PORT = BlockTileBuilder
+                        .createBlock(() -> MekNTTile.RBMK_PORT, MekNTLang.DESC_RBMK_PORT)
+                        .withGui(() -> MekNTContainer.RBMK, MekNTLang.RBMK)
+                        .withSound(GeneratorsSounds.FISSION_REACTOR)
+                        .externalMultiblock()
+                        .withComputerSupport("rbmkPort")
+                        .with(new Attribute[] { new AttrFissionPortMode() })
+                        .build();
+
+        public static final BlockTypeTile<RBMKLogicAdapter> RBMK_LOGIC_ADAPTER = BlockTileBuilder
+                        .createBlock(() -> MekNTTile.RBMK_LOGIC_ADAPTER, MekNTLang.DESC_RBMK_LOGIC_ADAPTER)
+                        .withGui(() -> MekNTContainer.RBMK_LOGIC_ADAPTER, MekNTLang.RBMK_LOGIC_ADAPTER)
+                        .withSound(GeneratorsSounds.FISSION_REACTOR)
+                        .externalMultiblock()
+                        .withComputerSupport("rbmkLogicAdapter")
+                        .with(new Attribute[] { Attributes.REDSTONE })
+                        .with(new AttributeRedstoneEmitter<>(RBMKLogicAdapter::getRedstoneLevel))
+                        .build();
+
+        public static final BlockTypeTile<ICFCasing> ICF_CASING = BlockTileBuilder
+                        .createBlock(() -> MekNTTile.ICF_CASING, MekNTLang.DESC_ICF_CASING)
+                        .withSound(GeneratorsSounds.FUSION_REACTOR)
+                        .externalMultiblock()
+                        .withComputerSupport("icfCasing")
+                        .build();
+
+        public static final BlockTypeTile<ICFPort> ICF_PORT = BlockTileBuilder
+                        .createBlock(() -> MekNTTile.ICF_PORT, MekNTLang.DESC_ICF_PORT)
+                        .withSound(GeneratorsSounds.FUSION_REACTOR)
+                        .externalMultiblock()
+                        .withComputerSupport("icfPort")
+                        .build();
+
+        public static final BlockTypeTile<ICFCtrl> ICF_CTRL = BlockTileBuilder
+                        .createBlock(() -> MekNTTile.ICF_CTRL, MekNTLang.DESC_ICF_CTRL)
+                        .withSound(GeneratorsSounds.FUSION_REACTOR)
+                        .externalMultiblock()
+                        .withComputerSupport("icfCtrl")
+                        .with(Attributes.ACTIVE)
+                        .build();
+
+        public static final BlockTypeTile<ICFFocusMatrix> ICF_FOCUS_MATRIX = BlockTileBuilder
+                        .createBlock(() -> MekNTTile.ICF_FOCUS_MATRIX, MekNTLang.DESC_ICF_FOCUS_MATRIX)
+                        .withSound(GeneratorsSounds.FUSION_REACTOR)
+                        .externalMultiblock()
+                        .withComputerSupport("icfFocusMatrix")
+                        .build();
+
+        public static final Machine<ArcFurnace> ARC_FURNACE = MachineBuilder
+                        .createMachine(() -> MekNTTile.ARC_FURNACE, MekNTLang.DESC_ARC_FURNACE)
+                        .withGui(() -> MekNTContainer.ARC_FURNACE)
+                        .withEnergyConfig(Splr.const_long(640000l))
+                        .withSupportedUpgrades(new Upgrade[] { Upgrade.SPEED, Upgrade.ENERGY })
+                        .withCustomShape(NTShapeDef.ARC_FURNACE)
+                        .withBounding(new HandleBoundingBlock() {
+                                @Override
+                                public <DATA> boolean handle(Level level, BlockPos pos, BlockState state, DATA data,
+                                                TriBooleanFunction<Level, BlockPos, DATA> predicate) {
+                                        return true;
+                                }
+                        })
+                        .withComputerSupport("arcFurnace")
+                        .replace(new Attribute[] { Attributes.ACTIVE })
+                        .build();
+
+        public static final Machine<Compressor> COMPRESSOR = MachineBuilder
+                        .createMachine(() -> MekNTTile.COMPRESSOR, MekNTLang.DESC_COMPRESSOR)
+                        .withGui(() -> MekNTContainer.COMPRESSOR, MekNTLang.COMPRESSOR)
+                        .withEnergyConfig(Splr.const_long(640000l))
+                        .withSupportedUpgrades(new Upgrade[] { Upgrade.SPEED, Upgrade.ENERGY, NTUpgradeDef.OVERLOAD })
+                        .withCustomShape(NTShapeDef.BLOCK)
+                        .withComputerSupport("compressor")
+                        .replace(new Attribute[] { Attributes.ACTIVE })
+                        .build();
+
+        public static final Machine<CombustionChamber> COMBUSTION_CHAMBER = MachineBuilder
+                        .createMachine(() -> MekNTTile.COMBUSTION_CHAMBER, MekNTLang.DESC_COMBUSTION_CHAMBER)
+                        .withGui(() -> MekNTContainer.COMBUSTION_CHAMBER, MekNTLang.COMBUSTION_CHAMBER)
+                        .withEnergyConfig(Splr.const_long(640000l))
+                        .withSupportedUpgrades(new Upgrade[] { Upgrade.SPEED })
+                        .withCustomShape(NTShapeDef.BLOCK)
+                        .withComputerSupport("combustionChamber")
+                        .replace(new Attribute[] { Attributes.ACTIVE })
+                        .build();
+
+        public static final Machine<GasElectrolyzer> GAS_ELECTROLYZER = MachineBuilder
+                        .createMachine(() -> MekNTTile.GAS_ELECTROLYZER, MekNTLang.DESC_GAS_ELECTROLYZER)
+                        .withGui(() -> MekNTContainer.GAS_ELECTROLYZER, MekNTLang.GAS_ELECTROLYZER)
+                        .withEnergyConfig(Splr.const_long(640000l))
+                        .withSupportedUpgrades(new Upgrade[] { Upgrade.SPEED, Upgrade.ENERGY })
+                        .withCustomShape(NTShapeDef.BLOCK)
+                        .withComputerSupport("gasElectrolyzer")
+                        .replace(new Attribute[] { Attributes.ACTIVE })
+                        .build();
+
+        public static final BlockTypeTile<IrradiationAssembly> IRRADIATION_ASSEMBLY = BlockTileBuilder
+          .createBlock(() -> MekNTTile.IRRADIATION_ASSEMBLY, MekNTLang.DESC_IRRADIATION_ASSEMBLY)
+          .internalMultiblock()
+          .withCustomShape(NTShapeDef.BLOCK)
+          .build();
+}

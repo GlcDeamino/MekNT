@@ -1,0 +1,63 @@
+package mc.mod.meknt.tile;
+
+import mc.mod.meknt.base.EChemTank;
+import mc.mod.meknt.base.Splr;
+import mc.mod.meknt.reg.MekNTBlock;
+import mekanism.api.IContentsListener;
+import mekanism.common.capabilities.holder.chemical.ChemicalTankHelper;
+import mekanism.common.capabilities.holder.chemical.IChemicalTankHolder;
+import mekanism.common.capabilities.holder.slot.IInventorySlotHolder;
+import mekanism.common.capabilities.holder.slot.InventorySlotHelper;
+import mekanism.common.inventory.slot.InputInventorySlot;
+import mekanism.common.inventory.slot.OutputInventorySlot;
+import mekanism.common.tile.base.TileEntityMekanism;
+import mekanism.common.tile.interfaces.IBoundingBlock;
+import mekanism.common.tile.interfaces.IHasVisualization;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.state.BlockState;
+
+public class ArcFurnace extends TileEntityMekanism implements IBoundingBlock, IHasVisualization {
+
+    private boolean clientRendering = false;
+
+    InputInventorySlot[] ins;
+    OutputInventorySlot[] outs;
+    EChemTank extra;
+
+    public ArcFurnace(BlockPos pos, BlockState state) {
+        super(MekNTBlock.ARC_FURNACE, pos, state);
+    }
+
+    @Override 
+    public IChemicalTankHolder getInitialChemicalTanks(IContentsListener l) {
+        ChemicalTankHelper b = ChemicalTankHelper.forSide(Splr.null_s());
+        b.addTank(extra = new EChemTank(Splr.const_long(ticker), l));
+        return b.build();
+    }
+
+    @Override 
+    public IInventorySlotHolder getInitialInventory(IContentsListener l) {
+        InventorySlotHelper b = InventorySlotHelper.forSide(Splr.null_s());
+        ins = new InputInventorySlot[27];
+        for (int x = 0; x < 9; ++x)
+        for (int y = 0; y < 3; ++y) {
+            b.addSlot(ins[x + 9 * y] = InputInventorySlot.at(l, x * 18 + 8, y * 18 + 17));
+        }
+        outs = new OutputInventorySlot[27];
+        for (int x = 0; x < 9; ++x) 
+        for (int y = 0; y < 3; ++y) {
+            b.addSlot(outs[x + 9 * y] = OutputInventorySlot.at(l, x * 18 + 8, y * 18 + 97));
+        }
+        return b.build();
+    }
+
+    @Override
+    public boolean isClientRendering() {
+        return clientRendering;
+    }
+
+    @Override
+    public void toggleClientRendering() {
+        this.clientRendering = !clientRendering;
+    }
+}

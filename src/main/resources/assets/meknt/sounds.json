@@ -1,0 +1,18 @@
+{
+    "tile.generator.rtg": {
+        "sounds": [
+            {
+                "attenuation_distance": 8,
+                "loop": false,
+                "name": "meknt:generator/rtg"
+            }
+        ]
+    },
+    "event.nuclear_explosion": {
+        "sounds": [
+            {
+                "name": "meknt:nuclear_explosion"
+            }
+        ]
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "category": "misc",
+    "key": {
+        "#": {
+            "item": "meknt:lens_explosive"
+        },
+        "C": {
+            "item": "meknt:subcritical_pu"
+        }
+    },
+    "pattern": [
+        "###",
+        "#C#",
+        "###"
+    ],
+    "result": {
+        "count": 1,
+        "id": "meknt:fission_core"
+    }
+}

@@ -1,0 +1,241 @@
+package mc.mod.meknt.reg;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+import mc.mod.meknt.MekNT;
+import mc.mod.meknt.block.NukeBlock;
+import mc.mod.meknt.consts.NTBlockDef;
+import mc.mod.meknt.consts.NTResDef;
+import mc.mod.meknt.consts.NTResBlockDef;
+import mc.mod.meknt.consts.NTResInfoDef;
+import mc.mod.meknt.tile.ArcFurnace;
+import mc.mod.meknt.tile.CombustionChamber;
+import mc.mod.meknt.tile.Compressor;
+import mc.mod.meknt.tile.GasElectrolyzer;
+import mc.mod.meknt.tile.IrradiationAssembly;
+import mc.mod.meknt.tile.RTGBlock;
+import mc.mod.meknt.tile.icf.ICFCasing;
+import mc.mod.meknt.tile.icf.ICFCtrl;
+import mc.mod.meknt.tile.icf.ICFFocusMatrix;
+import mc.mod.meknt.tile.icf.ICFPort;
+import mc.mod.meknt.tile.msr.MSRCasing;
+import mc.mod.meknt.tile.msr.MSRLogicAdapter;
+import mc.mod.meknt.tile.msr.MSRPort;
+import mc.mod.meknt.tile.pwr.PWRCasing;
+import mc.mod.meknt.tile.pwr.PWRLogicAdapter;
+import mc.mod.meknt.tile.pwr.PWRPort;
+import mc.mod.meknt.tile.rbmk.RBMKCasing;
+import mc.mod.meknt.tile.rbmk.RBMKLogicAdapter;
+import mc.mod.meknt.tile.rbmk.RBMKPort;
+import mekanism.common.attachments.containers.ContainerType;
+import mekanism.common.attachments.containers.item.ItemSlotsBuilder;
+import mekanism.common.block.BlockOre;
+import mekanism.common.block.prefab.BlockBasicMultiblock;
+import mekanism.common.block.prefab.BlockTile.BlockTileModel;
+import mekanism.common.content.blocktype.BlockTypeTile;
+import mekanism.common.content.blocktype.Machine;
+import mekanism.common.item.block.ItemBlockMekanism;
+import mekanism.common.item.block.ItemBlockTooltip;
+import mekanism.common.registration.impl.BlockDeferredRegister;
+import mekanism.common.registration.impl.BlockRegistryObject;
+import mekanism.common.resource.IResource;
+import mekanism.common.resource.ore.OreBlockType;
+import mekanism.common.resource.ore.OreType;
+import mekanism.generators.common.content.blocktype.Generator;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+
+public final class MekNTBlock {
+
+        private MekNTBlock() {
+        }
+
+        public static final BlockDeferredRegister REG = new BlockDeferredRegister(MekNT.MODID);
+        public static final Map<IResource, BlockRegistryObject<?, ?>> RES_BLOCKS = new LinkedHashMap<>();
+
+        @SuppressWarnings("null")
+        public static final BlockRegistryObject<BlockTileModel<RTGBlock, Generator<RTGBlock>>, ItemBlockTooltip<BlockTileModel<RTGBlock, Generator<RTGBlock>>>> RTG = REG
+                        .registerDetails("rtg",
+                                        () -> new BlockTileModel<>(NTBlockDef.RTG,
+                                                        properties -> properties.mapColor(MapColor.METAL)))
+                        .forItemHolder(holder -> holder.addAttachmentOnlyContainers(ContainerType.ITEM,
+                                        () -> ItemSlotsBuilder.builder().addEnergy().build()));
+
+        // MSR
+        @SuppressWarnings("null")
+        public static final BlockRegistryObject<BlockBasicMultiblock<MSRCasing>, ItemBlockTooltip<BlockBasicMultiblock<MSRCasing>>> MSR_CASING = REG
+                        .registerDetails(
+                                        "msr_casing", () -> new BlockBasicMultiblock<>(NTBlockDef.MSR_CASING,
+                                                        properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
+        
+        @SuppressWarnings("null")
+        public static final BlockRegistryObject<BlockBasicMultiblock<MSRPort>, ItemBlockTooltip<BlockBasicMultiblock<MSRPort>>> MSR_PORT = REG
+                        .registerDetails(
+                                        "msr_port", () -> new BlockBasicMultiblock<>(NTBlockDef.MSR_PORT,
+                                                        properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
+
+        @SuppressWarnings("null")
+        public static final BlockRegistryObject<BlockBasicMultiblock<MSRLogicAdapter>, ItemBlockTooltip<BlockBasicMultiblock<MSRLogicAdapter>>> MSR_LOGIC_ADAPTER = REG
+                        .registerDetails(
+                                        "msr_logic_adapter",
+                                        () -> new BlockBasicMultiblock<>(NTBlockDef.MSR_LOGIC_ADAPTER,
+                                                        properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
+
+        // PWR
+        @SuppressWarnings("null")
+        public static final BlockRegistryObject<BlockBasicMultiblock<PWRCasing>, ItemBlockTooltip<BlockBasicMultiblock<PWRCasing>>> PWR_CASING = REG
+                        .registerDetails(
+                                        "pwr_casing", () -> new BlockBasicMultiblock<>(NTBlockDef.PWR_CASING,
+                                                        properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
+        
+        @SuppressWarnings("null")
+        public static final BlockRegistryObject<BlockBasicMultiblock<PWRPort>, ItemBlockTooltip<BlockBasicMultiblock<PWRPort>>> PWR_PORT = REG
+                        .registerDetails(
+                                        "pwr_port", () -> new BlockBasicMultiblock<>(NTBlockDef.PWR_PORT,
+                                                        properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
+
+        @SuppressWarnings("null")
+        public static final BlockRegistryObject<BlockBasicMultiblock<PWRLogicAdapter>, ItemBlockTooltip<BlockBasicMultiblock<PWRLogicAdapter>>> PWR_LOGIC_ADAPTER = REG
+                        .registerDetails(
+                                        "pwr_logic_adapter",
+                                        () -> new BlockBasicMultiblock<>(NTBlockDef.PWR_LOGIC_ADAPTER,
+                                                        properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
+
+        // RBMK
+        @SuppressWarnings("null")
+        public static final BlockRegistryObject<BlockBasicMultiblock<RBMKCasing>, ItemBlockTooltip<BlockBasicMultiblock<RBMKCasing>>> RBMK_CASING = REG
+                        .registerDetails(
+                                        "rbmk_casing", () -> new BlockBasicMultiblock<>(NTBlockDef.RBMK_CASING,
+                                                        properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
+        
+        @SuppressWarnings("null")
+        public static final BlockRegistryObject<BlockBasicMultiblock<RBMKPort>, ItemBlockTooltip<BlockBasicMultiblock<RBMKPort>>> RBMK_PORT = REG
+                        .registerDetails(
+                                        "rbmk_port", () -> new BlockBasicMultiblock<>(NTBlockDef.RBMK_PORT,
+                                                        properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
+
+        @SuppressWarnings("null")
+        public static final BlockRegistryObject<BlockBasicMultiblock<RBMKLogicAdapter>, ItemBlockTooltip<BlockBasicMultiblock<RBMKLogicAdapter>>> RBMK_LOGIC_ADAPTER = REG
+                        .registerDetails(
+                                        "rbmk_logic_adapter",
+                                        () -> new BlockBasicMultiblock<>(NTBlockDef.RBMK_LOGIC_ADAPTER,
+                                                        properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
+
+        public static final BlockRegistryObject<BlockBasicMultiblock<ICFCasing>, ItemBlockTooltip<BlockBasicMultiblock<ICFCasing>>> ICF_CASING = REG
+                        .registerDetails("icf_casing", () -> new BlockBasicMultiblock<>(NTBlockDef.ICF_CASING, (prop) -> prop.mapColor(MapColor.METAL)));
+                        
+        public static final BlockRegistryObject<BlockBasicMultiblock<ICFCtrl>, ItemBlockTooltip<BlockBasicMultiblock<ICFCtrl>>> ICF_CTRL = REG
+                        .registerDetails("icf_ctrl", () -> new BlockBasicMultiblock<>(NTBlockDef.ICF_CTRL, (prop) -> prop.mapColor(MapColor.METAL)));
+
+        public static final BlockRegistryObject<BlockBasicMultiblock<ICFPort>, ItemBlockTooltip<BlockBasicMultiblock<ICFPort>>> ICF_PORT = REG
+                        .registerDetails("icf_port", () -> new BlockBasicMultiblock<>(NTBlockDef.ICF_PORT, (prop) -> prop.mapColor(MapColor.METAL)));
+
+        public static final BlockRegistryObject<BlockBasicMultiblock<ICFFocusMatrix>, ItemBlockTooltip<BlockBasicMultiblock<ICFFocusMatrix>>> ICF_FOCUS_MATRIX = REG
+                        .registerDetails("icf_focus_matrix", () -> new BlockBasicMultiblock<>(NTBlockDef.ICF_FOCUS_MATRIX, (prop) -> prop.mapColor(MapColor.METAL)));
+
+        @SuppressWarnings("null")
+        public static final BlockRegistryObject<NukeBlock, ItemBlockTooltip<NukeBlock>> NUKE = REG
+                        .registerDetails("nuke", () -> new NukeBlock(BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.METAL).noOcclusion()));
+
+        @SuppressWarnings("null")
+        public static final BlockRegistryObject<BlockTileModel<ArcFurnace, Machine<ArcFurnace>>, ItemBlockTooltip<BlockTileModel<ArcFurnace, Machine<ArcFurnace>>>> ARC_FURNACE = REG
+                        .registerDetails(
+                                        "arc_furnace",
+                                        () -> new BlockTileModel<>(NTBlockDef.ARC_FURNACE,
+                                                        prop -> prop
+                                                                        .mapColor(MapColor.METAL).noOcclusion()))
+                        .forItemHolder(h -> h.addAttachmentOnlyContainers(ContainerType.ITEM,
+                                        () -> ItemSlotsBuilder.builder()
+                                                        .addFormulaSlot()
+                                                        .addFormulaSlot()
+                                                        .addEnergy()
+                                                        .build()));
+
+        @SuppressWarnings("null")
+        public static final BlockRegistryObject<BlockTileModel<Compressor, Machine<Compressor>>, ItemBlockTooltip<BlockTileModel<Compressor, Machine<Compressor>>>> COMPRESSOR = REG
+                        .registerDetails(
+                                        "compressor",
+                                        () -> new BlockTileModel<>(NTBlockDef.COMPRESSOR,
+                                                        prop -> prop.mapColor(MapColor.METAL).noOcclusion()))
+                        .forItemHolder(h -> h.addAttachmentOnlyContainers(ContainerType.ITEM,
+                                        () -> ItemSlotsBuilder.builder()
+                                                        .addFormulaSlot()
+                                                        .addFormulaSlot()
+                                                        .addEnergy()
+                                                        .build()));
+
+        @SuppressWarnings("null")
+        public static final BlockRegistryObject<BlockTileModel<CombustionChamber, Machine<CombustionChamber>>, ItemBlockTooltip<BlockTileModel<CombustionChamber, Machine<CombustionChamber>>>> COMBUSTION_CHAMBER = REG
+                        .registerDetails(
+                                        "combustion_chamber",
+                                        () -> new BlockTileModel<>(NTBlockDef.COMBUSTION_CHAMBER,
+                                                        prop -> prop
+                                                        .mapColor(MapColor.METAL)
+                                                        .noOcclusion()
+                                                ))
+                        .forItemHolder(h -> h.addAttachmentOnlyContainers(ContainerType.ITEM,
+                                        () -> ItemSlotsBuilder.builder()
+                                                        .addFormulaSlot()
+                                                        .addFormulaSlot()
+                                                        .addFormulaSlot()
+                                                        .addEnergy()
+                                                        .build()));
+
+        @SuppressWarnings("null")
+        public static final BlockRegistryObject<BlockTileModel<GasElectrolyzer, Machine<GasElectrolyzer>>, ItemBlockTooltip<BlockTileModel<GasElectrolyzer, Machine<GasElectrolyzer>>>> GAS_ELECTROLYZER = REG
+                        .registerDetails(
+                                        "gas_electrolyzer",
+                                        () -> new BlockTileModel<>(NTBlockDef.GAS_ELECTROLYZER,
+                                                        prop -> prop
+                                                        .mapColor(MapColor.METAL)
+                                                        .noOcclusion()
+                                                ))
+                        .forItemHolder(h -> h.addAttachmentOnlyContainers(ContainerType.ITEM,
+                                        () -> ItemSlotsBuilder.builder()
+                                                        .addFormulaSlot()
+                                                        .addFormulaSlot()
+                                                        .addFormulaSlot()
+                                                        .addEnergy()
+                                                        .build()));
+
+        @SuppressWarnings("null")
+        public static final BlockRegistryObject<BlockTileModel<IrradiationAssembly, BlockTypeTile<IrradiationAssembly>>, ItemBlockTooltip<BlockTileModel<IrradiationAssembly, BlockTypeTile<IrradiationAssembly>>>> IRRADIATION_ASSEMBLY = REG
+                        .registerDetails("irradiation_assembly", () -> new BlockTileModel<>(NTBlockDef.IRRADIATION_ASSEMBLY, (properties) -> properties.mapColor(MapColor.METAL).noOcclusion()));
+                                                        
+        static {
+                OreType.values();
+
+                for (NTResDef res : NTResDef.values()) {
+                        if (res.getResourceBlockInfo() != null)
+                                RES_BLOCKS.put(res, regResBlock(res.getResourceBlockInfo()));
+                        if (res.getRawResourceBlockInfo() != null)
+                                RES_BLOCKS.put(res, regResBlock(res.getRawResourceBlockInfo()));
+                }
+        }
+
+        public static OreBlockType regOre(OreType ore) {
+                String name = ore.getResource().getRegistrySuffix() + "_ore";
+                BlockRegistryObject<BlockOre, ItemBlockTooltip<BlockOre>> stoneOre = REG.register(name,
+                                () -> new BlockOre(ore),
+                                ItemBlockTooltip::new);
+                @SuppressWarnings("null")
+                BlockRegistryObject<BlockOre, ItemBlockTooltip<BlockOre>> deepslateOre = REG.register(
+                                "deepslate_" + name,
+                                () -> new BlockOre(ore,
+                                                net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                                                                .mapColor(MapColor.DEEPSLATE)
+                                                                .strength(4.5f, 3.0f).sound(SoundType.DEEPSLATE)),
+                                ItemBlockTooltip::new);
+                return new OreBlockType(stoneOre, deepslateOre);
+        }
+
+        private static BlockRegistryObject<NTResBlockDef, ItemBlockMekanism<NTResBlockDef>> regResBlock(
+                        NTResInfoDef res) {
+                return REG.register("block_" + res.getRegistrySuffix(), () -> new NTResBlockDef(res), (block, prop) -> {
+                        return new ItemBlockMekanism<>(block, prop);
+                });
+        }
+}

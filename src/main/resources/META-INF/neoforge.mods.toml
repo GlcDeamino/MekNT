@@ -1,0 +1,41 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="Apache 2.0"
+
+[[mixins]] 
+    config = "meknt.mixins.json"
+
+[[mods]]
+    modId="meknt"
+    version="0.0.0"
+    displayName="Mekanism: New Technology"
+    displayURL=""
+    credits=""
+
+[[dependencies.meknt]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.232,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.meknt]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.meknt]]
+    modId="mekanism"
+    type="required"
+    versionRange="[10.7.19,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.meknt]]
+    modId="mekanismgenerators"
+    type="required"
+    versionRange="[10.7.19,)"
+    ordering="AFTER"
+    side="BOTH"

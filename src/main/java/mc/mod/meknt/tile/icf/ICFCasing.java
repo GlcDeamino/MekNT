@@ -1,0 +1,33 @@
+package mc.mod.meknt.tile.icf;
+
+import mc.mod.meknt.MekNT;
+import mc.mod.meknt.mb.icf.ICFData;
+import mc.mod.meknt.reg.MekNTBlock;
+import mc.mod.meknt.tile.abc.FusionCasing;
+import mekanism.common.lib.multiblock.MultiblockManager;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+
+public class ICFCasing extends FusionCasing<ICFData> {
+
+    public ICFCasing(BlockPos pos, BlockState state) {
+        super(MekNTBlock.ICF_CASING, pos, state);
+    }
+
+    protected ICFCasing(Holder<Block> block, BlockPos pos, BlockState state) {
+        super(block, pos, state);
+    }
+
+    @Override
+    public ICFData createMultiblock() {
+        return new ICFData(this);
+    }
+
+    @Override
+    public MultiblockManager<ICFData> getManager() {
+        return MekNT.ICF_MGR;
+    }
+    
+}

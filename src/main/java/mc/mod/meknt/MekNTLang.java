@@ -1,0 +1,75 @@
+package mc.mod.meknt;
+
+import javax.annotation.Nonnull;
+
+import mekanism.api.annotations.NothingNullByDefault;
+import mekanism.api.text.ILangEntry;
+import net.minecraft.Util;
+
+@NothingNullByDefault
+public enum MekNTLang implements ILangEntry {
+    MEKNT("meknt", "meknt"),
+    ACTIVATION_INPUT("mb", "activation_input"),
+    ACTIVATION_OUTPUT("mb", "activation_output"),
+    NEUTRON_FLUX("mb", "neutron_flux"),
+    AZ5("mb", "az5"),
+    RTG("rtg", "rtg"),
+    MSR("msr", "msr"),
+    MSR_STATS("msr", "stats"),
+    MSR_CASING("block", "msr_casing"),
+    MSR_PORT("block", "msr_port"),
+    MSR_LOGIC_ADAPTER("block", "msr_logic_adapter"),
+    PWR("pwr", "pwr"),
+    PWR_STATS("pwr", "stats"),
+    PWR_CASING("block", "pwr_casing"),
+    PWR_PORT("block", "pwr_port"),
+    PWR_LOGIC_ADAPTER("block", "pwr_logic_adapter"),
+    RBMK("rbmk", "rbmk"),
+    RBMK_STATS("rbmk", "stats"),
+    RBMK_CASING("block", "rbmk_casing"),
+    RBMK_PORT("block", "rbmk_port"),
+    RBMK_LOGIC_ADAPTER("block", "rbmk_logic_adapter"),
+    DESC_RTG("desc", "rtg"),
+    DESC_MSR_CASING("desc", "msr_casing"),
+    DESC_MSR_PORT("desc", "msr_port"), 
+    DESC_MSR_LOGIC_ADAPTER("desc", "msr_logic_adapter"),
+    DESC_PWR_CASING("desc", "pwr_casing"),
+    DESC_PWR_PORT("desc", "pwr_port"), 
+    DESC_PWR_LOGIC_ADAPTER("desc", "pwr_logic_adapter"),
+    DESC_RBMK_CASING("desc", "rbmk_casing"),
+    DESC_RBMK_PORT("desc", "rbmk_port"), 
+    DESC_RBMK_LOGIC_ADAPTER("desc", "rbmk_logic_adapter"),
+    DESC_ICF_CASING("desc", "icf_casing"),
+    DESC_ICF_CTRL("desc", "icf_ctrl"),
+    DESC_ICF_PORT("desc", "icf_port"),
+    DESC_ICF_FOCUS_MATRIX("desc", "icf_focus_matrix"),
+    FISSION_PORT_MODE_OUTPUT_ACTIVATION("msr", "activation"),
+    CFG_RTG_GEN_PER_TICK("cfg", "rtg_gen_per_tick"), 
+    DESC_NUKE("desc", "nuke"), 
+    NUC_XFORM("recipe.nuc_xform"), 
+    DESC_ARC_FURNACE("desc", "arc_furnace"), 
+    DESC_COMPRESSOR("desc", "compressor"),
+    COMPRESSOR("compressor", "compressor"), 
+    UPGRADE_OVERLOAD("item", "overload"),
+    DESC_UPGRADE_OVERLOAD("desc", "overload"), 
+    DESC_COMBUSTION_CHAMBER("desc", "combustion_chamber"), 
+    COMBUSTION_CHAMBER("block", "combustion_chamber"),
+    DESC_GAS_ELECTROLYZER("desc", "gas_electrolyzer"),
+    GAS_ELECTROLYZER("block", "gas_electrolyzer"), 
+    DESC_IRRADIATION_ASSEMBLY("desc", "irradiation_assembly");
+
+    private final String key;
+
+    private MekNTLang(@Nonnull String type, @Nonnull String path) {
+        this(Util.makeDescriptionId(type, MekNT.res(path)));
+    }
+
+    private MekNTLang(String key) {
+        this.key = key;
+   }
+
+    public String getTranslationKey() {
+        return this.key;
+    }
+
+}

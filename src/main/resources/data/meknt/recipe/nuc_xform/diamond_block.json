@@ -1,0 +1,14 @@
+{
+  "type": "meknt:nuc_xform",
+  "in": {
+    "tag": "meknt:blocks/carbon_nd"
+  },
+  "out": {
+    "id": "minecraft:diamond_block",
+    "count": 1
+  },
+  "radMin": 20,
+  "radMax": 50,
+  "pMin": 0.05,
+  "pMax": 0.3
+}

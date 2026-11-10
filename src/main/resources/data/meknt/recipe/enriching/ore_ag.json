@@ -1,0 +1,11 @@
+{
+    "type": "mekanism:enriching",
+    "input": {
+        "count": 1,
+        "tag": "c:ores/ag"
+    },
+    "output": {
+        "count": 2,
+        "id": "meknt:dust_ag"
+    }
+}

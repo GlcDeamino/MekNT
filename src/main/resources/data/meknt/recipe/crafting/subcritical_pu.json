@@ -1,0 +1,21 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "category": "misc",
+    "key": {
+        "#": {
+            "item": "mekanism:pellet_plutonium"
+        },
+        "C": {
+            "item": "mekanism:pellet_polonium"
+        }
+    },
+    "pattern": [
+        "###",
+        "#C#",
+        "###"
+    ],
+    "result": {
+        "count": 1,
+        "id": "meknt:subcritical_pu"
+    }
+}

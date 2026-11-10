@@ -1,0 +1,11 @@
+{
+    "type": "mekanism:enriching",
+    "input": {
+        "count": 3,
+        "tag": "c:raw_materials/th"
+    },
+    "output": {
+        "count": 4,
+        "id": "meknt:dust_th"
+    }
+}

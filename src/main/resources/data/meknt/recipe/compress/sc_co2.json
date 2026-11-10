@@ -1,0 +1,12 @@
+{
+    "type": "meknt:compress",
+    "in": {
+        "amount": 1,
+        "chemical": "meknt:co2"
+    },
+    "out": {
+        "amount": 1,
+        "id": "meknt:sc_co2"
+    },
+    "overload": false
+}

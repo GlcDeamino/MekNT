@@ -1,0 +1,15 @@
+{
+    "type": "meknt:combustion",
+    "fuel": {
+        "amount": 1,
+        "chemical": "mekanism:carbon"
+    },
+    "oxidizer": {
+        "amount": 1,
+        "chemical": "mekanism:oxygen"
+    },
+    "out": {
+        "amount": 1,
+        "id": "meknt:co2"
+    }
+}

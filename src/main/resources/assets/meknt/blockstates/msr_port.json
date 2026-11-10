@@ -1,0 +1,16 @@
+{
+    "variants": {
+        "mode=input": {
+            "model": "meknt:block/msr/port_input"
+        },
+        "mode=output_coolant": {
+            "model": "meknt:block/msr/port_output_coolant"
+        },
+        "mode=output_waste": {
+            "model": "meknt:block/msr/port_output_waste"
+        },
+        "mode=output_activation": {
+            "model": "meknt:block/msr/port_output_activation"
+        }
+    }
+}

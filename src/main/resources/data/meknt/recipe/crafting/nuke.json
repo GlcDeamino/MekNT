@@ -1,0 +1,27 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "category": "misc",
+    "key": {
+        "M": {
+            "item": "mekanism:basic_control_circuit"
+        },
+        "R": {
+            "item": "minecraft:redstone"
+        },
+        "C": {
+            "item": "meknt:fission_core"
+        },
+        "#": {
+            "tag": "c:ingots/lead" 
+        }
+    },
+    "pattern": [
+        "#M#",
+        "#C#",
+        "#R#"
+    ],
+    "result": {
+        "count": 1,
+        "id": "meknt:nuke"
+    }
+}

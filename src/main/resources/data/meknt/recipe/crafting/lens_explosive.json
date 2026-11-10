@@ -1,0 +1,18 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "category": "misc",
+    "key": {
+        "G": {
+            "item": "minecraft:gunpowder"
+        }
+    },
+    "pattern": [
+        "G  ",
+        "GG ",
+        "GGG"
+    ],
+    "result": {
+        "count": 1,
+        "id": "meknt:lens_explosive"
+    }
+}

@@ -1,0 +1,24 @@
+package mc.mod.meknt.base;
+
+import java.util.function.LongSupplier;
+import java.util.function.Supplier;
+
+public class Splr {
+    public static LongSupplier const_long(long val) {
+        return new LongSupplier() {
+            @Override 
+            public long getAsLong() {
+                return val;
+            }
+        };
+    }
+
+    public static <T> Supplier<T> null_s() {
+        return new Supplier<T>() {
+            @Override
+            public T get() {
+                return null;
+            }
+        };
+    }
+}

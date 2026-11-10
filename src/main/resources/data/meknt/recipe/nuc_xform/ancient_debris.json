@@ -1,0 +1,14 @@
+{
+  "type": "meknt:nuc_xform",
+  "in": {
+    "item": "minecraft:bone_block"
+  },
+  "out": {
+    "id": "minecraft:ancient_debris",
+    "count": 1
+  },
+  "radMin": 50,
+  "radMax": 70,
+  "pMin": 0.01,
+  "pMax": 0.1
+}

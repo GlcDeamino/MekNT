@@ -1,0 +1,23 @@
+{
+    "ctm": {
+        "ctm_version": 1,
+        "type": "CTM",
+        "layer": "SOLID",
+        "textures": [
+            "meknt:ctm/rbmk_logic_adapter"
+        ],
+        "extra": {
+            "connect_to": [
+                {
+                    "block": "meknt:rbmk_casing"
+                },
+                {
+                    "block": "meknt:rbmk_port"
+                },
+                {
+                    "block": "meknt:rbmk_logic_adapter"
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "mc.mod.meknt.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "FissionDataMixin",
+    "FissionValiMixin",
+    "MixinOreType",
+    "MixinUpgrade",
+    "MixinUpgradeUtils"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

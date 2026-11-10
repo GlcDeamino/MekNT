@@ -1,0 +1,15 @@
+{
+    "type": "meknt:electrolysis",
+    "in": {
+        "amount": 2,
+        "chemical": "mekanism:hydrofluoric_acid"
+    },
+    "left": {
+        "amount": 1,
+        "id": "mekanism:hydrogen"
+    },
+    "right": {
+        "amount": 1,
+        "id": "meknt:f2"
+    }
+}

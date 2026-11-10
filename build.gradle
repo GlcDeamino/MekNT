@@ -1,0 +1,69 @@
+plugins {
+    id 'eclipse'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+        filter {
+            includeGroup "maven.modrinth"
+        }
+    }
+}
+
+dependencies {
+    implementation "maven.modrinth:fRiHVvU7:5sIPA1To"
+    implementation "maven.modrinth:nvQzSEkH:eYz2YBGT"
+    implementation "maven.modrinth:Ce6I4WUE:5KzzycBT"
+    implementation "maven.modrinth:OFVYKsAk:a6gl7srE"
+}
+
+version = '0.0.0'
+base.archivesName = "meknt"
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = "21.1.232"
+    mods {
+        meknt { sourceSet sourceSets.main }
+    }
+    runs {
+        client { client() }
+        server { server() }
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+def genOut     = layout.buildDirectory.dir('generated/gen')
+def genProject = project(':gen')
+def genSrcDir  = genProject.file('src/main/cpp')
+def genExe     = genProject.layout.buildDirectory.file('exe/main/debug/gen')
+
+def runGen = tasks.register('runGen', Exec) {
+    description = 'Compile and run C++ code generators (always)'
+    group       = 'build'
+    dependsOn   ':gen:linkDebug'
+
+    inputs.dir(genSrcDir)
+    outputs.dir(genOut)
+    outputs.upToDateWhen { false }
+
+    executable genExe.get().asFile.absolutePath
+    args genOut.get().asFile.absolutePath
+}
+
+tasks.named('compileJava') { dependsOn runGen }
+sourceSets.main.java.srcDir(genOut)
