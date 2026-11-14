@@ -2,8 +2,10 @@ package mc.mod.meknt.mb.icf;
 
 import java.util.EnumSet;
 
+import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import mc.mod.meknt.MekNT;
 import mc.mod.meknt.consts.NTBlockDef;
+import mc.mod.meknt.mb.abc.FusionFormSpec;
 import mc.mod.meknt.tile.icf.ICFCtrl;
 import mekanism.common.MekanismLang;
 import mekanism.common.content.blocktype.BlockType;
@@ -21,6 +23,7 @@ import mekanism.generators.common.registries.GeneratorsBlockTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkAccess;
 
 public class ICFVali extends CuboidStructureValidator<ICFData> {
     private static final VoxelCuboid BOUNDS555 = new VoxelCuboid(5, 5, 5);
@@ -98,10 +101,22 @@ public class ICFVali extends CuboidStructureValidator<ICFData> {
         } else if (BlockType.is(block, NTBlockDef.ICF_PORT)) {
             return CasingType.VALVE;
         } else if (BlockType.is(block, NTBlockDef.ICF_CTRL,
-                GeneratorsBlockTypes.FUSION_REACTOR_LOGIC_ADAPTER, GeneratorsBlockTypes.LASER_FOCUS_MATRIX)) {
+                GeneratorsBlockTypes.FUSION_REACTOR_LOGIC_ADAPTER, NTBlockDef.ICF_FOCUS_MATRIX)) {
             return CasingType.OTHER;
         }
         return CasingType.INVALID;
+    }
+
+    @Override 
+    public FormationResult postcheck(ICFData structure, Long2ObjectMap<ChunkAccess> chunkMap) {
+        
+        if (is777Cuboid(cuboid)) {
+            structure.applyForm(FusionFormSpec.scaled(0, 1.5e9, 1.5));
+        } else if (is555Cuboid(cuboid)) {
+            structure.applyForm(FusionFormSpec.scaled(0, 1e9, 1));
+        }
+
+        return FormationResult.SUCCESS;
     }
 
     @Override

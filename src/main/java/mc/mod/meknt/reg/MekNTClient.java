@@ -17,6 +17,7 @@ import mc.mod.meknt.client.gui.rbmk.GUIRBMK;
 import mc.mod.meknt.client.gui.rbmk.GUIRBMKLogicAdapter;
 import mc.mod.meknt.client.gui.rbmk.GUIRBMKStats;
 import mc.mod.meknt.client.item.ICFPelletColor;
+import mc.mod.meknt.client.render.RenderICF;
 import mc.mod.meknt.client.render.RenderMSR;
 import mc.mod.meknt.client.render.RenderPWR;
 import mc.mod.meknt.client.render.RenderRBMK;
@@ -79,6 +80,7 @@ public class MekNTClient {
         event.registerBlockEntityRenderer(MekNTTile.MSR_CASING.get(), RenderMSR::new);
         event.registerBlockEntityRenderer(MekNTTile.PWR_CASING.get(), RenderPWR::new);
         event.registerBlockEntityRenderer(MekNTTile.RBMK_CASING.get(), RenderRBMK::new);
+        event.registerBlockEntityRenderer(MekNTTile.ICF_CASING.get(), RenderICF::new);
         event.registerEntityRenderer(MekNTEntity.NUKE.get(), NukeRenderer::new);
     }
 

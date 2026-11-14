@@ -12,7 +12,6 @@ import mekanism.api.text.IHasTextComponent;
 import mekanism.api.text.ILangEntry;
 import mekanism.common.block.attribute.Attribute;
 import mekanism.common.block.attribute.AttributeState;
-import mekanism.generators.common.GeneratorsLang;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -26,7 +25,7 @@ import net.minecraft.world.level.block.state.properties.Property;
 import org.jetbrains.annotations.NotNull;
 
 public class AttrFissionPortMode implements AttributeState {
-   public static final EnumProperty<FissionPortMode> modeProperty = EnumProperty.create("mode", FissionPortMode.class);
+   public static final EnumProperty<FissionPortMode> prop = EnumProperty.create("mode", FissionPortMode.class);
 
    public AttrFissionPortMode() {
    }
@@ -34,7 +33,7 @@ public class AttrFissionPortMode implements AttributeState {
    @SuppressWarnings("null")
    public BlockState copyStateData(BlockState oldState, BlockState newState) {
       if (Attribute.has(newState, AttrFissionPortMode.class)) {
-         newState = (BlockState)newState.setValue(modeProperty, (FissionPortMode)oldState.getValue(modeProperty));
+         newState = (BlockState)newState.setValue(prop, (FissionPortMode)oldState.getValue(prop));
       }
 
       return newState;
@@ -42,19 +41,19 @@ public class AttrFissionPortMode implements AttributeState {
 
    @SuppressWarnings("null")
    public BlockState getDefaultState(@NotNull BlockState state) {
-      return (BlockState)state.setValue(modeProperty, AttrFissionPortMode.FissionPortMode.INPUT);
+      return (BlockState)state.setValue(prop, AttrFissionPortMode.FissionPortMode.INPUT);
    }
 
    public void fillBlockStateContainer(Block block, List<Property<?>> properties) {
-      properties.add(modeProperty);
+      properties.add(prop);
    }
 
    @NothingNullByDefault
    public static enum FissionPortMode implements StringRepresentable, IHasTextComponent.IHasEnumNameTextComponent, IIncrementalEnum<FissionPortMode> {
-      INPUT("input", GeneratorsLang.FISSION_PORT_MODE_INPUT, EnumColor.BRIGHT_GREEN),
-      OUTPUT_WASTE("output_waste", GeneratorsLang.FISSION_PORT_MODE_OUTPUT_WASTE, EnumColor.BROWN),
-      OUTPUT_COOLANT("output_coolant", GeneratorsLang.FISSION_PORT_MODE_OUTPUT_COOLANT, EnumColor.DARK_AQUA),
-      OUTPUT_ACTIVATION("output_activation", MekNTLang.FISSION_PORT_MODE_OUTPUT_ACTIVATION, EnumColor.AQUA);
+      INPUT("input", MekNTLang.FISSION_PORT_MODE_INPUT, EnumColor.BRIGHT_GREEN),
+      OUTPUT_WASTE("output_waste", MekNTLang.FISSION_PORT_MODE_WASTE, EnumColor.BROWN),
+      OUTPUT_COOLANT("output_coolant", MekNTLang.FISSION_PORT_MODE_COOLANT, EnumColor.DARK_AQUA),
+      OUTPUT_ACTIVATION("output_activation", MekNTLang.FISSION_PORT_MODE_ACTIVATION, EnumColor.AQUA);
 
       @SuppressWarnings("null")
       public static final IntFunction<FissionPortMode> BY_ID = ByIdMap.continuous(Enum::ordinal, values(), OutOfBoundsStrategy.WRAP);

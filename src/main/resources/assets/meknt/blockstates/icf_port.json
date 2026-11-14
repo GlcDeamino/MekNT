@@ -1,9 +1,12 @@
 {
   "variants": {
-    "active=false": {
+    "mode=input": {
       "model": "mekanismgenerators:block/fusion/port"
     },
-    "active=true": {
+    "mode=output_product": {
+      "model": "mekanismgenerators:block/fusion/port_output"
+    },
+    "mode=output_coolant": {
       "model": "mekanismgenerators:block/fusion/port_output"
     }
   }

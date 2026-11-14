@@ -8,7 +8,7 @@ import javax.annotation.Nullable;
 
 import mc.mod.meknt.base.IChemTank;
 import mc.mod.meknt.base.OChemTank;
-import mc.mod.meknt.base.Splr;
+import mc.mod.meknt.base.Supply;
 import mc.mod.meknt.consts.NTUpgradeDef;
 import mc.mod.meknt.recipe.Compress;
 import mc.mod.meknt.reg.MekNTBlock;
@@ -35,7 +35,7 @@ public class Compressor extends Processor<Compressor> {
 
     public BasicChemicalTank in;
     public BasicChemicalTank out;
-    public static final LongSupplier energyUsage = Splr.const_long(32000l);
+    public static final LongSupplier energyUsage = Supply.const_long(32000l);
     private List<BlockCapabilityCache<IChemicalHandler, Direction>> push = Collections.emptyList();
 
     public Compressor(BlockPos pos, BlockState state) {
@@ -45,8 +45,8 @@ public class Compressor extends Processor<Compressor> {
     @Override
     public IChemicalTankHolder getInitialChemicalTanks(IContentsListener l) {
         ChemicalTankHelper b = ChemicalTankHelper.forSide(facingSupplier);
-        b.addTank(in = new IChemTank<SingleChemicalRecipeInput, Compress>(Splr.const_long(32000l), l, MekNTRecipe.COMPRESS.get(), r -> r.in), RelativeSide.LEFT);
-        b.addTank(out = new OChemTank(Splr.const_long(3200l), l), RelativeSide.RIGHT);
+        b.addTank(in = new IChemTank<SingleChemicalRecipeInput, Compress>(Supply.const_long(32000l), l, MekNTRecipe.COMPRESS.get(), r -> r.in), RelativeSide.LEFT);
+        b.addTank(out = new OChemTank(Supply.const_long(3200l), l), RelativeSide.RIGHT);
         return b.build();
     }
 

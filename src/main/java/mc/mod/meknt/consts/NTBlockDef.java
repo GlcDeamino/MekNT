@@ -4,7 +4,7 @@ import java.util.function.LongSupplier;
 
 import mc.mod.meknt.cfg.MekNTCfg;
 import mc.mod.meknt.MekNTLang;
-import mc.mod.meknt.base.Splr;
+import mc.mod.meknt.base.Supply;
 import mc.mod.meknt.reg.MekNTContainer;
 import mc.mod.meknt.reg.MekNTTile;
 import mc.mod.meknt.tile.ArcFurnace;
@@ -20,6 +20,7 @@ import mc.mod.meknt.tile.pwr.PWRCasing;
 import mc.mod.meknt.tile.pwr.PWRLogicAdapter;
 import mc.mod.meknt.tile.pwr.PWRPort;
 import mc.mod.meknt.tile.attr.AttrFissionPortMode;
+import mc.mod.meknt.tile.attr.AttrFusionPortMode;
 import mc.mod.meknt.tile.icf.ICFCasing;
 import mc.mod.meknt.tile.icf.ICFCtrl;
 import mc.mod.meknt.tile.icf.ICFFocusMatrix;
@@ -150,6 +151,7 @@ public class NTBlockDef {
                         .withSound(GeneratorsSounds.FUSION_REACTOR)
                         .externalMultiblock()
                         .withComputerSupport("icfPort")
+                        .with(new Attribute[] { new AttrFusionPortMode() })
                         .build();
 
         public static final BlockTypeTile<ICFCtrl> ICF_CTRL = BlockTileBuilder
@@ -170,7 +172,7 @@ public class NTBlockDef {
         public static final Machine<ArcFurnace> ARC_FURNACE = MachineBuilder
                         .createMachine(() -> MekNTTile.ARC_FURNACE, MekNTLang.DESC_ARC_FURNACE)
                         .withGui(() -> MekNTContainer.ARC_FURNACE)
-                        .withEnergyConfig(Splr.const_long(640000l))
+                        .withEnergyConfig(Supply.const_long(640000l))
                         .withSupportedUpgrades(new Upgrade[] { Upgrade.SPEED, Upgrade.ENERGY })
                         .withCustomShape(NTShapeDef.ARC_FURNACE)
                         .withBounding(new HandleBoundingBlock() {
@@ -187,7 +189,7 @@ public class NTBlockDef {
         public static final Machine<Compressor> COMPRESSOR = MachineBuilder
                         .createMachine(() -> MekNTTile.COMPRESSOR, MekNTLang.DESC_COMPRESSOR)
                         .withGui(() -> MekNTContainer.COMPRESSOR, MekNTLang.COMPRESSOR)
-                        .withEnergyConfig(Splr.const_long(640000l))
+                        .withEnergyConfig(Supply.const_long(640000l))
                         .withSupportedUpgrades(new Upgrade[] { Upgrade.SPEED, Upgrade.ENERGY, NTUpgradeDef.OVERLOAD })
                         .withCustomShape(NTShapeDef.BLOCK)
                         .withComputerSupport("compressor")
@@ -197,7 +199,7 @@ public class NTBlockDef {
         public static final Machine<CombustionChamber> COMBUSTION_CHAMBER = MachineBuilder
                         .createMachine(() -> MekNTTile.COMBUSTION_CHAMBER, MekNTLang.DESC_COMBUSTION_CHAMBER)
                         .withGui(() -> MekNTContainer.COMBUSTION_CHAMBER, MekNTLang.COMBUSTION_CHAMBER)
-                        .withEnergyConfig(Splr.const_long(640000l))
+                        .withEnergyConfig(Supply.const_long(640000l))
                         .withSupportedUpgrades(new Upgrade[] { Upgrade.SPEED })
                         .withCustomShape(NTShapeDef.BLOCK)
                         .withComputerSupport("combustionChamber")
@@ -207,7 +209,7 @@ public class NTBlockDef {
         public static final Machine<GasElectrolyzer> GAS_ELECTROLYZER = MachineBuilder
                         .createMachine(() -> MekNTTile.GAS_ELECTROLYZER, MekNTLang.DESC_GAS_ELECTROLYZER)
                         .withGui(() -> MekNTContainer.GAS_ELECTROLYZER, MekNTLang.GAS_ELECTROLYZER)
-                        .withEnergyConfig(Splr.const_long(640000l))
+                        .withEnergyConfig(Supply.const_long(640000l))
                         .withSupportedUpgrades(new Upgrade[] { Upgrade.SPEED, Upgrade.ENERGY })
                         .withCustomShape(NTShapeDef.BLOCK)
                         .withComputerSupport("gasElectrolyzer")

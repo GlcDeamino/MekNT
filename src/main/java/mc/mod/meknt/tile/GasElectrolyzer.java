@@ -8,7 +8,7 @@ import javax.annotation.Nullable;
 
 import mc.mod.meknt.base.IChemTank;
 import mc.mod.meknt.base.OChemTank;
-import mc.mod.meknt.base.Splr;
+import mc.mod.meknt.base.Supply;
 import mc.mod.meknt.recipe.Electrolysis;
 import mc.mod.meknt.reg.MekNTBlock;
 import mc.mod.meknt.reg.MekNTRecipe;
@@ -34,7 +34,7 @@ public class GasElectrolyzer extends Processor<GasElectrolyzer> {
     public BasicChemicalTank in;
     public BasicChemicalTank left;
     public BasicChemicalTank right;
-    public static final LongSupplier energyUsage = Splr.const_long(32000l);
+    public static final LongSupplier energyUsage = Supply.const_long(32000l);
     private List<BlockCapabilityCache<IChemicalHandler, Direction>> push_l = Collections.emptyList();
     private List<BlockCapabilityCache<IChemicalHandler, Direction>> push_r = Collections.emptyList();
 
@@ -45,9 +45,9 @@ public class GasElectrolyzer extends Processor<GasElectrolyzer> {
     @Override
     public IChemicalTankHolder getInitialChemicalTanks(IContentsListener l) {
         ChemicalTankHelper b = ChemicalTankHelper.forSide(facingSupplier);
-        b.addTank(in = new IChemTank<>(Splr.const_long(2400l), l, MekNTRecipe.ELECTROLYSIS.get(), r -> r.in), RelativeSide.FRONT);
-        b.addTank(left = new OChemTank(Splr.const_long(2400l), l), RelativeSide.LEFT);
-        b.addTank(right = new OChemTank(Splr.const_long(2400l), l), RelativeSide.RIGHT);
+        b.addTank(in = new IChemTank<>(Supply.const_long(2400l), l, MekNTRecipe.ELECTROLYSIS.get(), r -> r.in), RelativeSide.FRONT);
+        b.addTank(left = new OChemTank(Supply.const_long(2400l), l), RelativeSide.LEFT);
+        b.addTank(right = new OChemTank(Supply.const_long(2400l), l), RelativeSide.RIGHT);
         return b.build();
     }
 

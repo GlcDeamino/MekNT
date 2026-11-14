@@ -20,14 +20,12 @@ import mekanism.api.chemical.Chemical;
 import mekanism.api.chemical.ChemicalStack;
 import mekanism.api.chemical.IChemicalHandler;
 import mekanism.api.chemical.IChemicalTank;
-import mekanism.api.energy.IEnergyContainer;
 import mekanism.api.fluid.IExtendedFluidTank;
 import mekanism.api.heat.HeatAPI;
 import mekanism.api.heat.HeatAPI.HeatTransfer;
 import mekanism.api.heat.IHeatCapacitor;
 import mekanism.api.math.MathUtils;
 import mekanism.common.capabilities.chemical.VariableCapacityChemicalTank;
-import mekanism.common.capabilities.energy.VariableCapacityEnergyContainer;
 import mekanism.common.capabilities.fluid.VariableCapacityFluidTank;
 import mekanism.common.capabilities.heat.ITileHeatHandler;
 import mekanism.common.capabilities.heat.VariableHeatCapacitor;
@@ -43,7 +41,6 @@ import mekanism.common.lib.multiblock.IValveHandler;
 import mekanism.common.lib.multiblock.MultiblockData;
 import mekanism.common.registries.MekanismChemicals;
 import mekanism.common.tile.prefab.TileEntityStructuralMultiblock;
-import mekanism.common.util.CableUtils;
 import mekanism.common.util.ChemicalUtil;
 import mekanism.common.util.HeatUtils;
 import mekanism.common.util.MekanismUtils;
@@ -81,7 +78,7 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
     private static final double burnRatio = 1;
 
     // ===== [常数层] 机器本体热学常数：保留，非配方驱动、非堆型驱动 =====
-    private static final double plasmaHeatCapacity = 100;
+    private static final double plasmaHeatCapacity = 0.1;
     private static final double caseHeatCapacity = 1;
     private static final double inverseInsulation = 100000;
     private static final double plasmaCaseConductivity = 0.2;
@@ -91,10 +88,7 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
     @ContainerSync(tags = STATS_TAB)
     private double formMaxPlasmaTemp  = 0;            // <=0 表示"尚未设置 / 不设上限"
     private long   formFuelCapacity   = 0;            // 0 表示回退到 config 基础值
-    private long   formEnergyCapacity = 0;            // 0 表示回退到 config 基础值
 
-
-    private final List<EnergyOutputTarget> energyOutputTargets = new ArrayList<>();
     private final List<CapabilityOutputTarget<IChemicalHandler>> chemicalOutputTargets = new ArrayList<>();
     private final Set<ITileHeatHandler> heatHandlers = new ObjectOpenHashSet<>();
 
@@ -102,7 +96,6 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
     private boolean burning = false;
 
     @ContainerSync
-    public IEnergyContainer energyContainer;
     public IHeatCapacitor heatCapacitor;
 
     @ContainerSync(tags = HEAT_TAB)
@@ -164,10 +157,6 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
               (Predicate<ChemicalStack>) chem -> FUEL_OUT.contains(chem.getChemical()), createSaveAndComparator()));
         chemicalTanks.add(steamTank = VariableCapacityChemicalTank.output(this, this::getMaxSteam, chemical -> chemical.is(MekanismChemicals.STEAM), this));
         fluidTanks.add(waterTank = VariableCapacityFluidTank.input(this, this::getMaxWater, fluid -> fluid.is(FluidTags.WATER), this));
-        // [堆型] 能量缓存同样改为读 formEnergyCapacity 的 supplier。
-        //        若你的 Mekanism 版本没有 VariableCapacityEnergyContainer.output(LongSupplier, holder) 这个重载，
-        //        就在 applyForm 里按新容量重建容器（见下方 applyForm 注释里的备选写法）。
-        energyContainers.add(energyContainer = VariableCapacityEnergyContainer.output(this::getEnergyCapacity, this));
         heatCapacitors.add(heatCapacitor = VariableHeatCapacitor.create(caseHeatCapacity, FusionData::getInverseConductionCoefficient,
               () -> inverseInsulation, () -> biomeAmbientTemp, this));
         inventorySlots.add(reactorSlot = ReactorInventorySlot.at(stack -> stack.getItem() instanceof ItemHohlraum, this, 85, 39));
@@ -203,12 +192,6 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
         this.formTier = form.tier();
         this.formMaxPlasmaTemp = form.maxPlasmaTemp();
         this.formFuelCapacity = form.fuelCapacity();
-        this.formEnergyCapacity = form.energyCapacity();
-
-        // 若你的版本 VariableCapacityEnergyContainer 是固定容量，用下面这段重建代替上面构造里的 supplier：
-        //   energyContainers.removeIf(c -> c == energyContainer);
-        //   energyContainers.add(energyContainer = VariableCapacityEnergyContainer.output(formEnergyCapacity, this));
-        // 并把构造里的 energyContainers.add(...) 换成用 config 基础值的占位。
 
         clampCachesToForm();
         // 堆型上限可能低于当前等离子温度（例如拆小重建），回压一次。
@@ -224,9 +207,6 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
             if (t.getStack().getAmount() > t.getCapacity()) {
                 t.setStackSize(t.getCapacity(), Action.EXECUTE);
             }
-        }
-        if (energyContainer != null && !energyContainer.isEmpty() && energyContainer.getEnergy() > getEnergyCapacity()) {
-            energyContainer.setEnergy(getEnergyCapacity());
         }
     }
 
@@ -244,11 +224,6 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
     /** 燃料/产物罐容量：堆型给定值优先，未注入时回退 config 基础值。 */
     public long getFuelCapacity() {
         return formFuelCapacity > 0 ? formFuelCapacity : MekanismGeneratorsConfig.generators.fusionFuelCapacity.get();
-    }
-
-    /** 能量缓存容量：堆型给定值优先，未注入时回退 config 基础值。 */
-    public long getEnergyCapacity() {
-        return formEnergyCapacity > 0 ? formEnergyCapacity : MekanismGeneratorsConfig.generators.fusionEnergyCapacity.get();
     }
 
     public final @Nullable Fusion recipe() {
@@ -337,9 +312,6 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
         boolean needsPacket = super.tick(world);
         long fuelBurned = 0;
 
-        // [改] 点火阈值取自当前配方。
-        // [堆型] 额外要求：配方的点火温度必须不超过本堆型能维持的上限，否则该燃料在这个尺寸的堆上点不着
-        //        （高温燃料 -> 需要更大的堆）。
         double ignition = getIgnitionTemp();
         double ceiling = getFormMaxPlasmaTemp();
         boolean ignitable = ignition > 0 && (ceiling <= 0 || ignition <= ceiling);
@@ -357,10 +329,6 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
         transferHeat();
         updateHeatCapacitors(null);
         updateTemperatures();
-
-        if (!energyOutputTargets.isEmpty() && !energyContainer.isEmpty()) {
-            CableUtils.emit(getActiveOutputs(energyOutputTargets), energyContainer);
-        }
 
         if (!chemicalOutputTargets.isEmpty() && !steamTank.isEmpty()) {
             ChemicalUtil.emit(getActiveOutputs(chemicalOutputTargets), steamTank);
@@ -380,12 +348,10 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
 
     @Override
     protected void updateEjectors(Level world) {
-        energyOutputTargets.clear();
         chemicalOutputTargets.clear();
         for (ValveData valve : valves) {
             TileEntityFusionReactorPort tile = WorldUtils.getTileEntity(TileEntityFusionReactorPort.class, world, valve.location);
             if (tile != null) {
-                tile.addEnergyTargetCapability(energyOutputTargets, valve.side);
                 tile.addGasTargetCapability(chemicalOutputTargets, valve.side);
             }
         }
@@ -452,7 +418,6 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
         double caseAirHeat = MekanismGeneratorsConfig.generators.fusionCasingThermalConductivity.get() * (lastCaseTemperature - biomeAmbientTemp);
         if (Math.abs(caseAirHeat) > HeatAPI.EPSILON) {
             heatCapacitor.handleHeat(-caseAirHeat);
-            energyContainer.insert(MathUtils.clampToLong(caseAirHeat * MekanismGeneratorsConfig.generators.fusionThermocoupleEfficiency.get()), Action.EXECUTE, AutomationType.INTERNAL);
         }
     }
 

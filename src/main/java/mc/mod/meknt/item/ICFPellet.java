@@ -26,14 +26,30 @@ public class ICFPellet extends Item implements ICustomCreativeTabContents {
         super(prop.stacksTo(1));
     }
 
+    public boolean isFull(@Nonnull ItemStack stack) {
+        IChemicalHandler gas = Capabilities.CHEMICAL.getCapability(stack);
+        if (gas != null && gas.getChemicalTanks() > 0) {
+            ChemicalStack stored = gas.getChemicalInTank(0);
+            if (!stored.isEmpty()) {
+                if (stored.getAmount() == gas.getChemicalTankCapacity(0)) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+            return false;
+        }
+        return false;
+    }
+
     @Override
     public void appendHoverText(@Nonnull ItemStack stack, @Nonnull Item.TooltipContext context, @Nonnull List<Component> tooltip, @Nonnull TooltipFlag flag) {
-        IChemicalHandler gasHandlerItem = Capabilities.CHEMICAL.getCapability(stack);
-        if (gasHandlerItem != null && gasHandlerItem.getChemicalTanks() > 0) {
-            ChemicalStack storedGas = gasHandlerItem.getChemicalInTank(0);
-            if (!storedGas.isEmpty()) {
-                tooltip.add(MekanismLang.STORED.translate(storedGas, storedGas.getAmount()));
-                if (storedGas.getAmount() == gasHandlerItem.getChemicalTankCapacity(0)) {
+        IChemicalHandler gas = Capabilities.CHEMICAL.getCapability(stack);
+        if (gas != null && gas.getChemicalTanks() > 0) {
+            ChemicalStack stored = gas.getChemicalInTank(0);
+            if (!stored.isEmpty()) {
+                tooltip.add(MekanismLang.STORED.translate(stored, stored.getAmount()));
+                if (stored.getAmount() == gas.getChemicalTankCapacity(0)) {
                     tooltip.add(GeneratorsLang.READY_FOR_REACTION.translateColored(EnumColor.DARK_GREEN));
                 } else {
                     tooltip.add(GeneratorsLang.INSUFFICIENT_FUEL.translateColored(EnumColor.DARK_RED));

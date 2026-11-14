@@ -1,0 +1,86 @@
+package mc.mod.meknt.client.render;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
+
+import mc.mod.meknt.mb.icf.ICFData;
+import mc.mod.meknt.tile.icf.ICFCasing;
+import mekanism.api.text.EnumColor;
+import mekanism.client.model.ModelEnergyCore;
+import mekanism.client.render.tileentity.MultiblockTileEntityRenderer;
+import mekanism.client.render.tileentity.RenderEnergyCube;
+import mekanism.generators.common.GeneratorsProfilerConstants;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context;
+import net.minecraft.util.Mth;
+import net.minecraft.util.profiling.ProfilerFiller;
+
+public class RenderICF extends MultiblockTileEntityRenderer<ICFData, ICFCasing> {
+
+    private static final double SCALE = 100_000_000;
+    private final ModelEnergyCore core;
+
+    public RenderICF(Context context) {
+        super(context);
+        core = new ModelEnergyCore(context.getModelSet());
+    }
+
+    @Override
+    protected void render(ICFCasing tile, ICFData multiblock, float partialTicks, PoseStack matrix, MultiBufferSource renderer,
+          int light, int overlayLight, ProfilerFiller profiler) {
+        long scaledTemp = Math.round(multiblock.getLastPlasmaTemp() / SCALE);
+        float ticks = Minecraft.getInstance().levelRenderer.getTicks() + partialTicks;
+        VertexConsumer buffer = renderer.getBuffer(core.RENDER_TYPE);
+        matrix.pushPose();
+        matrix.translate(0.5, -1.5, 0.5);
+
+        if (multiblock.isBurning()) {
+            float scale = 1 + 0.7F * sinDegrees(3.14F * scaledTemp + 135);
+            renderPart(matrix, buffer, overlayLight, EnumColor.RED, scale, ticks, -6, -7, 0, 36);
+
+            scale = 1 + 0.8F * sinDegrees(3 * scaledTemp);
+            renderPart(matrix, buffer, overlayLight, EnumColor.PINK, scale, ticks, 4, 4, 0, 36);
+
+            scale = 1 - 0.9F * sinDegrees(4 * scaledTemp + 90);
+            renderPart(matrix, buffer, overlayLight, EnumColor.ORANGE, scale, ticks, 5, -3, -35, 106);
+        } else if (!multiblock.pellet.isEmpty()) {
+            var stack = multiblock.pellet.getStack();
+            renderPart(matrix, buffer, overlayLight, stack.getItem().getBarColor(stack), 1, ticks, 1, 1, 0,0);
+        }
+
+        matrix.popPose();
+        endIfNeeded(renderer, core.RENDER_TYPE);
+    }
+
+    private static float sinDegrees(float degrees) {
+        return Mth.sin((degrees % 360) * Mth.DEG_TO_RAD);
+    }
+
+    @Override
+    protected String getProfilerSection() {
+        return GeneratorsProfilerConstants.FUSION_REACTOR;
+    }
+
+    private void renderPart(PoseStack matrix, VertexConsumer buffer, int overlayLight, EnumColor color, float scale, float ticks, int mult1, int mult2,
+          int shift1, int shift2) {
+        matrix.pushPose();
+        matrix.scale(scale, scale, scale);
+        matrix.mulPose(Axis.YP.rotationDegrees(ticks * mult1 + shift1));
+        matrix.mulPose(RenderEnergyCube.coreVec.rotationDegrees(ticks * mult2 + shift2));
+        core.render(matrix, buffer, LightTexture.FULL_BRIGHT, overlayLight, color, 1);
+        matrix.popPose();
+    }
+
+    private void renderPart(PoseStack matrix, VertexConsumer buffer, int overlayLight, int tint, float scale, float ticks, int mult1, int mult2,
+          int shift1, int shift2) {
+        matrix.pushPose();
+        matrix.scale(scale, scale, scale);
+        matrix.mulPose(Axis.YP.rotationDegrees(ticks * mult1 + shift1));
+        matrix.mulPose(RenderEnergyCube.coreVec.rotationDegrees(ticks * mult2 + shift2));
+        core.renderToBuffer(matrix, buffer, LightTexture.FULL_BRIGHT, overlayLight, tint);
+        matrix.popPose();
+    }
+}

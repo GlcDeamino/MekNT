@@ -6,6 +6,7 @@ import mc.mod.meknt.tile.CombustionChamber;
 import mc.mod.meknt.tile.Compressor;
 import mc.mod.meknt.tile.GasElectrolyzer;
 import mc.mod.meknt.tile.RTGTile;
+import mc.mod.meknt.tile.icf.ICFCasing;
 import mc.mod.meknt.tile.msr.MSRCasing;
 import mc.mod.meknt.tile.msr.MSRLogicAdapter;
 import mc.mod.meknt.tile.pwr.PWRCasing;
@@ -49,6 +50,10 @@ public class MekNTContainer {
             .registerEmpty("rbmk_stats", RBMKCasing.class);
     public static final ContainerTypeRegistryObject<EmptyTileContainer<RBMKLogicAdapter>> RBMK_LOGIC_ADAPTER = REG
             .registerEmpty(MekNTBlock.RBMK_LOGIC_ADAPTER, RBMKLogicAdapter.class);
+
+    // ICF
+    public static final ContainerTypeRegistryObject<MekanismTileContainer<ICFCasing>> ICF = REG
+            .custom("icf", ICFCasing.class).offset(10, 91).build();
     
     
     // 机器

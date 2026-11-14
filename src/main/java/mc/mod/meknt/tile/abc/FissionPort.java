@@ -52,7 +52,7 @@ public abstract class FissionPort<Data extends FissionData<?>> extends FissionCa
           Capabilities.CHEMICAL.block(),
           Capabilities.FLUID.block()
     );
-    private final Predicate<FissionPortMode> MODE_MATCHES = mode -> mode == getMode();
+    private final Predicate<FissionPortMode> MODE_MATCHES = mode -> mode == mode();
 
     @SuppressWarnings("null")
     @Nullable
@@ -71,13 +71,13 @@ public abstract class FissionPort<Data extends FissionData<?>> extends FissionCa
     @NotNull
     @Override
     public IChemicalTankHolder getInitialChemicalTanks(IContentsListener listener) {
-        return side -> getMultiblock().getChemicalTanks(getMode());
+        return side -> getMultiblock().getChemicalTanks(mode());
     }
 
     @NotNull
     @Override
     protected IFluidTankHolder getInitialFluidTanks(IContentsListener listener) {
-        return side -> getMode() == FissionPortMode.INPUT ? getMultiblock().getFluidTanks(side) : Collections.emptyList();
+        return side -> mode() == FissionPortMode.INPUT ? getMultiblock().getFluidTanks(side) : Collections.emptyList();
     }
 
     @NotNull
@@ -106,15 +106,15 @@ public abstract class FissionPort<Data extends FissionData<?>> extends FissionCa
 
     @SuppressWarnings("null")
     @ComputerMethod
-    FissionPortMode getMode() {
-        return getBlockState().getValue(AttrFissionPortMode.modeProperty);
+    FissionPortMode mode() {
+        return getBlockState().getValue(AttrFissionPortMode.prop);
     }
 
     @SuppressWarnings("null")
     @ComputerMethod
     void setMode(FissionPortMode mode) {
-        if (mode != getMode()) {
-            level.setBlockAndUpdate(worldPosition, getBlockState().setValue(AttrFissionPortMode.modeProperty, mode));
+        if (mode != mode()) {
+            level.setBlockAndUpdate(worldPosition, getBlockState().setValue(AttrFissionPortMode.prop, mode));
             invalidateCapabilitiesAll(portCapabilities);
         }
     }
@@ -123,7 +123,7 @@ public abstract class FissionPort<Data extends FissionData<?>> extends FissionCa
     @Override
     public InteractionResult onSneakRightClick(Player player) {
         if (!isRemote()) {
-            FissionPortMode mode = getMode().getNext();
+            FissionPortMode mode = mode().getNext();
             setMode(mode);
             player.displayClientMessage(MekanismLang.BOILER_VALVE_MODE_CHANGE.translateColored(EnumColor.GRAY, mode), true);
         }
@@ -162,12 +162,12 @@ public abstract class FissionPort<Data extends FissionData<?>> extends FissionCa
 
     @ComputerMethod
     void incrementMode() {
-        setMode(getMode().getNext());
+        setMode(mode().getNext());
     }
 
     @ComputerMethod
     void decrementMode() {
-        setMode(getMode().getPrevious());
+        setMode(mode().getPrevious());
     }
     //End methods IComputerTile
 }

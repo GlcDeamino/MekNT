@@ -3,7 +3,7 @@ package mc.mod.meknt.base;
 import java.util.function.LongSupplier;
 import java.util.function.Supplier;
 
-public class Splr {
+public class Supply {
     public static LongSupplier const_long(long val) {
         return new LongSupplier() {
             @Override 

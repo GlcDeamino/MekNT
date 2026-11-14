@@ -1,7 +1,7 @@
 package mc.mod.meknt.tile;
 
 import mc.mod.meknt.base.EChemTank;
-import mc.mod.meknt.base.Splr;
+import mc.mod.meknt.base.Supply;
 import mc.mod.meknt.reg.MekNTBlock;
 import mekanism.api.IContentsListener;
 import mekanism.common.capabilities.holder.chemical.ChemicalTankHelper;
@@ -30,14 +30,14 @@ public class ArcFurnace extends TileEntityMekanism implements IBoundingBlock, IH
 
     @Override 
     public IChemicalTankHolder getInitialChemicalTanks(IContentsListener l) {
-        ChemicalTankHelper b = ChemicalTankHelper.forSide(Splr.null_s());
-        b.addTank(extra = new EChemTank(Splr.const_long(ticker), l));
+        ChemicalTankHelper b = ChemicalTankHelper.forSide(Supply.null_s());
+        b.addTank(extra = new EChemTank(Supply.const_long(ticker), l));
         return b.build();
     }
 
     @Override 
     public IInventorySlotHolder getInitialInventory(IContentsListener l) {
-        InventorySlotHelper b = InventorySlotHelper.forSide(Splr.null_s());
+        InventorySlotHelper b = InventorySlotHelper.forSide(Supply.null_s());
         ins = new InputInventorySlot[27];
         for (int x = 0; x < 9; ++x)
         for (int y = 0; y < 3; ++y) {

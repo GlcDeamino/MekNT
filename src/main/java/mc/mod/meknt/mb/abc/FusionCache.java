@@ -46,7 +46,6 @@ public class FusionCache<Data extends FusionData<?>> extends MultiblockCache<Dat
         formTier           = Math.max(formTier, other.formTier);
         formMaxPlasmaTemp  = Math.max(formMaxPlasmaTemp, other.formMaxPlasmaTemp);
         formFuelCapacity   = Math.max(formFuelCapacity, other.formFuelCapacity);
-        formEnergyCapacity = Math.max(formEnergyCapacity, other.formEnergyCapacity);
     }
 
     @Override
@@ -56,8 +55,8 @@ public class FusionCache<Data extends FusionData<?>> extends MultiblockCache<Dat
             data.applyForm(new FusionFormSpec(
                   formTier,
                   formMaxPlasmaTemp,
-                  Math.max(formFuelCapacity, 0),    // <0 -> 交给 getFuelCapacity 回退 config
-                  Math.max(formEnergyCapacity, 0)));
+                  Math.max(formFuelCapacity, 0) 
+            ));   // <0 -> 交给 getFuelCapacity 回退 config
         }
 
         super.apply(provider, data);
@@ -84,7 +83,6 @@ public class FusionCache<Data extends FusionData<?>> extends MultiblockCache<Dat
         formTier           = data.getFormTier();
         formMaxPlasmaTemp  = data.getFormMaxPlasmaTemp();
         formFuelCapacity   = data.getFuelCapacity();
-        formEnergyCapacity = data.getEnergyCapacity();
     }
 
     @Override
@@ -94,12 +92,9 @@ public class FusionCache<Data extends FusionData<?>> extends MultiblockCache<Dat
         injectionRate = nbtTags.getInt(SerializationConstants.INJECTION_RATE);
         burning = nbtTags.getBoolean(SerializationConstants.BURNING);
 
-        // [堆型] 旧存档没有这些 key：getInt/getLong/getDouble 返回 0，tier=0 会触发 applyForm 但
-        //        容量/上限=0 让 getFuelCapacity/getEnergyCapacity 回退 config、setPlasmaTemp 不封顶 —— 即旧行为。
         formTier           = nbtTags.getInt(FORM_TIER);
         formMaxPlasmaTemp  = nbtTags.getDouble(FORM_MAX_PLASMA_TEMP);
         formFuelCapacity   = nbtTags.getLong(FORM_FUEL_CAPACITY);
-        formEnergyCapacity = nbtTags.getLong(FORM_ENERGY_CAPACITY);
     }
 
     @Override

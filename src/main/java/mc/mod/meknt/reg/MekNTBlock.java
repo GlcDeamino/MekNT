@@ -33,6 +33,7 @@ import mekanism.common.attachments.containers.item.ItemSlotsBuilder;
 import mekanism.common.block.BlockOre;
 import mekanism.common.block.prefab.BlockBasicMultiblock;
 import mekanism.common.block.prefab.BlockTile.BlockTileModel;
+import mekanism.common.block.states.BlockStateHelper;
 import mekanism.common.content.blocktype.BlockTypeTile;
 import mekanism.common.content.blocktype.Machine;
 import mekanism.common.item.block.ItemBlockMekanism;
@@ -133,7 +134,7 @@ public final class MekNTBlock {
                         .registerDetails("icf_port", () -> new BlockBasicMultiblock<>(NTBlockDef.ICF_PORT, (prop) -> prop.mapColor(MapColor.METAL)));
 
         public static final BlockRegistryObject<BlockBasicMultiblock<ICFFocusMatrix>, ItemBlockTooltip<BlockBasicMultiblock<ICFFocusMatrix>>> ICF_FOCUS_MATRIX = REG
-                        .registerDetails("icf_focus_matrix", () -> new BlockBasicMultiblock<>(NTBlockDef.ICF_FOCUS_MATRIX, (prop) -> prop.mapColor(MapColor.METAL)));
+                        .registerDetails("icf_focus_matrix", () -> new BlockBasicMultiblock<>(NTBlockDef.ICF_FOCUS_MATRIX, (prop) -> prop.mapColor(MapColor.NONE).noOcclusion().isSuffocating(BlockStateHelper.NEVER_PREDICATE).isViewBlocking(BlockStateHelper.NEVER_PREDICATE).sound(SoundType.GLASS)));
 
         @SuppressWarnings("null")
         public static final BlockRegistryObject<NukeBlock, ItemBlockTooltip<NukeBlock>> NUKE = REG

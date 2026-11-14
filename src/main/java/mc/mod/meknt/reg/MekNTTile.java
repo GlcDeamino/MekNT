@@ -124,6 +124,7 @@ public class MekNTTile {
                   .mekBuilder(MekNTBlock.ICF_FOCUS_MATRIX, ICFFocusMatrix::new)
                   .clientTicker(TileEntityMekanism::tickClient)
                   .serverTicker(TileEntityMekanism::tickServer)
+                  .withSimple(Capabilities.LASER_RECEPTOR)
                   .withSimple(Capabilities.CONFIGURABLE)
                   .build();
 

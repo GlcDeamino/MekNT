@@ -10,7 +10,7 @@ import org.jetbrains.annotations.NotNull;
 
 import mc.mod.meknt.base.IChemTank;
 import mc.mod.meknt.base.OChemTank;
-import mc.mod.meknt.base.Splr;
+import mc.mod.meknt.base.Supply;
 import mc.mod.meknt.recipe.Combustion;
 import mc.mod.meknt.reg.MekNTBlock;
 import mc.mod.meknt.reg.MekNTRecipe;
@@ -44,7 +44,7 @@ public class CombustionChamber extends TileEntityMekanism {
     public BasicChemicalTank oxidizer;
     public BasicChemicalTank out;
     public BasicEnergyContainer energy;
-    public static final LongSupplier energyUsage = Splr.const_long(32000l);
+    public static final LongSupplier energyUsage = Supply.const_long(32000l);
     private List<BlockCapabilityCache<IChemicalHandler, Direction>> push = Collections.emptyList();
     private List<BlockEnergyCapabilityCache> outputCaches;
 
@@ -63,9 +63,9 @@ public class CombustionChamber extends TileEntityMekanism {
     @Override
     public IChemicalTankHolder getInitialChemicalTanks(IContentsListener l) {
         ChemicalTankHelper b = ChemicalTankHelper.forSide(facingSupplier);
-        b.addTank(fuel = new IChemTank<>(Splr.const_long(32000l), l, MekNTRecipe.COMBUSTION.get(), r -> r.fuel), RelativeSide.LEFT);
-        b.addTank(oxidizer = new IChemTank<>(Splr.const_long(32000l), l, MekNTRecipe.COMBUSTION.get(), r -> r.oxidizer), RelativeSide.RIGHT);
-        b.addTank(out = new OChemTank(Splr.const_long(3200l), l), RelativeSide.FRONT);
+        b.addTank(fuel = new IChemTank<>(Supply.const_long(32000l), l, MekNTRecipe.COMBUSTION.get(), r -> r.fuel), RelativeSide.LEFT);
+        b.addTank(oxidizer = new IChemTank<>(Supply.const_long(32000l), l, MekNTRecipe.COMBUSTION.get(), r -> r.oxidizer), RelativeSide.RIGHT);
+        b.addTank(out = new OChemTank(Supply.const_long(3200l), l), RelativeSide.FRONT);
         return b.build();
     }
 

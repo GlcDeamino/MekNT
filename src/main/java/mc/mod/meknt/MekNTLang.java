@@ -43,7 +43,10 @@ public enum MekNTLang implements ILangEntry {
     DESC_ICF_CTRL("desc", "icf_ctrl"),
     DESC_ICF_PORT("desc", "icf_port"),
     DESC_ICF_FOCUS_MATRIX("desc", "icf_focus_matrix"),
-    FISSION_PORT_MODE_OUTPUT_ACTIVATION("msr", "activation"),
+    FISSION_PORT_MODE_INPUT("fission", "input"),
+    FISSION_PORT_MODE_WASTE("fission", "waste"),
+    FISSION_PORT_MODE_COOLANT("fission", "coolant"),
+    FISSION_PORT_MODE_ACTIVATION("fission", "activation"),
     CFG_RTG_GEN_PER_TICK("cfg", "rtg_gen_per_tick"), 
     DESC_NUKE("desc", "nuke"), 
     NUC_XFORM("recipe.nuc_xform"), 
@@ -56,7 +59,10 @@ public enum MekNTLang implements ILangEntry {
     COMBUSTION_CHAMBER("block", "combustion_chamber"),
     DESC_GAS_ELECTROLYZER("desc", "gas_electrolyzer"),
     GAS_ELECTROLYZER("block", "gas_electrolyzer"), 
-    DESC_IRRADIATION_ASSEMBLY("desc", "irradiation_assembly");
+    DESC_IRRADIATION_ASSEMBLY("desc", "irradiation_assembly"), 
+    FUSION_PORT_MODE_INPUT("fusion", "input"),
+    FUSION_PORT_MODE_PRODUCT("fusion", "product"),
+    FUSION_PORT_MODE_COOLANT("fusion", "coolant");
 
     private final String key;
 

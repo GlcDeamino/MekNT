@@ -16,7 +16,7 @@ import com.google.common.collect.Table;
 
 import mc.mod.meknt.MekNT;
 import mc.mod.meknt.base.ChemRecipePred;
-import mc.mod.meknt.base.Splr;
+import mc.mod.meknt.base.Supply;
 import mc.mod.meknt.consts.NTResDef;
 import mc.mod.meknt.consts.NTUpgradeDef;
 import mc.mod.meknt.item.ICFPellet;
@@ -35,7 +35,7 @@ public class MekNTItem {
     
     public static final ItemRegistryObject<ICFPellet> ICF_PELLET = REG.registerItem("icf_pellet", ICFPellet::new)
         .addAttachedContainerCapabilities(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
-                .addInternalStorage(MekanismGeneratorsConfig.generators.hohlraumFillRate, Splr.const_long(10),
+                .addInternalStorage(Supply.const_long(1), Supply.const_long(10),
                       new ChemRecipePred<>(MekNTRecipe.FUSION.get(), r -> r.in)
                     ).build(), MekanismGeneratorsConfig.generators);
 
