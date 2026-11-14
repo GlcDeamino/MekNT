@@ -16,6 +16,7 @@ import mc.mod.meknt.client.gui.pwr.GUIPWRStats;
 import mc.mod.meknt.client.gui.rbmk.GUIRBMK;
 import mc.mod.meknt.client.gui.rbmk.GUIRBMKLogicAdapter;
 import mc.mod.meknt.client.gui.rbmk.GUIRBMKStats;
+import mc.mod.meknt.client.item.ICFPelletColor;
 import mc.mod.meknt.client.render.RenderMSR;
 import mc.mod.meknt.client.render.RenderPWR;
 import mc.mod.meknt.client.render.RenderRBMK;
@@ -31,6 +32,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.TextureAtlasStitchedEvent;
 
@@ -45,6 +47,11 @@ public class MekNTClient {
                 ItemBlockRenderTypes.setRenderLayer(fluid.value(), RenderType.translucent());
             }
         });
+    }
+
+    @SubscribeEvent
+    public static void regItemColor(RegisterColorHandlersEvent.Item event) {
+        event.register(new ICFPelletColor(), MekNTItem.ICF_PELLET.get());
     }
 
     @SuppressWarnings("Convert2MethodRef")

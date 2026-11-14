@@ -1,11 +1,10 @@
 package mc.mod.meknt.base;
 
-import java.util.function.BiPredicate;
+import java.util.function.Predicate;
 import java.util.function.Function;
 
 import org.jetbrains.annotations.NotNull;
 
-import mekanism.api.AutomationType;
 import mekanism.api.chemical.ChemicalStack;
 import mekanism.api.recipes.MekanismRecipe;
 import mekanism.api.recipes.ingredients.ChemicalStackIngredient;
@@ -13,7 +12,7 @@ import mekanism.api.recipes.vanilla_input.ChemicalRecipeInput;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.crafting.RecipeType;
 
-public class ChemRecipePred<I extends ChemicalRecipeInput, R extends MekanismRecipe<I>> implements BiPredicate<ChemicalStack, @NotNull AutomationType> {
+public class ChemRecipePred<I extends ChemicalRecipeInput, R extends MekanismRecipe<I>> implements Predicate<ChemicalStack> {
         private @NotNull RecipeType<R> r;
         private Function<R, ChemicalStackIngredient> f;
 
@@ -23,7 +22,7 @@ public class ChemRecipePred<I extends ChemicalRecipeInput, R extends MekanismRec
         }
 
         @Override
-        public boolean test(ChemicalStack arg0, @NotNull AutomationType arg1) {
+        public boolean test(ChemicalStack arg0) {
             var level = Minecraft.getInstance().level;
             if (level == null) return false;
             var recipes = level.getRecipeManager().getAllRecipesFor(r);

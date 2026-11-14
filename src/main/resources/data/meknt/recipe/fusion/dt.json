@@ -1,12 +1,8 @@
 {
     "type": "meknt:fusion",
-    "lhs": {
+    "in": {
         "amount": 1,
-        "chemical": "mekanismgenerators:deuterium"
-    },
-    "rhs": {
-        "amount": 1,
-        "chemical": "mekanismgenerators:tritium"
+        "chemical": "mekanismgenerators:fusion_fuel"
     },
     "out": {
         "amount": 2,

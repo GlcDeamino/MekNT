@@ -66,8 +66,7 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
 
     public final List<RecipeHolder<Fusion>> RECIPES = new ArrayList<>();
 
-    private final Set<Chemical> FUEL_LHS = new ObjectOpenHashSet<>();
-    private final Set<Chemical> FUEL_RHS = new ObjectOpenHashSet<>();
+    private final Set<Chemical> FUEL_IN = new ObjectOpenHashSet<>();
     private final Set<Chemical> FUEL_OUT = new ObjectOpenHashSet<>();
 
     @Nullable
@@ -128,17 +127,13 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
     public double lastTransferLoss;
 
     @ContainerSync(tags = FUEL_TAB)
-    @WrappingComputerMethod(wrapper = ComputerChemicalTankWrapper.class, methodNames = {"getLhs", "getLhsCapacity", "getLhsNeeded",
-                                                                                        "getLhsFilledPercentage"}, docPlaceholder = "lhs tank")
-    public IChemicalTank lhsTank;
+    @WrappingComputerMethod(wrapper = ComputerChemicalTankWrapper.class, methodNames = {"getIn", "getInCapacity", "getInNeeded",
+                                                                                        "getInFilledPercentage"}, docPlaceholder = "in tank")
+    public IChemicalTank inTank;
     @ContainerSync(tags = FUEL_TAB)
-    @WrappingComputerMethod(wrapper = ComputerChemicalTankWrapper.class, methodNames = {"getRhs", "getRhsCapacity", "getRhsNeeded",
-                                                                                        "getRhsFilledPercentage"}, docPlaceholder = "rhs tank")
-    public IChemicalTank rhsTank;
-    @ContainerSync(tags = FUEL_TAB)
-    @WrappingComputerMethod(wrapper = ComputerChemicalTankWrapper.class, methodNames = {"getProduct", "getProductCapacity", "getProductNeeded",
-                                                                                        "getProductFilledPercentage"}, docPlaceholder = "product tank")
-    public IChemicalTank productTank;
+    @WrappingComputerMethod(wrapper = ComputerChemicalTankWrapper.class, methodNames = {"getOut", "getOutCapacity", "getOutNeeded",
+                                                                                        "getOutFilledPercentage"}, docPlaceholder = "out tank")
+    public IChemicalTank outTank;
     @ContainerSync(tags = {FUEL_TAB, HEAT_TAB, STATS_TAB}, getter = "getBurnRate", setter = "setBurnRate")
     private int burnRate = 2;
     @ContainerSync(tags = {FUEL_TAB, HEAT_TAB, STATS_TAB})
@@ -163,11 +158,9 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
         plasmaTemperature = biomeAmbientTemp;
 
         // [堆型] 燃料/产物罐容量改为读 formFuelCapacity 的 supplier，容量随堆型走（成型前兜底 config 基础值）。
-        chemicalTanks.add(lhsTank = VariableCapacityChemicalTank.input(this, this::getFuelCapacity,
-              (Predicate<ChemicalStack>) chem -> FUEL_LHS.contains(chem.getChemical()), this));
-        chemicalTanks.add(rhsTank = VariableCapacityChemicalTank.input(this, this::getFuelCapacity,
-              (Predicate<ChemicalStack>) chem -> FUEL_RHS.contains(chem.getChemical()), this));
-        chemicalTanks.add(productTank = VariableCapacityChemicalTank.output(this, this::getFuelCapacity,
+        chemicalTanks.add(inTank = VariableCapacityChemicalTank.input(this, this::getFuelCapacity,
+              (Predicate<ChemicalStack>) chem -> FUEL_IN.contains(chem.getChemical()), this));
+        chemicalTanks.add(outTank = VariableCapacityChemicalTank.output(this, this::getFuelCapacity,
               (Predicate<ChemicalStack>) chem -> FUEL_OUT.contains(chem.getChemical()), createSaveAndComparator()));
         chemicalTanks.add(steamTank = VariableCapacityChemicalTank.output(this, this::getMaxSteam, chemical -> chemical.is(MekanismChemicals.STEAM), this));
         fluidTanks.add(waterTank = VariableCapacityFluidTank.input(this, this::getMaxWater, fluid -> fluid.is(FluidTags.WATER), this));
@@ -188,12 +181,10 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
     }
 
     private void rebuildChemSets() {
-        FUEL_LHS.clear();
-        FUEL_RHS.clear();
+        FUEL_IN.clear();
         FUEL_OUT.clear();
         for (var r : RECIPES) {
-            FUEL_LHS.add(r.value().lhs_chem());
-            FUEL_RHS.add(r.value().rhs_chem());
+            FUEL_IN.add(r.value().in_chem());
             FUEL_OUT.add(r.value().out_chem());
         }
     }
@@ -261,20 +252,19 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
     }
 
     public final @Nullable Fusion recipe() {
-        if (lhsTank.isEmpty() || rhsTank.isEmpty()) {
+        if (inTank.isEmpty()) {
             activeRecipe = null;
             return null;
         }
-        Chemical lhs = lhsTank.getStack().getChemical();
-        Chemical rhs = rhsTank.getStack().getChemical();
-        Chemical currentOut = productTank.getStack().getChemical();
-        boolean productEmpty = productTank.getStack().isEmpty();
+        Chemical in = inTank.getStack().getChemical();
+        Chemical currentOut = outTank.getStack().getChemical();
+        boolean outEmpty = outTank.getStack().isEmpty();
         for (var r : RECIPES) {
             var recipe = r.value();
-            if (!recipe.lhs_chem().equals(lhs) || !recipe.rhs_chem().equals(rhs)) {
+            if (!recipe.in_chem().equals(in)) {
                 continue;
             }
-            if (!productEmpty && !recipe.out_chem().equals(currentOut)) {
+            if (!outEmpty && !recipe.out_chem().equals(currentOut)) {
                 continue;
             }
             activeRecipe = r;
@@ -412,19 +402,15 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
         var r = recipe();
         if (r == null) return 0;
         long rate = getBurnRate();
-        long lhs_p = r.lhs_amount();
-        long rhs_p = r.rhs_amount();
+        long in_p = r.in_amount();
         long out_p = r.out_amount();
-        long lhs_remain = lhsTank.getStored();
-        long rhs_remain = rhsTank.getStored();
-        long out_needed = productTank.getNeeded();
+        long in_remain = inTank.getStored();
+        long out_needed = outTank.getNeeded();
         long op = 0;
         for (op = 0; op < rate; ++op) {
-            long lhs_curr = lhs_p * op;
-            long rhs_curr = rhs_p * op;
+            long in_curr = in_p * op;
             long out_curr = out_p * op;
-            if (lhs_curr >= lhs_remain)
-            if (rhs_curr >= rhs_remain)
+            if (in_curr >= in_remain)
             if (out_curr <= out_needed)
             continue;
             break;
@@ -432,9 +418,8 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
 
         if (op == 0) return 0;
 
-        lhsTank.extract(lhs_p * op, Action.EXECUTE, AutomationType.INTERNAL);
-        rhsTank.extract(rhs_p * op, Action.EXECUTE, AutomationType.INTERNAL);
-        productTank.insert(r.out.copyWithAmount(out_p * op), Action.EXECUTE, AutomationType.INTERNAL);
+        inTank.extract(in_p * op, Action.EXECUTE, AutomationType.INTERNAL);
+        outTank.insert(r.out.copyWithAmount(out_p * op), Action.EXECUTE, AutomationType.INTERNAL);
 
         heatCapacitor.handleHeat(r.energy_per_op * op);
 
@@ -563,7 +548,7 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
 
     @Override
     protected int getMultiblockRedstoneLevel() {
-        return MekanismUtils.redstoneLevelFromContents(productTank.getStored(), productTank.getCapacity());
+        return MekanismUtils.redstoneLevelFromContents(outTank.getStored(), outTank.getCapacity());
     }
 
     // ===================================================================
@@ -665,7 +650,7 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
     }
 
     @ComputerMethod
-    long getProductionRate() {
+    long getOutionRate() {
         return getPassiveGeneration(false, true);
     }
     //End computer related methods

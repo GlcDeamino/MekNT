@@ -31,7 +31,7 @@ public class IChemTank<I extends ChemicalRecipeInput, R extends MekanismRecipe<I
                 }
 
             },
-            new ChemRecipePred<I, R>(r, f),
+            new ChemRecipeBiPred<I, R>(r, f),
             ConstantPredicates.alwaysTrue(),
             ChemicalAttributeValidator.ALWAYS_ALLOW, 
             l

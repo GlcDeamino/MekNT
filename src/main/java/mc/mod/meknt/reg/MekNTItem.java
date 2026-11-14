@@ -1,20 +1,25 @@
 package mc.mod.meknt.reg;
 
 import mekanism.api.Upgrade;
+import mekanism.common.attachments.containers.ContainerType;
+import mekanism.common.attachments.containers.chemical.ChemicalTanksBuilder;
 import mekanism.common.item.ItemUpgrade;
 import mekanism.common.registration.impl.ItemDeferredRegister;
 import mekanism.common.registration.impl.ItemRegistryObject;
 import mekanism.common.resource.IResource;
 import mekanism.common.resource.ResourceType;
-
+import mekanism.generators.common.config.MekanismGeneratorsConfig;
 import net.minecraft.world.item.Item;
 
 import com.google.common.collect.HashBasedTable;
 import com.google.common.collect.Table;
 
 import mc.mod.meknt.MekNT;
+import mc.mod.meknt.base.ChemRecipePred;
+import mc.mod.meknt.base.Splr;
 import mc.mod.meknt.consts.NTResDef;
 import mc.mod.meknt.consts.NTUpgradeDef;
+import mc.mod.meknt.item.ICFPellet;
 
 @SuppressWarnings("null")
 public class MekNTItem {
@@ -27,6 +32,12 @@ public class MekNTItem {
     public static final ItemRegistryObject<Item> LENS_EXPLOSIVE = REG.register("lens_explosive");
     public static final ItemRegistryObject<Item> FISSION_CORE = REG.register("fission_core");
     public static final ItemRegistryObject<ItemUpgrade> OVERLOAD_UPGRADE = regUpgrade(NTUpgradeDef.OVERLOAD);
+    
+    public static final ItemRegistryObject<ICFPellet> ICF_PELLET = REG.registerItem("icf_pellet", ICFPellet::new)
+        .addAttachedContainerCapabilities(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
+                .addInternalStorage(MekanismGeneratorsConfig.generators.hohlraumFillRate, Splr.const_long(10),
+                      new ChemRecipePred<>(MekNTRecipe.FUSION.get(), r -> r.in)
+                    ).build(), MekanismGeneratorsConfig.generators);
 
     static {
         for (ResourceType type : ResourceType.values()) {
