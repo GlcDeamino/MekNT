@@ -141,6 +141,7 @@ public class NTBlockDef {
 
         public static final BlockTypeTile<ICFCasing> ICF_CASING = BlockTileBuilder
                         .createBlock(() -> MekNTTile.ICF_CASING, MekNTLang.DESC_ICF_CASING)
+                        .withGui(() -> MekNTContainer.ICF, MekNTLang.ICF_CASING)
                         .withSound(GeneratorsSounds.FUSION_REACTOR)
                         .externalMultiblock()
                         .withComputerSupport("icfCasing")
@@ -148,6 +149,7 @@ public class NTBlockDef {
 
         public static final BlockTypeTile<ICFPort> ICF_PORT = BlockTileBuilder
                         .createBlock(() -> MekNTTile.ICF_PORT, MekNTLang.DESC_ICF_PORT)
+                        .withGui(() -> MekNTContainer.ICF, MekNTLang.ICF_PORT)
                         .withSound(GeneratorsSounds.FUSION_REACTOR)
                         .externalMultiblock()
                         .withComputerSupport("icfPort")

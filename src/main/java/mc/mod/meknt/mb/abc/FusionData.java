@@ -67,7 +67,7 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
     private final Set<Chemical> FUEL_OUT = new ObjectOpenHashSet<>();
 
     @Nullable
-    private RecipeHolder<Fusion> activeRecipe;
+    protected RecipeHolder<Fusion> activeRecipe;
 
     public static final String HEAT_TAB = "heat";
     public static final String FUEL_TAB = "fuel";
@@ -120,10 +120,6 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
     public double lastTransferLoss;
 
     @ContainerSync(tags = FUEL_TAB)
-    @WrappingComputerMethod(wrapper = ComputerChemicalTankWrapper.class, methodNames = {"getIn", "getInCapacity", "getInNeeded",
-                                                                                        "getInFilledPercentage"}, docPlaceholder = "in tank")
-    public IChemicalTank inTank;
-    @ContainerSync(tags = FUEL_TAB)
     @WrappingComputerMethod(wrapper = ComputerChemicalTankWrapper.class, methodNames = {"getOut", "getOutCapacity", "getOutNeeded",
                                                                                         "getOutFilledPercentage"}, docPlaceholder = "out tank")
     public IChemicalTank outTank;
@@ -150,9 +146,6 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
         lastCaseTemperature = biomeAmbientTemp;
         plasmaTemperature = biomeAmbientTemp;
 
-        // [堆型] 燃料/产物罐容量改为读 formFuelCapacity 的 supplier，容量随堆型走（成型前兜底 config 基础值）。
-        chemicalTanks.add(inTank = VariableCapacityChemicalTank.input(this, this::getFuelCapacity,
-              (Predicate<ChemicalStack>) chem -> FUEL_IN.contains(chem.getChemical()), this));
         chemicalTanks.add(outTank = VariableCapacityChemicalTank.output(this, this::getFuelCapacity,
               (Predicate<ChemicalStack>) chem -> FUEL_OUT.contains(chem.getChemical()), createSaveAndComparator()));
         chemicalTanks.add(steamTank = VariableCapacityChemicalTank.output(this, this::getMaxSteam, chemical -> chemical.is(MekanismChemicals.STEAM), this));
@@ -226,43 +219,8 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
         return formFuelCapacity > 0 ? formFuelCapacity : MekanismGeneratorsConfig.generators.fusionFuelCapacity.get();
     }
 
-    public final @Nullable Fusion recipe() {
-        if (inTank.isEmpty()) {
-            activeRecipe = null;
-            return null;
-        }
-        Chemical in = inTank.getStack().getChemical();
-        Chemical currentOut = outTank.getStack().getChemical();
-        boolean outEmpty = outTank.getStack().isEmpty();
-        for (var r : RECIPES) {
-            var recipe = r.value();
-            if (!recipe.in_chem().equals(in)) {
-                continue;
-            }
-            if (!outEmpty && !recipe.out_chem().equals(currentOut)) {
-                continue;
-            }
-            activeRecipe = r;
-            return recipe;
-        }
-        activeRecipe = null;
-        return null;
-    }
-
-    @Nullable
-    private Fusion referenceRecipe() {
-        if (activeRecipe != null) {
-            return activeRecipe.value();
-        }
-        Fusion best = null;
-        for (var r : RECIPES) {
-            Fusion f = r.value();
-            if (best == null || f.energy_per_op > best.energy_per_op) {
-                best = f;
-            }
-        }
-        return best;
-    }
+    @Nullable 
+    public abstract Fusion recipe();
 
     @Override
     public void onCreated(Level world) {
@@ -307,8 +265,13 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
         }
     }
 
+    public void tickingExec(Level world) {
+
+    }
+
     @Override
     public boolean tick(Level world) {
+        tickingExec(world);
         boolean needsPacket = super.tick(world);
         long fuelBurned = 0;
 
@@ -364,7 +327,7 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
 
     protected abstract void kill(Level world);
 
-    private long burnFuel() {
+    protected abstract long burnFuel(); /* {
         var r = recipe();
         if (r == null) return 0;
         long rate = getBurnRate();
@@ -390,7 +353,7 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
         heatCapacitor.handleHeat(r.energy_per_op * op);
 
         return op;
-    }
+    } */
 
     private void transferHeat() {
         double plasmaCaseHeat = plasmaCaseConductivity * (lastPlasmaTemperature - lastCaseTemperature);
@@ -521,18 +484,18 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
     // ===================================================================
 
     public double getIgnitionTemp() {
-        Fusion f = referenceRecipe();
+        Fusion f = recipe();
         return f == null ? 0 : f.ignition_temp;
     }
 
     public long getEnergyPerFuel() {
-        Fusion f = referenceRecipe();
+        Fusion f = recipe();
         return f == null ? 0 : f.energy_per_op;
     }
 
     @ComputerMethod(methodDescription = "true -> water cooled, false -> air cooled")
     public int getMinBurnRate(boolean active) {
-        Fusion f = referenceRecipe();
+        Fusion f = recipe();
         if (f == null) return 2;
         double energyPerFuel = f.energy_per_op;
         double ign = f.ignition_temp;
@@ -546,7 +509,7 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
 
     @ComputerMethod(methodDescription = "true -> water cooled, false -> air cooled")
     public double getMaxPlasmaTemperature(boolean active) {
-        Fusion f = referenceRecipe();
+        Fusion f = recipe();
         if (f == null) return 0;
         double energyPerFuel = f.energy_per_op;
         double k = active ? MekanismGeneratorsConfig.generators.fusionWaterHeatingRatio.get() : 0;
@@ -563,7 +526,7 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
 
     @ComputerMethod(methodDescription = "true -> water cooled, false -> air cooled")
     public double getMaxCasingTemperature(boolean active) {
-        Fusion f = referenceRecipe();
+        Fusion f = recipe();
         if (f == null) return 0;
         double k = active ? MekanismGeneratorsConfig.generators.fusionWaterHeatingRatio.get() : 0;
         long burnRate = Math.max(this.burnRate, lastBurned);
@@ -573,7 +536,7 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
 
     @ComputerMethod(methodDescription = "true -> water cooled, false -> air cooled")
     public double getIgnitionTemperature(boolean active) {
-        Fusion f = referenceRecipe();
+        Fusion f = recipe();
         if (f == null) return 0;
         double energyPerFuel = f.energy_per_op;
         double ign = f.ignition_temp;

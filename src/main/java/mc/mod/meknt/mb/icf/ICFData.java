@@ -4,18 +4,28 @@ import java.util.Collections;
 import java.util.List;
 import java.util.function.Predicate;
 
+import javax.annotation.Nullable;
+
 import mc.mod.meknt.item.ICFPellet;
 import mc.mod.meknt.mb.abc.FusionData;
+import mc.mod.meknt.recipe.Fusion;
 import mc.mod.meknt.tile.abc.FusionCasing;
 import mc.mod.meknt.tile.attr.AttrFusionPortMode.FusionPortMode;
 import mc.mod.meknt.tile.icf.ICFCasing;
+import mekanism.api.Action;
+import mekanism.api.AutomationType;
+import mekanism.api.chemical.Chemical;
+import mekanism.api.chemical.IChemicalHandler;
 import mekanism.api.chemical.IChemicalTank;
+import mekanism.common.capabilities.Capabilities;
+import mekanism.common.inventory.container.sync.dynamic.ContainerSync;
 import mekanism.common.inventory.slot.InputInventorySlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 public class ICFData extends FusionData<ICFCasing> {
 
+    @ContainerSync
     public InputInventorySlot pellet;
 
     public ICFData(FusionCasing<?> tile) {
@@ -25,13 +35,13 @@ public class ICFData extends FusionData<ICFCasing> {
             @Override
             public boolean test(ItemStack stack) {
                 var item = stack.getItem();
-                if (item instanceof ICFPellet pellet) {
-                    if (pellet.isFull(stack)) return true;
+                if (item instanceof ICFPellet pellet_) {
+                    if (pellet_.isFull(stack)) return true;
                 }
                 return false;
             }
             
-        }, this, 0, 0));
+        }, this, 26, 36));
     }
 
     public List<IChemicalTank> getChemicalTanks(FusionPortMode mode) {
@@ -45,5 +55,57 @@ public class ICFData extends FusionData<ICFCasing> {
     @Override
     protected void kill(Level world) {
     }
-    
+
+    @Override 
+    @Nullable
+    public final Fusion recipe() {
+        var stack = pellet.getStack();
+        IChemicalHandler gas = Capabilities.CHEMICAL.getCapability(stack);
+        if (!(gas != null && gas.getChemicalTanks() > 0)) return null;
+        var stored = gas.getChemicalInTank(0);
+        Chemical in = stored.getChemical();
+        Chemical currentOut = outTank.getStack().getChemical();
+        boolean outEmpty = outTank.getStack().isEmpty();
+        for (var r : RECIPES) {
+            var recipe = r.value();
+            if (!recipe.in_chem().equals(in)) {
+                continue;
+            }
+            if (!outEmpty && !recipe.out_chem().equals(currentOut)) {
+                continue;
+            }
+            activeRecipe = r;
+            return recipe;
+        }
+        activeRecipe = null;
+        return null;
+    }
+
+    @Override
+    protected long burnFuel() {
+        var r = recipe();
+        if (r == null) return 0;
+        long in_p = r.in_amount();
+        long out_p = r.out_amount();
+        var stack = pellet.getStack();
+        long in_remain = 0;
+        if (stack.getItem() instanceof ICFPellet pellet_)
+            in_remain = pellet_.getAmount(stack);
+        long out_needed = outTank.getNeeded();
+
+        long op = in_remain / in_p;
+
+        long out_execute = op * out_p;
+
+        if (out_execute > out_needed) return 0;
+
+        if (op == 0) return 0;
+
+        pellet.shrinkStack(1, Action.EXECUTE);
+        outTank.insert(r.out.copyWithAmount(out_p * op), Action.EXECUTE, AutomationType.INTERNAL);
+
+        heatCapacitor.handleHeat(r.energy_per_op * op);
+
+        return op;
+    }
 }

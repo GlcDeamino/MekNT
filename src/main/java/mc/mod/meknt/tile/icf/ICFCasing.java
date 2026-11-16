@@ -8,8 +8,10 @@ import mc.mod.meknt.reg.MekNTBlock;
 import mc.mod.meknt.tile.abc.FusionCasing;
 import mekanism.api.IContentsListener;
 import mekanism.common.capabilities.holder.slot.IInventorySlotHolder;
+import mekanism.common.inventory.container.sync.dynamic.ContainerSync;
 import mekanism.common.lib.multiblock.MultiblockManager;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class ICFCasing extends FusionCasing<ICFData> {
@@ -32,4 +34,55 @@ public class ICFCasing extends FusionCasing<ICFData> {
     protected IInventorySlotHolder getInitialInventory(IContentsListener listener) {
         return side -> Collections.emptyList();
     }
+
+    @ContainerSync(
+        getter = "getPelletStack"
+    )
+    private ItemStack syncedPellet = ItemStack.EMPTY;
+
+    @ContainerSync(
+        getter = "getIgnitionTemp"
+    )
+    private long ignitionTemp = 0;
+
+    @ContainerSync(
+        getter = "getCurrentTemp"
+    )
+    private long currentTemp = 0;
+
+    public ItemStack getPelletStack() {
+        var mb = getMultiblock();
+        if (mb == null || mb.pellet == null) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack stack = mb.pellet.getStack().copy();
+        return stack;
+    }
+
+    public ItemStack getSyncedPellet() {
+        return syncedPellet;
+    }
+
+    public long getIgnitionTemp() {
+        var mb = getMultiblock();
+        if (mb == null) return 0;
+        var recipe = mb.recipe();
+        if (recipe == null) return 0;
+        return recipe.ignition_temp;
+    }
+
+    public long syncedIgnitionTemp() {
+        return ignitionTemp;
+    }
+
+    public long getCurrentTemp() {
+        var mb = getMultiblock();
+        if (mb == null) return 0;
+        return (long) mb.getPlasmaTemp();
+    }
+
+    public long syncedCurrentTemp() {
+        return currentTemp;
+    }
+
 }

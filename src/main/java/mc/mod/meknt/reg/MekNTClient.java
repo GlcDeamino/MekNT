@@ -7,6 +7,7 @@ import mc.mod.meknt.client.gui.GUICombustionChamber;
 import mc.mod.meknt.client.gui.GUICompressor;
 import mc.mod.meknt.client.gui.GUIGasElectrolyzer;
 import mc.mod.meknt.client.gui.GUIRTG;
+import mc.mod.meknt.client.gui.icf.GUIICF;
 import mc.mod.meknt.client.gui.msr.GUIMSR;
 import mc.mod.meknt.client.gui.msr.GUIMSRLogicAdapter;
 import mc.mod.meknt.client.gui.msr.GUIMSRStats;
@@ -68,6 +69,7 @@ public class MekNTClient {
         ClientRegistrationUtil.registerScreen(event, MekNTContainer.RBMK, GUIRBMK::new);
         ClientRegistrationUtil.registerScreen(event, MekNTContainer.RBMK_STATS, GUIRBMKStats::new);
         ClientRegistrationUtil.registerScreen(event, MekNTContainer.RBMK_LOGIC_ADAPTER, GUIRBMKLogicAdapter::new);
+        ClientRegistrationUtil.registerScreen(event, MekNTContainer.ICF, GUIICF::new);
         ClientRegistrationUtil.registerScreen(event, MekNTContainer.ARC_FURNACE, GUIArcFurnace::new);
         ClientRegistrationUtil.registerScreen(event, MekNTContainer.COMPRESSOR, GUICompressor::new);
         ClientRegistrationUtil.registerScreen(event, MekNTContainer.COMBUSTION_CHAMBER, GUICombustionChamber::new);

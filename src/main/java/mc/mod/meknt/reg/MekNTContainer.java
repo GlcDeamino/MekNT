@@ -53,8 +53,7 @@ public class MekNTContainer {
 
     // ICF
     public static final ContainerTypeRegistryObject<MekanismTileContainer<ICFCasing>> ICF = REG
-            .custom("icf", ICFCasing.class).offset(10, 91).build();
-    
+            .custom("icf", ICFCasing.class).build();
     
     // 机器
     public static final ContainerTypeRegistryObject<MekanismTileContainer<ArcFurnace>> ARC_FURNACE = REG

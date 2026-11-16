@@ -4,7 +4,9 @@ import java.util.List;
 import java.util.function.Consumer;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
+import mekanism.api.chemical.Chemical;
 import mekanism.api.chemical.ChemicalStack;
 import mekanism.api.chemical.IChemicalHandler;
 import mekanism.api.text.EnumColor;
@@ -26,7 +28,20 @@ public class ICFPellet extends Item implements ICustomCreativeTabContents {
         super(prop.stacksTo(1));
     }
 
-    public boolean isFull(@Nonnull ItemStack stack) {
+    @Nullable
+    public static Chemical getChem(@Nonnull ItemStack stack) {
+        IChemicalHandler gas = Capabilities.CHEMICAL.getCapability(stack);
+        if (gas != null && gas.getChemicalTanks() > 0) {
+            ChemicalStack stored = gas.getChemicalInTank(0);
+            if (!stored.isEmpty()) {
+                return stored.getChemical();
+            }
+            return null;
+        }
+        return null;
+    }
+
+    public static boolean isFull(@Nonnull ItemStack stack) {
         IChemicalHandler gas = Capabilities.CHEMICAL.getCapability(stack);
         if (gas != null && gas.getChemicalTanks() > 0) {
             ChemicalStack stored = gas.getChemicalInTank(0);
@@ -40,6 +55,18 @@ public class ICFPellet extends Item implements ICustomCreativeTabContents {
             return false;
         }
         return false;
+    }
+
+    public static long getAmount(ItemStack stack) {
+        IChemicalHandler gas = Capabilities.CHEMICAL.getCapability(stack);
+        if (gas != null && gas.getChemicalTanks() > 0) {
+            ChemicalStack stored = gas.getChemicalInTank(0);
+            if (!stored.isEmpty()) {
+                return stored.getAmount();
+            }
+            return 0;
+        }
+        return 0;
     }
 
     @Override
