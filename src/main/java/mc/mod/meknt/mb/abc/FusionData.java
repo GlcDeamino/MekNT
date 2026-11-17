@@ -13,8 +13,8 @@ import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import mc.mod.meknt.recipe.Fusion;
 import mc.mod.meknt.reg.MekNTRecipe;
 import mc.mod.meknt.tile.abc.FusionCasing;
+import mc.mod.meknt.tile.attr.AttrFusionPortMode.FusionPortMode;
 import mekanism.api.Action;
-import mekanism.api.AutomationType;
 import mekanism.api.SerializationConstants;
 import mekanism.api.chemical.Chemical;
 import mekanism.api.chemical.ChemicalStack;
@@ -23,13 +23,10 @@ import mekanism.api.chemical.IChemicalTank;
 import mekanism.api.fluid.IExtendedFluidTank;
 import mekanism.api.heat.HeatAPI;
 import mekanism.api.heat.HeatAPI.HeatTransfer;
-import mekanism.api.heat.IHeatCapacitor;
 import mekanism.api.math.MathUtils;
 import mekanism.common.capabilities.chemical.VariableCapacityChemicalTank;
 import mekanism.common.capabilities.fluid.VariableCapacityFluidTank;
 import mekanism.common.capabilities.heat.ITileHeatHandler;
-import mekanism.common.capabilities.heat.VariableHeatCapacitor;
-import mekanism.common.integration.computer.ComputerException;
 import mekanism.common.integration.computer.SpecialComputerMethodWrapper.ComputerChemicalTankWrapper;
 import mekanism.common.integration.computer.SpecialComputerMethodWrapper.ComputerFluidTankWrapper;
 import mekanism.common.integration.computer.SpecialComputerMethodWrapper.ComputerIInventorySlotWrapper;
@@ -53,7 +50,6 @@ import mekanism.generators.common.tile.fusion.TileEntityFusionReactorPort;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -69,49 +65,33 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
     @Nullable
     protected RecipeHolder<Fusion> activeRecipe;
 
-    public static final String HEAT_TAB = "heat";
-    public static final String FUEL_TAB = "fuel";
-    public static final String STATS_TAB = "stats";
-
-    public static final int MAX_BURN = 98;
-
-    private static final double burnRatio = 1;
-
     // ===== [常数层] 机器本体热学常数：保留，非配方驱动、非堆型驱动 =====
     private static final double plasmaHeatCapacity = 0.1;
-    private static final double caseHeatCapacity = 1;
-    private static final double inverseInsulation = 100000;
-    private static final double plasmaCaseConductivity = 0.2;
 
-    @ContainerSync(tags = STATS_TAB)
+    @ContainerSync
     private int    formTier           = 0;
-    @ContainerSync(tags = STATS_TAB)
+    @ContainerSync
     private double formMaxPlasmaTemp  = 0;            // <=0 表示"尚未设置 / 不设上限"
     private long   formFuelCapacity   = 0;            // 0 表示回退到 config 基础值
 
-    private final List<CapabilityOutputTarget<IChemicalHandler>> chemicalOutputTargets = new ArrayList<>();
+    protected final List<AdvancedCapabilityOutputTarget<IChemicalHandler, FusionPortMode>> chemicalOutputTargets = new ArrayList<>();
     private final Set<ITileHeatHandler> heatHandlers = new ObjectOpenHashSet<>();
 
     @ContainerSync
     private boolean burning = false;
 
     @ContainerSync
-    public IHeatCapacitor heatCapacitor;
-
-    @ContainerSync(tags = HEAT_TAB)
     @WrappingComputerMethod(wrapper = ComputerFluidTankWrapper.class, methodNames = {"getWater", "getWaterCapacity", "getWaterNeeded",
                                                                                      "getWaterFilledPercentage"}, docPlaceholder = "water tank")
     public IExtendedFluidTank waterTank;
-    @ContainerSync(tags = HEAT_TAB)
+    @ContainerSync
     @WrappingComputerMethod(wrapper = ComputerChemicalTankWrapper.class, methodNames = {"getSteam", "getSteamCapacity", "getSteamNeeded",
                                                                                         "getSteamFilledPercentage"}, docPlaceholder = "steam tank")
     public IChemicalTank steamTank;
 
-    private double biomeAmbientTemp;
-    @ContainerSync(tags = HEAT_TAB)
-    private double lastPlasmaTemperature;
+    protected double biomeAmbientTemp;
     @ContainerSync
-    private double lastCaseTemperature;
+    private double lastPlasmaTemperature;
     @ContainerSync
     @SyntheticComputerMethod(getter = "getEnvironmentalLoss")
     public double lastEnvironmentLoss;
@@ -119,13 +99,13 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
     @SyntheticComputerMethod(getter = "getTransferLoss")
     public double lastTransferLoss;
 
-    @ContainerSync(tags = FUEL_TAB)
+    @ContainerSync
     @WrappingComputerMethod(wrapper = ComputerChemicalTankWrapper.class, methodNames = {"getOut", "getOutCapacity", "getOutNeeded",
                                                                                         "getOutFilledPercentage"}, docPlaceholder = "out tank")
     public IChemicalTank outTank;
-    @ContainerSync(tags = {FUEL_TAB, HEAT_TAB, STATS_TAB}, getter = "getBurnRate", setter = "setBurnRate")
+    @ContainerSync(getter = "getBurnRate", setter = "setBurnRate")
     private int burnRate = 2;
-    @ContainerSync(tags = {FUEL_TAB, HEAT_TAB, STATS_TAB})
+    @ContainerSync
     private long lastBurned;
 
     public double plasmaTemperature;
@@ -143,15 +123,12 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
         super(tile);
         biomeAmbientTemp = HeatAPI.getAmbientTemp(tile.getLevel(), tile.getBlockPos());
         lastPlasmaTemperature = biomeAmbientTemp;
-        lastCaseTemperature = biomeAmbientTemp;
         plasmaTemperature = biomeAmbientTemp;
 
         chemicalTanks.add(outTank = VariableCapacityChemicalTank.output(this, this::getFuelCapacity,
               (Predicate<ChemicalStack>) chem -> FUEL_OUT.contains(chem.getChemical()), createSaveAndComparator()));
         chemicalTanks.add(steamTank = VariableCapacityChemicalTank.output(this, this::getMaxSteam, chemical -> chemical.is(MekanismChemicals.STEAM), this));
         fluidTanks.add(waterTank = VariableCapacityFluidTank.input(this, this::getMaxWater, fluid -> fluid.is(FluidTags.WATER), this));
-        heatCapacitors.add(heatCapacitor = VariableHeatCapacitor.create(caseHeatCapacity, FusionData::getInverseConductionCoefficient,
-              () -> inverseInsulation, () -> biomeAmbientTemp, this));
         inventorySlots.add(reactorSlot = ReactorInventorySlot.at(stack -> stack.getItem() instanceof ItemHohlraum, this, 85, 39));
     }
 
@@ -271,6 +248,7 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
 
     @Override
     public boolean tick(Level world) {
+        if (RECIPES.isEmpty()) refreshRecipes(world);
         tickingExec(world);
         boolean needsPacket = super.tick(world);
         long fuelBurned = 0;
@@ -293,9 +271,7 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
         updateHeatCapacitors(null);
         updateTemperatures();
 
-        if (!chemicalOutputTargets.isEmpty() && !steamTank.isEmpty()) {
-            ChemicalUtil.emit(getActiveOutputs(chemicalOutputTargets), steamTank);
-        }
+        emitSubproducts(world);
 
         if (isBurning()) {
             kill(world);
@@ -309,20 +285,23 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
         return needsPacket;
     }
 
-    @Override
-    protected void updateEjectors(Level world) {
-        chemicalOutputTargets.clear();
-        for (ValveData valve : valves) {
-            TileEntityFusionReactorPort tile = WorldUtils.getTileEntity(TileEntityFusionReactorPort.class, world, valve.location);
-            if (tile != null) {
-                tile.addGasTargetCapability(chemicalOutputTargets, valve.side);
-            }
+    protected void emitSubproducts(Level world) {
+        if (chemicalOutputTargets.isEmpty()) {
+            return;
+        }
+        if (!outTank.isEmpty()) {
+            ChemicalUtil.emit(getActiveOutputs(chemicalOutputTargets, FusionPortMode.OUTPUT_PRODUCT), outTank);
+        }
+        if (!steamTank.isEmpty()) {
+            ChemicalUtil.emit(getActiveOutputs(chemicalOutputTargets, FusionPortMode.OUTPUT_COOLANT), steamTank);
         }
     }
 
+    @Override
+    protected abstract void updateEjectors(Level world); 
+
     public void updateTemperatures() {
         lastPlasmaTemperature = getPlasmaTemp();
-        lastCaseTemperature = heatCapacitor.getTemperature();
     }
 
     protected abstract void kill(Level world);
@@ -356,32 +335,9 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
     } */
 
     private void transferHeat() {
-        double plasmaCaseHeat = plasmaCaseConductivity * (lastPlasmaTemperature - lastCaseTemperature);
-        if (Math.abs(plasmaCaseHeat) > HeatAPI.EPSILON) {
-            setPlasmaTemp(getPlasmaTemp() - plasmaCaseHeat / plasmaHeatCapacity);
-            heatCapacitor.handleHeat(plasmaCaseHeat);
-        }
-
-        double caseWaterHeat = MekanismGeneratorsConfig.generators.fusionWaterHeatingRatio.get() * (lastCaseTemperature - biomeAmbientTemp);
-        if (Math.abs(caseWaterHeat) > HeatAPI.EPSILON) {
-            int waterToVaporize = (int) (HeatUtils.getSteamEnergyEfficiency() * caseWaterHeat / HeatUtils.getWaterThermalEnthalpy());
-            waterToVaporize = Math.min(waterToVaporize, Math.min(waterTank.getFluidAmount(), MathUtils.clampToInt(steamTank.getNeeded())));
-            if (waterToVaporize > 0) {
-                MekanismUtils.logMismatchedStackSize(waterTank.shrinkStack(waterToVaporize, Action.EXECUTE), waterToVaporize);
-                steamTank.insert(MekanismChemicals.STEAM.asStack(waterToVaporize), Action.EXECUTE, AutomationType.INTERNAL);
-                caseWaterHeat = waterToVaporize * HeatUtils.getWaterThermalEnthalpy() / HeatUtils.getSteamEnergyEfficiency();
-                heatCapacitor.handleHeat(-caseWaterHeat);
-            }
-        }
-
         HeatTransfer heatTransfer = simulate();
         lastEnvironmentLoss = heatTransfer.environmentTransfer();
         lastTransferLoss = heatTransfer.adjacentTransfer();
-
-        double caseAirHeat = MekanismGeneratorsConfig.generators.fusionCasingThermalConductivity.get() * (lastCaseTemperature - biomeAmbientTemp);
-        if (Math.abs(caseAirHeat) > HeatAPI.EPSILON) {
-            heatCapacitor.handleHeat(-caseAirHeat);
-        }
     }
 
     @NotNull
@@ -406,18 +362,11 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
         return lastPlasmaTemperature;
     }
 
-    @ComputerMethod(nameOverride = "getCaseTemperature")
-    public double getLastCaseTemp() {
-        return lastCaseTemperature;
-    }
-
     public double getPlasmaTemp() {
         return plasmaTemperature;
     }
 
     public void setPlasmaTemp(double temp) {
-        // [堆型] 堆型物理上限：能"维持"的温度封顶在这里。ceiling<=0 时不封顶（未注入或刻意开放）。
-        //        若你希望"超温不封顶而是触发熔毁/泄压"，把这里的夹取改成触发事件即可。
         double ceiling = getFormMaxPlasmaTemp();
         if (ceiling > 0 && temp > ceiling) {
             temp = ceiling;
@@ -470,10 +419,6 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
         }
     }
 
-    public double getCaseTemp() {
-        return heatCapacitor.getTemperature();
-    }
-
     @Override
     protected int getMultiblockRedstoneLevel() {
         return MekanismUtils.redstoneLevelFromContents(outTank.getStored(), outTank.getCapacity());
@@ -494,30 +439,14 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
     }
 
     @ComputerMethod(methodDescription = "true -> water cooled, false -> air cooled")
-    public int getMinBurnRate(boolean active) {
-        Fusion f = recipe();
-        if (f == null) return 2;
-        double energyPerFuel = f.energy_per_op;
-        double ign = f.ignition_temp;
-        double k = active ? MekanismGeneratorsConfig.generators.fusionWaterHeatingRatio.get() : 0;
-        double caseAirConductivity = MekanismGeneratorsConfig.generators.fusionCasingThermalConductivity.get();
-        double aMin = ign * burnRatio * plasmaCaseConductivity * (k + caseAirConductivity) /
-                      (energyPerFuel * burnRatio * (plasmaCaseConductivity + k + caseAirConductivity) -
-                       plasmaCaseConductivity * (k + caseAirConductivity));
-        return 2 * Mth.ceil(aMin / 2D);
-    }
-
-    @ComputerMethod(methodDescription = "true -> water cooled, false -> air cooled")
     public double getMaxPlasmaTemperature(boolean active) {
         Fusion f = recipe();
         if (f == null) return 0;
         double energyPerFuel = f.energy_per_op;
         double k = active ? MekanismGeneratorsConfig.generators.fusionWaterHeatingRatio.get() : 0;
-        double caseAirConductivity = MekanismGeneratorsConfig.generators.fusionCasingThermalConductivity.get();
         long burnRate = Math.max(this.burnRate, lastBurned);
         // 热平衡趋近温度（配方+冷却决定的"会升到多高"）
-        double equilibrium = burnRate * energyPerFuel / plasmaCaseConductivity *
-                             (plasmaCaseConductivity + k + caseAirConductivity) / (k + caseAirConductivity);
+        double equilibrium = burnRate * energyPerFuel / k;
         // [堆型] 实际可维持 = 热平衡温度 与 堆型物理上限 取较小者。
         //        小堆上限低 -> 即使堆燃料/拉高燃率也维持不住；大堆上限高 -> 能吃到更高的平衡温度。
         double ceiling = getFormMaxPlasmaTemp();
@@ -538,48 +467,11 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
     public double getIgnitionTemperature(boolean active) {
         Fusion f = recipe();
         if (f == null) return 0;
-        double energyPerFuel = f.energy_per_op;
-        double ign = f.ignition_temp;
-        double k = active ? MekanismGeneratorsConfig.generators.fusionWaterHeatingRatio.get() : 0;
-        double caseAirConductivity = MekanismGeneratorsConfig.generators.fusionCasingThermalConductivity.get();
-        return ign * energyPerFuel * burnRatio * (plasmaCaseConductivity + k + caseAirConductivity) /
-               (energyPerFuel * burnRatio * (plasmaCaseConductivity + k + caseAirConductivity) - plasmaCaseConductivity * (k + caseAirConductivity));
-    }
-
-    public long getPassiveGeneration(boolean active, boolean current) {
-        double temperature = current ? getLastCaseTemp() : getMaxCasingTemperature(active);
-        return MathUtils.clampToLong(MekanismGeneratorsConfig.generators.fusionThermocoupleEfficiency.get() *
-                                   MekanismGeneratorsConfig.generators.fusionCasingThermalConductivity.get() * temperature);
+        return f.ignition_temp;
     }
 
     public long getSteamPerTick(boolean current) {
-        double temperature = current ? getLastCaseTemp() : getMaxCasingTemperature(true);
+        double temperature = current ? getLastPlasmaTemp() : getMaxPlasmaTemperature(true);
         return MathUtils.clampToLong(HeatUtils.getSteamEnergyEfficiency() * MekanismGeneratorsConfig.generators.fusionWaterHeatingRatio.get() * temperature / HeatUtils.getWaterThermalEnthalpy());
     }
-
-    private static double getInverseConductionCoefficient() {
-        return 1 / MekanismGeneratorsConfig.generators.fusionCasingThermalConductivity.get();
-    }
-
-    //Computer related methods
-    @ComputerMethod(nameOverride = "setBurnRate")
-    void computerSetBurnRate(int rate) throws ComputerException {
-        if (rate < 0 || rate > MAX_BURN) {
-            throw new ComputerException("Burn Rate '%d' is out of range must be an even number between 0 and %d. (Inclusive)", rate, MAX_BURN);
-        } else if (rate % 2 != 0) {
-            throw new ComputerException("Burn Rate '%d' must be an even number between 0 and %d. (Inclusive)", rate, MAX_BURN);
-        }
-        setBurnRate(rate);
-    }
-
-    @ComputerMethod
-    long getPassiveGeneration(boolean active) {
-        return getPassiveGeneration(active, false);
-    }
-
-    @ComputerMethod
-    long getOutionRate() {
-        return getPassiveGeneration(false, true);
-    }
-    //End computer related methods
 }

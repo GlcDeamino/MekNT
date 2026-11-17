@@ -6,6 +6,7 @@ import mc.mod.meknt.tile.CombustionChamber;
 import mc.mod.meknt.tile.Compressor;
 import mc.mod.meknt.tile.GasElectrolyzer;
 import mc.mod.meknt.tile.IrradiationAssembly;
+import mc.mod.meknt.tile.PulseLaser;
 import mc.mod.meknt.tile.RTGTile;
 import mc.mod.meknt.tile.icf.ICFCasing;
 import mc.mod.meknt.tile.icf.ICFCtrl;
@@ -159,5 +160,10 @@ public class MekNTTile {
       public static final TileEntityTypeRegistryObject<IrradiationAssembly> IRRADIATION_ASSEMBLY = REG
                   .mekBuilder(MekNTBlock.IRRADIATION_ASSEMBLY, IrradiationAssembly::new)
                   .serverTicker(TileEntityMekanism::tickServer)
+                  .build();
+
+      public static final TileEntityTypeRegistryObject<PulseLaser> PULSE_LASER = REG
+                  .mekBuilder(MekNTBlock.PULSE_LASER, PulseLaser::new)
+                  .clientTicker(TileEntityMekanism::tickClient).serverTicker(TileEntityMekanism::tickServer)
                   .build();
 }

@@ -7,6 +7,7 @@ import mc.mod.meknt.mb.icf.ICFData;
 import mc.mod.meknt.reg.MekNTBlock;
 import mc.mod.meknt.tile.abc.FusionCasing;
 import mekanism.api.IContentsListener;
+import mekanism.api.chemical.IChemicalTank;
 import mekanism.common.capabilities.holder.slot.IInventorySlotHolder;
 import mekanism.common.inventory.container.sync.dynamic.ContainerSync;
 import mekanism.common.lib.multiblock.MultiblockManager;
@@ -49,6 +50,21 @@ public class ICFCasing extends FusionCasing<ICFData> {
         getter = "getCurrentTemp"
     )
     private long currentTemp = 0;
+
+    @ContainerSync (
+        getter = "getOutTank"
+    )
+    private IChemicalTank outTank;
+
+    public IChemicalTank getOutTank() {
+        var mb = getMultiblock();
+        if (mb == null) return null;
+        return mb.outTank;
+    }
+
+    public IChemicalTank syncedOutTank() {
+        return outTank;
+    }
 
     public ItemStack getPelletStack() {
         var mb = getMultiblock();

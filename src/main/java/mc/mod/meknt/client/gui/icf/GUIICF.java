@@ -8,12 +8,16 @@ import mekanism.client.gui.element.gauge.GaugeType;
 import mekanism.client.gui.element.gauge.GuiChemicalGauge;
 import mekanism.client.gui.element.slot.GuiSlot;
 import mekanism.client.gui.element.slot.SlotType;
+import mekanism.common.MekanismLang;
 import mekanism.common.inventory.container.tile.MekanismTileContainer;
+import mekanism.common.util.MekanismUtils;
+import mekanism.common.util.UnitDisplayUtils.TemperatureUnit;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -44,7 +48,7 @@ public class GUIICF extends GuiMekanismTile<ICFCasing, MekanismTileContainer<ICF
                 if (tile.syncedIgnitionTemp() == 0)
                     return 0;
                 else
-                    return tile.syncedCurrentTemp() / tile.syncedIgnitionTemp();
+                    return (double) tile.syncedCurrentTemp() / (double) tile.syncedIgnitionTemp();
             }
 
             @Override
@@ -53,16 +57,16 @@ public class GUIICF extends GuiMekanismTile<ICFCasing, MekanismTileContainer<ICF
                     return Component.literal("invalid recipe");
                 else
                     return Component
-                        .literal("Temperature: ")
-                        .append(String.valueOf(tile.syncedCurrentTemp()))
-                        .append("/")
-                        .append(String.valueOf(tile.syncedIgnitionTemp()))
-                        .append("K");
+                        .translatable(MekanismLang.TEMPERATURE.getTranslationKey(), Component.empty()
+                            .append(MekanismUtils.getTemperatureDisplay(tile.syncedCurrentTemp(), TemperatureUnit.KELVIN, true))
+                            .append(" → ")
+                            .append(MekanismUtils.getTemperatureDisplay(tile.syncedIgnitionTemp(), TemperatureUnit.KELVIN, true))
+                        );
             }
             
         }, 115, 75));
 
-        addRenderableWidget(new GuiChemicalGauge(() -> tile.getMultiblock().outTank, () -> tile.getChemicalTanks(null), GaugeType.STANDARD, this, 131, 13));
+        addRenderableWidget(new GuiChemicalGauge(() -> tile.getMultiblock().outTank, () -> Collections.emptyList(), GaugeType.STANDARD, this, 131, 13));
 
         addRenderableWidget(new GuiSlot(SlotType.INPUT, this, 26, 36).stored(pellet).hover(slot -> {
             return List.of(

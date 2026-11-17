@@ -5,21 +5,20 @@ import java.util.List;
 import java.util.function.Predicate;
 
 import javax.annotation.Nullable;
-
 import mc.mod.meknt.item.ICFPellet;
 import mc.mod.meknt.mb.abc.FusionData;
 import mc.mod.meknt.recipe.Fusion;
 import mc.mod.meknt.tile.abc.FusionCasing;
 import mc.mod.meknt.tile.attr.AttrFusionPortMode.FusionPortMode;
 import mc.mod.meknt.tile.icf.ICFCasing;
+import mc.mod.meknt.tile.icf.ICFPort;
 import mekanism.api.Action;
 import mekanism.api.AutomationType;
 import mekanism.api.chemical.Chemical;
-import mekanism.api.chemical.IChemicalHandler;
 import mekanism.api.chemical.IChemicalTank;
-import mekanism.common.capabilities.Capabilities;
 import mekanism.common.inventory.container.sync.dynamic.ContainerSync;
 import mekanism.common.inventory.slot.InputInventorySlot;
+import mekanism.common.util.WorldUtils;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
@@ -35,8 +34,8 @@ public class ICFData extends FusionData<ICFCasing> {
             @Override
             public boolean test(ItemStack stack) {
                 var item = stack.getItem();
-                if (item instanceof ICFPellet pellet_) {
-                    if (pellet_.isFull(stack)) return true;
+                if (item instanceof ICFPellet) {
+                    if (ICFPellet.isFull(stack)) return true;
                 }
                 return false;
             }
@@ -60,10 +59,7 @@ public class ICFData extends FusionData<ICFCasing> {
     @Nullable
     public final Fusion recipe() {
         var stack = pellet.getStack();
-        IChemicalHandler gas = Capabilities.CHEMICAL.getCapability(stack);
-        if (!(gas != null && gas.getChemicalTanks() > 0)) return null;
-        var stored = gas.getChemicalInTank(0);
-        Chemical in = stored.getChemical();
+        Chemical in = ICFPellet.getChem(stack);
         Chemical currentOut = outTank.getStack().getChemical();
         boolean outEmpty = outTank.getStack().isEmpty();
         for (var r : RECIPES) {
@@ -89,8 +85,8 @@ public class ICFData extends FusionData<ICFCasing> {
         long out_p = r.out_amount();
         var stack = pellet.getStack();
         long in_remain = 0;
-        if (stack.getItem() instanceof ICFPellet pellet_)
-            in_remain = pellet_.getAmount(stack);
+        if (stack.getItem() instanceof ICFPellet)
+            in_remain = ICFPellet.getAmount(stack);
         long out_needed = outTank.getNeeded();
 
         long op = in_remain / in_p;
@@ -102,10 +98,20 @@ public class ICFData extends FusionData<ICFCasing> {
         if (op == 0) return 0;
 
         pellet.shrinkStack(1, Action.EXECUTE);
+        plasmaTemperature = biomeAmbientTemp;
         outTank.insert(r.out.copyWithAmount(out_p * op), Action.EXECUTE, AutomationType.INTERNAL);
 
-        heatCapacitor.handleHeat(r.energy_per_op * op);
-
         return op;
+    }
+
+    @Override
+    protected void updateEjectors(Level world) {
+        chemicalOutputTargets.clear();
+        for (ValveData valve : valves) {
+            ICFPort tile = WorldUtils.getTileEntity(ICFPort.class, world, valve.location);
+            if (tile != null) {
+                tile.addChemicalTargetCapability(chemicalOutputTargets, valve.side);
+            }
+        }
     }
 }

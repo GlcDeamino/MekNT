@@ -65,7 +65,8 @@ public enum MekNTLang implements ILangEntry {
     DESC_IRRADIATION_ASSEMBLY("desc", "irradiation_assembly"), 
     FUSION_PORT_MODE_INPUT("fusion", "input"),
     FUSION_PORT_MODE_PRODUCT("fusion", "product"),
-    FUSION_PORT_MODE_COOLANT("fusion", "coolant");
+    FUSION_PORT_MODE_COOLANT("fusion", "coolant"), 
+    DESCRIPTION_PULSE_LASER("desc", "pulse_laser");
 
     private final String key;
 

@@ -20,6 +20,7 @@
   "block.meknt.icf_ctrl": "惯性约束聚变控制器",
   "block.meknt.icf_focus_matrix": "惯性约束聚变聚焦矩阵",
   "block.meknt.icf_port": "惯性约束聚变端口",
+  "block.meknt.pulse_laser": "脉冲激光器",
   "block.meknt.rtg": "放射性同位素温差发电机",
   "block.meknt.nuke": "核弹",
   "block.meknt.arc_furnace": "电弧炉",

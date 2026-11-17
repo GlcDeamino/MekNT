@@ -5,7 +5,6 @@ import mekanism.common.lib.multiblock.MultiblockManager;
 import mekanism.common.tile.prefab.TileEntityMultiblock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -24,13 +23,5 @@ public abstract class FusionCasing<Data extends FusionData<?>> extends TileEntit
     @Override
     public boolean canBeMaster() {
         return false;
-    }
-
-    public void setBurnRateFromPacket(int rate) {
-        Data multiblock = getMultiblock();
-        if (multiblock.isFormed()) {
-            multiblock.setBurnRate(Mth.clamp(rate - (rate % 2), 0, FusionData.MAX_BURN));
-            markForSave();
-        }
     }
 }

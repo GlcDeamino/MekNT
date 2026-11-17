@@ -12,6 +12,7 @@ import mc.mod.meknt.tile.CombustionChamber;
 import mc.mod.meknt.tile.Compressor;
 import mc.mod.meknt.tile.GasElectrolyzer;
 import mc.mod.meknt.tile.IrradiationAssembly;
+import mc.mod.meknt.tile.PulseLaser;
 import mc.mod.meknt.tile.RTGTile;
 import mc.mod.meknt.tile.msr.MSRCasing;
 import mc.mod.meknt.tile.msr.MSRLogicAdapter;
@@ -40,6 +41,7 @@ import mekanism.common.content.blocktype.BlockTypeTile;
 import mekanism.common.content.blocktype.BlockTypeTile.BlockTileBuilder;
 import mekanism.common.content.blocktype.Machine;
 import mekanism.common.content.blocktype.Machine.MachineBuilder;
+import mekanism.common.registries.MekanismSounds;
 import mekanism.generators.common.content.blocktype.Generator;
 import mekanism.generators.common.content.blocktype.Generator.GeneratorBuilder;
 import mekanism.generators.common.registries.GeneratorsSounds;
@@ -170,6 +172,14 @@ public class NTBlockDef {
                         .externalMultiblock()
                         .withComputerSupport("icfFocusMatrix")
                         .build();
+
+        public static final BlockTypeTile<PulseLaser> PULSE_LASER = BlockTileBuilder
+                        .createBlock(() -> MekNTTile.PULSE_LASER, MekNTLang.DESCRIPTION_PULSE_LASER)
+                        .withEnergyConfig(Supply.const_long(640000l))
+                        .withSound(MekanismSounds.LASER)
+                        .with(new Attribute[]{Attributes.ACTIVE, new AttributeStateFacing(BlockStateProperties.FACING, FacePlacementType.SELECTED_FACE), Attributes.SECURITY})
+                        .withCustomShape(NTShapeDef.BLOCK)
+                        .withComputerSupport("laser").build();
 
         public static final Machine<ArcFurnace> ARC_FURNACE = MachineBuilder
                         .createMachine(() -> MekNTTile.ARC_FURNACE, MekNTLang.DESC_ARC_FURNACE)
