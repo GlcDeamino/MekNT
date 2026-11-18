@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "meknt:block/mcf_connector"
+    },
+    "facing=south": {
+      "model": "meknt:block/mcf_connector",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "meknt:block/mcf_connector",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "meknt:block/mcf_connector",
+      "y": -90
+    }
+  }
+}

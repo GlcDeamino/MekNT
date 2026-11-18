@@ -20,6 +20,11 @@ import mc.mod.meknt.tile.icf.ICFCasing;
 import mc.mod.meknt.tile.icf.ICFCtrl;
 import mc.mod.meknt.tile.icf.ICFFocusMatrix;
 import mc.mod.meknt.tile.icf.ICFPort;
+import mc.mod.meknt.tile.mcf.MCFCasing;
+import mc.mod.meknt.tile.mcf.MCFConnector;
+import mc.mod.meknt.tile.mcf.MCFCore;
+import mc.mod.meknt.tile.mcf.MCFStellartorCoil;
+import mc.mod.meknt.tile.mcf.MCFTransformerCoil;
 import mc.mod.meknt.tile.msr.MSRCasing;
 import mc.mod.meknt.tile.msr.MSRLogicAdapter;
 import mc.mod.meknt.tile.msr.MSRPort;
@@ -137,6 +142,21 @@ public final class MekNTBlock {
 
         public static final BlockRegistryObject<BlockBasicMultiblock<ICFFocusMatrix>, ItemBlockTooltip<BlockBasicMultiblock<ICFFocusMatrix>>> ICF_FOCUS_MATRIX = REG
                         .registerDetails("icf_focus_matrix", () -> new BlockBasicMultiblock<>(NTBlockDef.ICF_FOCUS_MATRIX, (prop) -> prop.mapColor(MapColor.NONE).noOcclusion().isSuffocating(BlockStateHelper.NEVER_PREDICATE).isViewBlocking(BlockStateHelper.NEVER_PREDICATE).sound(SoundType.GLASS)));
+
+        public static final BlockRegistryObject<BlockBasicMultiblock<MCFCasing>, ItemBlockTooltip<BlockBasicMultiblock<MCFCasing>>> MCF_CASING = REG
+                        .registerDetails("mcf_casing", () -> new BlockBasicMultiblock<>(NTBlockDef.MCF_CASING, (prop) -> prop.mapColor(MapColor.METAL)));
+
+        public static final BlockRegistryObject<BlockBasicMultiblock<MCFCore>, ItemBlockTooltip<BlockBasicMultiblock<MCFCore>>> MCF_CORE = REG
+                        .registerDetails("mcf_core", () -> new BlockBasicMultiblock<>(NTBlockDef.MCF_CORE, (prop) -> prop.mapColor(MapColor.METAL)));
+
+        public static final BlockRegistryObject<BlockBasicMultiblock<MCFConnector>, ItemBlockTooltip<BlockBasicMultiblock<MCFConnector>>> MCF_CONNECTOR = REG
+                        .registerDetails("mcf_connector", () -> new BlockBasicMultiblock<>(NTBlockDef.MCF_CONNECTOR, (prop) -> prop.mapColor(MapColor.METAL).noOcclusion()));
+
+        public static final BlockRegistryObject<BlockBasicMultiblock<MCFStellartorCoil>, ItemBlockTooltip<BlockBasicMultiblock<MCFStellartorCoil>>> MCF_STELLARTOR_COIL = REG
+                        .registerDetails("mcf_stellartor_coil", () -> new BlockBasicMultiblock<>(NTBlockDef.MCF_STELLARTOR_COIL, (prop) -> prop.mapColor(MapColor.METAL)));
+
+        public static final BlockRegistryObject<BlockBasicMultiblock<MCFTransformerCoil>, ItemBlockTooltip<BlockBasicMultiblock<MCFTransformerCoil>>> MCF_TRANSFORMER_COIL = REG
+                        .registerDetails("mcf_transformer_coil", () -> new BlockBasicMultiblock<>(NTBlockDef.MCF_TRANSFORMER_COIL, (prop) -> prop.mapColor(MapColor.METAL)));
 
         public static final BlockRegistryObject<BlockTileModel<PulseLaser, BlockTypeTile<PulseLaser>>, ItemBlockTooltip<BlockTileModel<PulseLaser, BlockTypeTile<PulseLaser>>>> PULSE_LASER = REG
                         .registerDetails("pulse_laser", () -> new BlockTileModel<>(NTBlockDef.PULSE_LASER,

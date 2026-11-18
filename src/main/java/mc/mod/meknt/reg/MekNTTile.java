@@ -12,6 +12,11 @@ import mc.mod.meknt.tile.icf.ICFCasing;
 import mc.mod.meknt.tile.icf.ICFCtrl;
 import mc.mod.meknt.tile.icf.ICFFocusMatrix;
 import mc.mod.meknt.tile.icf.ICFPort;
+import mc.mod.meknt.tile.mcf.MCFCasing;
+import mc.mod.meknt.tile.mcf.MCFConnector;
+import mc.mod.meknt.tile.mcf.MCFCore;
+import mc.mod.meknt.tile.mcf.MCFTransformerCoil;
+import mc.mod.meknt.tile.mcf.MCFStellartorCoil;
 import mc.mod.meknt.tile.msr.MSRCasing;
 import mc.mod.meknt.tile.msr.MSRLogicAdapter;
 import mc.mod.meknt.tile.msr.MSRPort;
@@ -126,6 +131,41 @@ public class MekNTTile {
                   .clientTicker(TileEntityMekanism::tickClient)
                   .serverTicker(TileEntityMekanism::tickServer)
                   .withSimple(Capabilities.LASER_RECEPTOR)
+                  .withSimple(Capabilities.CONFIGURABLE)
+                  .build();
+
+      public static final TileEntityTypeRegistryObject<MCFCasing> MCF_CASING = REG
+                  .mekBuilder(MekNTBlock.MCF_CASING, MCFCasing::new)
+                  .clientTicker(TileEntityMekanism::tickClient)
+                  .serverTicker(TileEntityMekanism::tickServer)
+                  .withSimple(Capabilities.CONFIGURABLE)
+                  .build();
+
+      public static final TileEntityTypeRegistryObject<MCFCore> MCF_CORE = REG
+                  .mekBuilder(MekNTBlock.MCF_CORE, MCFCore::new)
+                  .clientTicker(TileEntityMekanism::tickClient)
+                  .serverTicker(TileEntityMekanism::tickServer)
+                  .withSimple(Capabilities.CONFIGURABLE)
+                  .build();
+
+      public static final TileEntityTypeRegistryObject<MCFConnector> MCF_CONNECTOR = REG
+                  .mekBuilder(MekNTBlock.MCF_CONNECTOR, MCFConnector::new)
+                  .clientTicker(TileEntityMekanism::tickClient)
+                  .serverTicker(TileEntityMekanism::tickServer)
+                  .withSimple(Capabilities.CONFIGURABLE)
+                  .build();
+
+      public static final TileEntityTypeRegistryObject<MCFStellartorCoil> MCF_STELLARTOR_COIL = REG
+                  .mekBuilder(MekNTBlock.MCF_STELLARTOR_COIL, MCFStellartorCoil::new)
+                  .clientTicker(TileEntityMekanism::tickClient)
+                  .serverTicker(TileEntityMekanism::tickServer)
+                  .withSimple(Capabilities.CONFIGURABLE)
+                  .build();
+
+      public static final TileEntityTypeRegistryObject<MCFTransformerCoil> MCF_TRANSFORMER_COIL = REG
+                  .mekBuilder(MekNTBlock.MCF_TRANSFORMER_COIL, MCFTransformerCoil::new)
+                  .clientTicker(TileEntityMekanism::tickClient)
+                  .serverTicker(TileEntityMekanism::tickServer)
                   .withSimple(Capabilities.CONFIGURABLE)
                   .build();
 

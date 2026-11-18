@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "meknt:block/mcf_casing",
+    "up": "meknt:block/mcf_casing",
+    "north": "meknt:block/mcf_transformer_coil",
+    "east": "meknt:block/mcf_transformer_coil",
+    "south": "meknt:block/mcf_transformer_coil",
+    "west": "meknt:block/mcf_transformer_coil",
+    "particle": "meknt:block/mcf_transformer_coil"
+  },
+  "render_type": "solid"
+}

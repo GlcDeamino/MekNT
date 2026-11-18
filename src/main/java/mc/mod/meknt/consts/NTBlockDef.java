@@ -26,6 +26,11 @@ import mc.mod.meknt.tile.icf.ICFCasing;
 import mc.mod.meknt.tile.icf.ICFCtrl;
 import mc.mod.meknt.tile.icf.ICFFocusMatrix;
 import mc.mod.meknt.tile.icf.ICFPort;
+import mc.mod.meknt.tile.mcf.MCFCasing;
+import mc.mod.meknt.tile.mcf.MCFConnector;
+import mc.mod.meknt.tile.mcf.MCFCore;
+import mc.mod.meknt.tile.mcf.MCFStellartorCoil;
+import mc.mod.meknt.tile.mcf.MCFTransformerCoil;
 import mc.mod.meknt.tile.rbmk.RBMKCasing;
 import mc.mod.meknt.tile.rbmk.RBMKLogicAdapter;
 import mc.mod.meknt.tile.rbmk.RBMKPort;
@@ -171,6 +176,45 @@ public class NTBlockDef {
                         .withSound(GeneratorsSounds.FUSION_REACTOR)
                         .externalMultiblock()
                         .withComputerSupport("icfFocusMatrix")
+                        .build();
+        
+        public static final BlockTypeTile<MCFCasing> MCF_CASING = BlockTileBuilder
+                        .createBlock(() -> MekNTTile.MCF_CASING, MekNTLang.DESC_MCF_CASING)
+                        .withSound(GeneratorsSounds.FUSION_REACTOR)
+                        .externalMultiblock()
+                        .withComputerSupport("mcfCasing")
+                        .build();
+
+        public static final BlockTypeTile<MCFCore> MCF_CORE = BlockTileBuilder
+                        .createBlock(() -> MekNTTile.MCF_CORE, MekNTLang.DESC_MCF_CORE)
+                        .withSound(GeneratorsSounds.FUSION_REACTOR)
+                        .externalMultiblock()
+                        .with(new Attribute[] {Attributes.ACTIVE, new AttributeStateFacing(BlockStateProperties.HORIZONTAL_FACING, FacePlacementType.PLAYER_LOCATION)})
+                        .withComputerSupport("mcfCore")
+                        .build();
+
+        public static final BlockTypeTile<MCFConnector> MCF_CONNECTOR = BlockTileBuilder
+                        .createBlock(() -> MekNTTile.MCF_CONNECTOR, MekNTLang.DESC_MCF_CONNECTOR)
+                        .withSound(GeneratorsSounds.FUSION_REACTOR)
+                        .externalMultiblock()
+                        .with(new Attribute[] {new AttributeStateFacing(BlockStateProperties.HORIZONTAL_FACING, FacePlacementType.SELECTED_FACE)})
+                        .withComputerSupport("mcfConnector")
+                        .withCustomShape(NTShapeDef.MCF_CONNECTOR)
+                        .build();
+
+        public static final BlockTypeTile<MCFStellartorCoil> MCF_STELLARTOR_COIL = BlockTileBuilder
+                        .createBlock(() -> MekNTTile.MCF_STELLARTOR_COIL, MekNTLang.DESC_MCF_STELLARTOR_COIL)
+                        .withSound(GeneratorsSounds.FUSION_REACTOR)
+                        .externalMultiblock()
+                        .with(new Attribute[] {new AttributeStateFacing(BlockStateProperties.HORIZONTAL_FACING, FacePlacementType.PLAYER_LOCATION)})
+                        .withComputerSupport("mcfStellartorCoil")
+                        .build();
+
+        public static final BlockTypeTile<MCFTransformerCoil> MCF_TRANSFORMER_COIL = BlockTileBuilder
+                        .createBlock(() -> MekNTTile.MCF_TRANSFORMER_COIL, MekNTLang.DESC_MCF_TRANSFORMER_COIL)
+                        .withSound(GeneratorsSounds.FUSION_REACTOR)
+                        .externalMultiblock()
+                        .withComputerSupport("mcfTransformerCoil")
                         .build();
 
         public static final BlockTypeTile<PulseLaser> PULSE_LASER = BlockTileBuilder

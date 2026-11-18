@@ -13,6 +13,9 @@ import mc.mod.meknt.event.NuclearExplosion;
 import mc.mod.meknt.mb.icf.ICFCache;
 import mc.mod.meknt.mb.icf.ICFData;
 import mc.mod.meknt.mb.icf.ICFVali;
+import mc.mod.meknt.mb.mcf.MCFCache;
+import mc.mod.meknt.mb.mcf.MCFData;
+import mc.mod.meknt.mb.mcf.MCFVali;
 import mc.mod.meknt.mb.msr.MSRCache;
 import mc.mod.meknt.mb.msr.MSRData;
 import mc.mod.meknt.mb.msr.MSRVali;
@@ -70,6 +73,9 @@ public class MekNT implements IModModule {
 
     public static final MultiblockManager<ICFData> ICF_MGR = new MultiblockManager<>("icf", ICFCache::new,
             ICFVali::new);
+
+    public static final MultiblockManager<MCFData> MCF_MGR = new MultiblockManager<>("mcf", MCFCache::new, 
+            MCFVali::new);
 
     public MekNT(@Nonnull IEventBus bus, ModContainer container) {
         ver = new Version(container);

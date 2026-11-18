@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "meknt:block/mcf_stellartor_coil"
+    },
+    "facing=south": {
+      "model": "meknt:block/mcf_stellartor_coil",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "meknt:block/mcf_stellartor_coil",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "meknt:block/mcf_stellartor_coil",
+      "y": -90
+    }
+  }
+}
