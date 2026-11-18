@@ -67,7 +67,6 @@ public class FusionCache<Data extends FusionData<?>> extends MultiblockCache<Dat
         }
         // injectionRate 在改造版里即 burnRate；NBT key 仍用 INJECTION_RATE 兼容旧存档。
         data.setBurnRate(getInjectionRate());
-        data.setBurning(burning);
         data.updateTemperatures();
     }
 
@@ -75,8 +74,7 @@ public class FusionCache<Data extends FusionData<?>> extends MultiblockCache<Dat
     public void sync(Data data) {
         super.sync(data);
         plasmaTemperature = data.plasmaTemperature;
-        injectionRate = data.getBurnRate(); // [改] 改造版 FusionData 用 burnRate 承载注入速率
-        burning = data.isBurning();
+        injectionRate = data.getBurnRate();
 
         // [堆型] 抄回当前堆型。容量取 data 的"有效容量"（堆型给定值，或成型前回退的 config 值），
         //        这样重载后 applyForm 写回的仍是同一组容量。

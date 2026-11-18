@@ -1,5 +1,6 @@
 package mc.mod.meknt.consts;
 
+import mekanism.common.util.VoxelShapeUtils;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -9,6 +10,13 @@ public class NTShapeDef {
     }
 
     public static final VoxelShape[] RTG = new VoxelShape[] {box(2, 0, 2, 14, 16, 14)};
+    public static final VoxelShape[] PULSE_LASER = new VoxelShape[6];
     public static final VoxelShape[] BLOCK = new VoxelShape[] {box(0, 0, 0, 16, 16, 16)};
     public static final VoxelShape[] ARC_FURNACE = new VoxelShape[] {box(0, 0, 0, 16, 16, 16)};
+
+    static {
+        VoxelShapeUtils.setShape(VoxelShapeUtils.combine(
+            box(4, 0, 4, 12, 16, 12)
+        ), PULSE_LASER, true, true);
+    }
 }

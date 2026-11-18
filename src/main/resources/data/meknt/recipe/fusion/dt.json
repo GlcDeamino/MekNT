@@ -5,7 +5,7 @@
         "chemical": "mekanismgenerators:fusion_fuel"
     },
     "out": {
-        "amount": 2,
+        "amount": 1,
         "id": "meknt:he"
     },
     "ignition_temp": 1e9,

@@ -68,10 +68,13 @@ public class ICFCasing extends FusionCasing<ICFData> {
 
     public ItemStack getPelletStack() {
         var mb = getMultiblock();
-        if (mb == null || mb.pellet == null) {
+        if (mb == null)
             return ItemStack.EMPTY;
-        }
-        ItemStack stack = mb.pellet.getStack().copy();
+        if (mb.getPelletQueue().size() == 0)
+            return ItemStack.EMPTY;
+        if (mb.getPelletQueue().get(0) == null)
+            return ItemStack.EMPTY;
+        ItemStack stack = mb.getPelletQueue().get(0).copy();
         return stack;
     }
 

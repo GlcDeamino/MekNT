@@ -35,7 +35,7 @@ public class MekNTItem {
     
     public static final ItemRegistryObject<ICFPellet> ICF_PELLET = REG.registerItem("icf_pellet", ICFPellet::new)
         .addAttachedContainerCapabilities(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
-                .addInternalStorage(Supply.const_long(1), Supply.const_long(10),
+                .addInternalStorage(Supply.const_long(0), Supply.const_long(65535),
                       new ChemRecipePred<>(MekNTRecipe.FUSION.get(), r -> r.in)
                     ).build(), MekanismGeneratorsConfig.generators);
 

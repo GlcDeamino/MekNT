@@ -6,21 +6,21 @@ import java.util.function.Consumer;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import mc.mod.meknt.recipe.Fusion;
+import mc.mod.meknt.reg.MekNTRecipe;
 import mekanism.api.chemical.Chemical;
 import mekanism.api.chemical.ChemicalStack;
 import mekanism.api.chemical.IChemicalHandler;
 import mekanism.api.text.EnumColor;
-import mekanism.common.MekanismLang;
 import mekanism.common.capabilities.Capabilities;
 import mekanism.common.registration.impl.CreativeTabDeferredRegister.ICustomCreativeTabContents;
-import mekanism.common.util.ChemicalUtil;
-import mekanism.common.util.StorageUtils;
 import mekanism.generators.common.GeneratorsLang;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 public class ICFPellet extends Item implements ICustomCreativeTabContents {
 
@@ -41,12 +41,12 @@ public class ICFPellet extends Item implements ICustomCreativeTabContents {
         return null;
     }
 
-    public static boolean isFull(@Nonnull ItemStack stack) {
+    public static boolean isValid(@Nonnull ItemStack stack) {
         IChemicalHandler gas = Capabilities.CHEMICAL.getCapability(stack);
         if (gas != null && gas.getChemicalTanks() > 0) {
             ChemicalStack stored = gas.getChemicalInTank(0);
             if (!stored.isEmpty()) {
-                if (stored.getAmount() == gas.getChemicalTankCapacity(0)) {
+                if (stored.getAmount() != 0) {
                     return true;
                 } else {
                     return false;
@@ -69,14 +69,33 @@ public class ICFPellet extends Item implements ICustomCreativeTabContents {
         return 0;
     }
 
+    public static long getMultiplyer(ItemStack stack) {
+        long mul = 0;
+        IChemicalHandler gas = Capabilities.CHEMICAL.getCapability(stack);
+        if (gas != null && gas.getChemicalTanks() > 0) {
+            ChemicalStack stored = gas.getChemicalInTank(0);
+            var rmgr = ServerLifecycleHooks.getCurrentServer().getRecipeManager();
+            Fusion recipe = null;
+
+            for (var r : rmgr.getAllRecipesFor(MekNTRecipe.FUSION.value())) {
+                if (r.value().in_chem().equals(stored.getChemical())) recipe = r.value();
+            }
+
+            if (recipe != null)
+                mul = stored.getAmount() / recipe.in_amount();
+        }
+        return mul;
+    }
+
     @Override
     public void appendHoverText(@Nonnull ItemStack stack, @Nonnull Item.TooltipContext context, @Nonnull List<Component> tooltip, @Nonnull TooltipFlag flag) {
         IChemicalHandler gas = Capabilities.CHEMICAL.getCapability(stack);
         if (gas != null && gas.getChemicalTanks() > 0) {
             ChemicalStack stored = gas.getChemicalInTank(0);
+
+            tooltip.add(Component.empty().append(String.valueOf(getMultiplyer(stack))).append("x ").append(stored.getChemical().getTextComponent()));
             if (!stored.isEmpty()) {
-                tooltip.add(MekanismLang.STORED.translate(stored, stored.getAmount()));
-                if (stored.getAmount() == gas.getChemicalTankCapacity(0)) {
+                if (stored.getAmount() != 0) {
                     tooltip.add(GeneratorsLang.READY_FOR_REACTION.translateColored(EnumColor.DARK_GREEN));
                 } else {
                     tooltip.add(GeneratorsLang.INSUFFICIENT_FUEL.translateColored(EnumColor.DARK_RED));
@@ -84,28 +103,21 @@ public class ICFPellet extends Item implements ICustomCreativeTabContents {
                 return;
             }
         }
-        tooltip.add(MekanismLang.NO_CHEMICAL.translate());
         tooltip.add(GeneratorsLang.INSUFFICIENT_FUEL.translateColored(EnumColor.DARK_RED));
     }
 
     @Override
-    public boolean isBarVisible(@Nonnull ItemStack stack) {
-        return true;
-    }
-
-    @Override
-    public int getBarWidth(@Nonnull ItemStack stack) {
-        return StorageUtils.getBarWidth(stack);
-    }
-
-    @Override
-    public int getBarColor(@Nonnull ItemStack stack) {
-        return ChemicalUtil.getRGBDurabilityForDisplay(stack);
-    }
-
-    @Override
     public void addItems(Holder<Item> item, Consumer<ItemStack> tab) {
-        tab.accept(getDefaultInstance());
+        var rmgr = ServerLifecycleHooks.getCurrentServer().getRecipeManager();
+        for (var r : rmgr.getAllRecipesFor(MekNTRecipe.FUSION.value())) {
+            var recipe = r.value();
+            for (int i : List.of(1, 2, 4, 8, 16, 32, 64)) {
+                ItemStack stack = getDefaultInstance();
+                IChemicalHandler gas = Capabilities.CHEMICAL.getCapability(stack);
+                gas.setChemicalInTank(0, recipe.in_chem().getStack(recipe.in_amount() * i));
+                tab.accept(stack);
+            }
+        }
     }
     
 }

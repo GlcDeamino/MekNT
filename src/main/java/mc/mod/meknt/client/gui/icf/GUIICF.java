@@ -80,7 +80,7 @@ public class GUIICF extends GuiMekanismTile<ICFCasing, MekanismTileContainer<ICF
         if (chem == null)
             return Component.literal("Null");
         else
-            return chem.getStack(10).getTextComponent();
+            return Component.empty().append(String.valueOf(ICFPellet.getMultiplyer(pellet.get()))).append("x ").append(chem.getTextComponent());
     }
 
     @Override

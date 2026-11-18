@@ -46,8 +46,8 @@ public class RenderICF extends MultiblockTileEntityRenderer<ICFData, ICFCasing> 
 
             scale = 1 - 0.9F * sinDegrees(4 * scaledTemp + 90);
             renderPart(matrix, buffer, overlayLight, EnumColor.ORANGE, scale, ticks, 5, -3, -35, 106);
-        } else if (!multiblock.pellet.isEmpty()) {
-            var stack = multiblock.pellet.getStack();
+        } else if (tile.getSyncedPellet() != null) {
+            var stack = tile.getSyncedPellet();
             renderPart(matrix, buffer, overlayLight, stack.getItem().getBarColor(stack), 1, ticks, 1, 1, 0,0);
         }
 

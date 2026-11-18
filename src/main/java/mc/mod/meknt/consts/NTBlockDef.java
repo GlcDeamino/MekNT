@@ -178,7 +178,7 @@ public class NTBlockDef {
                         .withEnergyConfig(Supply.const_long(640000l))
                         .withSound(MekanismSounds.LASER)
                         .with(new Attribute[]{Attributes.ACTIVE, new AttributeStateFacing(BlockStateProperties.FACING, FacePlacementType.SELECTED_FACE), Attributes.SECURITY})
-                        .withCustomShape(NTShapeDef.BLOCK)
+                        .withCustomShape(NTShapeDef.PULSE_LASER)
                         .withComputerSupport("laser").build();
 
         public static final Machine<ArcFurnace> ARC_FURNACE = MachineBuilder

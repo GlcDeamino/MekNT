@@ -140,7 +140,7 @@ public final class MekNTBlock {
 
         public static final BlockRegistryObject<BlockTileModel<PulseLaser, BlockTypeTile<PulseLaser>>, ItemBlockTooltip<BlockTileModel<PulseLaser, BlockTypeTile<PulseLaser>>>> PULSE_LASER = REG
                         .registerDetails("pulse_laser", () -> new BlockTileModel<>(NTBlockDef.PULSE_LASER,
-                        prop -> prop.mapColor(BlockResourceInfo.STEEL.getMapColor())));
+                        prop -> prop.mapColor(BlockResourceInfo.STEEL.getMapColor()).noOcclusion()));
 
         @SuppressWarnings("null")
         public static final BlockRegistryObject<NukeBlock, ItemBlockTooltip<NukeBlock>> NUKE = REG

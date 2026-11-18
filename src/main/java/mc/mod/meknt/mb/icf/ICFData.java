@@ -1,5 +1,6 @@
 package mc.mod.meknt.mb.icf;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.Predicate;
@@ -25,27 +26,52 @@ import net.minecraft.world.level.Level;
 public class ICFData extends FusionData<ICFCasing> {
 
     @ContainerSync
-    public InputInventorySlot pellet;
+    public InputInventorySlot pelletInputSlot;
+
+    // ArrayList 模拟FIFO，ContainerSync对List<ItemStack>兼容性更好
+    @ContainerSync
+    private final List<ItemStack> pelletQueue = new ArrayList<>();
+    private static final int QUEUE_MAX_SIZE = 16;
 
     public ICFData(FusionCasing<?> tile) {
         super(tile);
-        inventorySlots.add(pellet = InputInventorySlot.at(new Predicate<ItemStack>() {
+        pelletInputSlot = InputInventorySlot.at(
+                new Predicate<ItemStack>() {
+                    @Override
+                    public boolean test(ItemStack stack) {
+                        var item = stack.getItem();
+                        return item instanceof ICFPellet && ICFPellet.isValid(stack);
+                    }
+                },
+                this,
+                26,
+                36
+        );
+        inventorySlots.add(pelletInputSlot);
+    }
 
-            @Override
-            public boolean test(ItemStack stack) {
-                var item = stack.getItem();
-                if (item instanceof ICFPellet) {
-                    if (ICFPellet.isFull(stack)) return true;
-                }
-                return false;
-            }
-            
-        }, this, 26, 36));
+    /**
+     * 尝试把输入槽里的pellet送入队列，队列满则拒收
+     */
+    private void tryEnqueuePellet() {
+        if (pelletQueue.size() >= QUEUE_MAX_SIZE) {
+            return;
+        }
+        ItemStack stack = pelletInputSlot.getStack();
+        if (stack.isEmpty()) {
+            return;
+        }
+        if (!(stack.getItem() instanceof ICFPellet) || !ICFPellet.isValid(stack)) {
+            return;
+        }
+        // copy 防止引用共享问题
+        pelletQueue.add(stack.copy());
+        pelletInputSlot.shrinkStack(1, Action.EXECUTE);
     }
 
     public List<IChemicalTank> getChemicalTanks(FusionPortMode mode) {
         return switch (mode) {
-            case INPUT -> Collections.emptyList(); // ICF 不依赖化学品燃料输入，由于其它冷却方式未实现，临时留空
+            case INPUT -> Collections.emptyList();
             case OUTPUT_PRODUCT -> List.of(outTank);
             case OUTPUT_COOLANT -> List.of(steamTank);
         };
@@ -55,13 +81,19 @@ public class ICFData extends FusionData<ICFCasing> {
     protected void kill(Level world) {
     }
 
-    @Override 
+    @Override
     @Nullable
     public final Fusion recipe() {
-        var stack = pellet.getStack();
-        Chemical in = ICFPellet.getChem(stack);
+        tryEnqueuePellet();
+        if (pelletQueue.isEmpty()) {
+            activeRecipe = null;
+            return null;
+        }
+        ItemStack front = pelletQueue.get(0);
+        Chemical in = ICFPellet.getChem(front);
         Chemical currentOut = outTank.getStack().getChemical();
         boolean outEmpty = outTank.getStack().isEmpty();
+
         for (var r : RECIPES) {
             var recipe = r.value();
             if (!recipe.in_chem().equals(in)) {
@@ -79,25 +111,26 @@ public class ICFData extends FusionData<ICFCasing> {
 
     @Override
     protected long burnFuel() {
-        var r = recipe();
-        if (r == null) return 0;
+        tryEnqueuePellet();
+        Fusion r = recipe();
+        if (r == null || pelletQueue.isEmpty()) {
+            return 0;
+        }
+
+        ItemStack front = pelletQueue.get(0);
         long in_p = r.in_amount();
         long out_p = r.out_amount();
-        var stack = pellet.getStack();
-        long in_remain = 0;
-        if (stack.getItem() instanceof ICFPellet)
-            in_remain = ICFPellet.getAmount(stack);
+        long in_remain = ICFPellet.getAmount(front);
         long out_needed = outTank.getNeeded();
 
         long op = in_remain / in_p;
-
         long out_execute = op * out_p;
+        if (out_execute > out_needed || op == 0) {
+            return 0;
+        }
 
-        if (out_execute > out_needed) return 0;
-
-        if (op == 0) return 0;
-
-        pellet.shrinkStack(1, Action.EXECUTE);
+        // 消耗队首，FIFO：移除下标0
+        pelletQueue.remove(0);
         plasmaTemperature = biomeAmbientTemp;
         outTank.insert(r.out.copyWithAmount(out_p * op), Action.EXECUTE, AutomationType.INTERNAL);
 
@@ -113,5 +146,19 @@ public class ICFData extends FusionData<ICFCasing> {
                 tile.addChemicalTargetCapability(chemicalOutputTargets, valve.side);
             }
         }
+    }
+
+    // GUI读取队列用，不要修改返回的list
+    public List<ItemStack> getPelletQueue() {
+        return pelletQueue;
+    }
+
+    // 机器重置/清空燃料队列
+    public void clearPelletQueue() {
+        pelletQueue.clear();
+    }
+
+    public int getQueueMaxSize() {
+        return QUEUE_MAX_SIZE;
     }
 }
