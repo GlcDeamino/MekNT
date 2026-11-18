@@ -63,8 +63,8 @@ public class CombustionChamber extends TileEntityMekanism {
     @Override
     public IChemicalTankHolder getInitialChemicalTanks(IContentsListener l) {
         ChemicalTankHelper b = ChemicalTankHelper.forSide(facingSupplier);
-        b.addTank(fuel = new IChemTank<>(Supply.const_long(32000l), l, MekNTRecipe.COMBUSTION.get(), r -> r.fuel), RelativeSide.LEFT);
-        b.addTank(oxidizer = new IChemTank<>(Supply.const_long(32000l), l, MekNTRecipe.COMBUSTION.get(), r -> r.oxidizer), RelativeSide.RIGHT);
+        b.addTank(fuel = new IChemTank<>(Supply.const_long(32000l), l, MekNTRecipe.COMBUSTION.type(), r -> r.fuel), RelativeSide.LEFT);
+        b.addTank(oxidizer = new IChemTank<>(Supply.const_long(32000l), l, MekNTRecipe.COMBUSTION.type(), r -> r.oxidizer), RelativeSide.RIGHT);
         b.addTank(out = new OChemTank(Supply.const_long(3200l), l), RelativeSide.FRONT);
         return b.build();
     }
@@ -72,7 +72,7 @@ public class CombustionChamber extends TileEntityMekanism {
     @SuppressWarnings("null")
     @Nullable 
     public Combustion getRecipe() {
-        for (var r : level.getRecipeManager().getAllRecipesFor(MekNTRecipe.COMBUSTION.get())) {
+        for (var r : level.getRecipeManager().getAllRecipesFor(MekNTRecipe.COMBUSTION.type())) {
             var recipe = r.value();
 
             if (recipe.fuel_chem().equals(fuel.getStack().getChemical()))

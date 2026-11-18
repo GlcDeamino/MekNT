@@ -134,7 +134,7 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
 
     public void refreshRecipes(Level level) {
         RECIPES.clear();
-        RECIPES.addAll(level.getRecipeManager().getAllRecipesFor(MekNTRecipe.FUSION.get()));
+        RECIPES.addAll(level.getRecipeManager().getAllRecipesFor(MekNTRecipe.FUSION.type()));
         rebuildChemSets();
         activeRecipe = null;
     }

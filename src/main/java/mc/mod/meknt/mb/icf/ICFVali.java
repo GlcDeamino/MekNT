@@ -3,7 +3,6 @@ package mc.mod.meknt.mb.icf;
 import java.util.EnumSet;
 
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
-import mc.mod.meknt.MekNT;
 import mc.mod.meknt.consts.NTBlockDef;
 import mc.mod.meknt.mb.abc.FusionFormSpec;
 import mc.mod.meknt.tile.icf.ICFCtrl;
@@ -121,7 +120,6 @@ public class ICFVali extends CuboidStructureValidator<ICFData> {
 
     @Override
     public boolean precheck() {
-        MekNT.LOGGER.info("structure: {}, vali: {}", structure, this);
         // 优先777，失败才试555
         VoxelCuboid cuboid777 = StructureHelper.fetchCuboid(structure, BOUNDS777, BOUNDS777, EnumSet.allOf(CuboidSide.class), 72);
         if (cuboid777 != null) {

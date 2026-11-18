@@ -23,12 +23,9 @@ import mc.mod.meknt.client.render.RenderMSR;
 import mc.mod.meknt.client.render.RenderPWR;
 import mc.mod.meknt.client.render.RenderRBMK;
 import mekanism.client.ClientRegistrationUtil;
-import mekanism.generators.common.registries.GeneratorsFluids;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.core.Holder;
-import net.minecraft.world.level.material.Fluid;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -39,17 +36,19 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.TextureAtlasStitchedEvent;
 
 
+
 @EventBusSubscriber(modid = MekNT.MODID, value = Dist.CLIENT)
 public class MekNTClient {
     @SuppressWarnings("null")
     @SubscribeEvent
     public static void init(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
-            for (Holder<Fluid> fluid : GeneratorsFluids.FLUIDS.getFluidEntries()) {
-                ItemBlockRenderTypes.setRenderLayer(fluid.value(), RenderType.translucent());
-            }
+            ItemBlockRenderTypes.setRenderLayer(MekNTFluid.HE_L.src().value(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(MekNTFluid.HE_L.flow().value(), RenderType.translucent());
         });
     }
+
+
 
     @SubscribeEvent
     public static void regItemColor(RegisterColorHandlersEvent.Item event) {

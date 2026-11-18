@@ -77,7 +77,7 @@ public class ICFPellet extends Item implements ICustomCreativeTabContents {
             var rmgr = ServerLifecycleHooks.getCurrentServer().getRecipeManager();
             Fusion recipe = null;
 
-            for (var r : rmgr.getAllRecipesFor(MekNTRecipe.FUSION.value())) {
+            for (var r : rmgr.getAllRecipesFor(MekNTRecipe.FUSION.type())) {
                 if (r.value().in_chem().equals(stored.getChemical())) recipe = r.value();
             }
 
@@ -109,7 +109,7 @@ public class ICFPellet extends Item implements ICustomCreativeTabContents {
     @Override
     public void addItems(Holder<Item> item, Consumer<ItemStack> tab) {
         var rmgr = ServerLifecycleHooks.getCurrentServer().getRecipeManager();
-        for (var r : rmgr.getAllRecipesFor(MekNTRecipe.FUSION.value())) {
+        for (var r : rmgr.getAllRecipesFor(MekNTRecipe.FUSION.type())) {
             var recipe = r.value();
             for (int i : List.of(1, 2, 4, 8, 16, 32, 64)) {
                 ItemStack stack = getDefaultInstance();

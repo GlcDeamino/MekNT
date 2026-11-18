@@ -28,7 +28,6 @@ public class ICFData extends FusionData<ICFCasing> {
     @ContainerSync
     public InputInventorySlot pelletInputSlot;
 
-    // ArrayList 模拟FIFO，ContainerSync对List<ItemStack>兼容性更好
     @ContainerSync
     private final List<ItemStack> pelletQueue = new ArrayList<>();
     private static final int QUEUE_MAX_SIZE = 16;

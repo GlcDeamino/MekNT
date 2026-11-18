@@ -45,7 +45,7 @@ public class GasElectrolyzer extends Processor<GasElectrolyzer> {
     @Override
     public IChemicalTankHolder getInitialChemicalTanks(IContentsListener l) {
         ChemicalTankHelper b = ChemicalTankHelper.forSide(facingSupplier);
-        b.addTank(in = new IChemTank<>(Supply.const_long(2400l), l, MekNTRecipe.ELECTROLYSIS.get(), r -> r.in), RelativeSide.FRONT);
+        b.addTank(in = new IChemTank<>(Supply.const_long(2400l), l, MekNTRecipe.ELECTROLYSIS.type(), r -> r.in), RelativeSide.FRONT);
         b.addTank(left = new OChemTank(Supply.const_long(2400l), l), RelativeSide.LEFT);
         b.addTank(right = new OChemTank(Supply.const_long(2400l), l), RelativeSide.RIGHT);
         return b.build();
@@ -59,7 +59,7 @@ public class GasElectrolyzer extends Processor<GasElectrolyzer> {
     @SuppressWarnings("null")
     @Nullable 
     public Electrolysis getRecipe() {
-        for (var r : level.getRecipeManager().getAllRecipesFor(MekNTRecipe.ELECTROLYSIS.get())) {
+        for (var r : level.getRecipeManager().getAllRecipesFor(MekNTRecipe.ELECTROLYSIS.type())) {
             var recipe = r.value();
 
             if (recipe.in_chem().equals(in.getStack().getChemical())) return recipe;

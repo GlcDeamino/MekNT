@@ -1,0 +1,151 @@
+package mc.mod.meknt.reg;
+
+import mc.mod.meknt.MekNT;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.PushReaction;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.fluids.BaseFlowingFluid;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidType.Properties;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+import java.util.function.UnaryOperator;
+
+public class MekNTFluid {
+    private MekNTFluid() {}
+
+    public static class FluidRegistryGroup {
+        public final DeferredRegister<FluidType> TYPES;
+        public final DeferredRegister<Fluid> FLUIDS;
+        public final DeferredRegister<Block> BLOCKS;
+        public final DeferredRegister<Item> ITEMS;
+
+        public FluidRegistryGroup(String modId) {
+            TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, modId);
+            FLUIDS = DeferredRegister.create(Registries.FLUID, modId);
+            BLOCKS = DeferredRegister.create(Registries.BLOCK, modId);
+            ITEMS = DeferredRegister.create(Registries.ITEM, modId);
+        }
+
+        public record FluidReg(
+                DeferredHolder<FluidType, FluidType> type,
+                DeferredHolder<Fluid, BaseFlowingFluid.Source> src,
+                DeferredHolder<Fluid, BaseFlowingFluid.Flowing> flow,
+                DeferredHolder<Block, LiquidBlock> block,
+                DeferredHolder<Item, BucketItem> bucket
+        ){}
+
+        @SuppressWarnings("unchecked")
+        public FluidReg register(String name, int tint, UnaryOperator<Properties> typeProps) {
+            DeferredHolder<FluidType, FluidType>[] typeWrap = new DeferredHolder[1];
+            DeferredHolder<Fluid, BaseFlowingFluid.Source>[] srcWrap = new DeferredHolder[1];
+            DeferredHolder<Fluid, BaseFlowingFluid.Flowing>[] flowWrap = new DeferredHolder[1];
+            DeferredHolder<Block, LiquidBlock>[] blockWrap = new DeferredHolder[1];
+            DeferredHolder<Item, BucketItem>[] bucketWrap = new DeferredHolder[1];
+
+            typeWrap[0] = TYPES.register(name, () -> new FluidType(typeProps.apply(Properties.create())));
+
+            srcWrap[0] = FLUIDS.register(name, () -> {
+                BaseFlowingFluid.Properties p = new BaseFlowingFluid.Properties(
+                        typeWrap[0]::get,
+                        srcWrap[0]::get,
+                        flowWrap[0]::get
+                )
+                        .block(blockWrap[0]::get)
+                        .bucket(bucketWrap[0]::get);
+                return new BaseFlowingFluid.Source(p);
+            });
+
+            flowWrap[0] = FLUIDS.register("flowing_" + name, () -> {
+                BaseFlowingFluid.Properties p = new BaseFlowingFluid.Properties(
+                        typeWrap[0]::get,
+                        srcWrap[0]::get,
+                        flowWrap[0]::get
+                )
+                        .block(blockWrap[0]::get)
+                        .bucket(bucketWrap[0]::get);
+                return new BaseFlowingFluid.Flowing(p);
+            });
+
+            blockWrap[0] = BLOCKS.register(name, () ->
+                    new LiquidBlock((BaseFlowingFluid) srcWrap[0].get(),
+                            BlockBehaviour.Properties.of()
+                                    .noCollission()
+                                    .strength(100.0F)
+                                    .noLootTable()
+                                    .replaceable()
+                                    .pushReaction(PushReaction.DESTROY)
+                                    .liquid()
+                    )
+            );
+
+            bucketWrap[0] = ITEMS.register(name + "_bucket", () ->
+                    new BucketItem(srcWrap[0].get(), new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET))
+            );
+
+            FluidClientExtHolder.registerFluid(name, typeWrap[0], tint);
+            return new FluidReg(typeWrap[0], srcWrap[0], flowWrap[0], blockWrap[0], bucketWrap[0]);
+        }
+
+        public void register(IEventBus bus) {
+            TYPES.register(bus);
+            FLUIDS.register(bus);
+            BLOCKS.register(bus);
+            ITEMS.register(bus);
+        }
+    }
+
+    public static final FluidRegistryGroup REG = new FluidRegistryGroup(MekNT.MODID);
+
+    @EventBusSubscriber
+    public static class FluidClientExtHolder {
+        private static java.util.List<ExtEntry> entries = new java.util.ArrayList<>();
+        private record ExtEntry(String name, DeferredHolder<FluidType, FluidType> type, int tint) {}
+
+        public static void registerFluid(String name, DeferredHolder<FluidType, FluidType> type, int tint) {
+            entries.add(new ExtEntry(name, type, tint));
+        }
+
+        @SubscribeEvent
+        public static void onRegisterClientExt(RegisterClientExtensionsEvent event) {
+            for (var entry : entries) {
+                var typeHolder = entry.type();
+                event.registerFluidType(new IClientFluidTypeExtensions() {
+                    private static final ResourceLocation STILL = MekNT.res("block/liquid");
+                    private static final ResourceLocation FLOW = MekNT.res("block/liquid_flow");
+
+                    @Override
+                    public ResourceLocation getStillTexture() { return STILL; }
+                    @Override
+                    public ResourceLocation getFlowingTexture() { return FLOW; }
+                    @Override
+                    public int getTintColor() { return entry.tint; }
+                }, typeHolder.get());
+            }
+        }
+    }
+
+    public static final FluidRegistryGroup.FluidReg HE_L = REG.register("he_l", 0xffff8080, props -> props
+            .descriptionId("fluid.meknt.he_l")
+            .temperature(4)
+            .density(0)
+            .viscosity(0)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)
+    );
+}

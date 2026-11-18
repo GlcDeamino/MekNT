@@ -29,10 +29,10 @@ import mc.mod.meknt.reg.MekNTChem;
 import mc.mod.meknt.reg.MekNTContainer;
 import mc.mod.meknt.reg.MekNTDataComp;
 import mc.mod.meknt.reg.MekNTEntity;
+import mc.mod.meknt.reg.MekNTFluid;
 import mc.mod.meknt.reg.MekNTItem;
 import mc.mod.meknt.reg.MekNTParticle;
 import mc.mod.meknt.reg.MekNTRecipe;
-import mc.mod.meknt.reg.MekNTRecipeSer;
 import mc.mod.meknt.reg.MekNTSound;
 import mc.mod.meknt.reg.MekNTTab;
 import mc.mod.meknt.reg.MekNTTile;
@@ -83,13 +83,13 @@ public class MekNT implements IModModule {
         MekNTContainer.REG.register(bus);
         MekNTDataComp.REG.register(bus);
         MekNTEntity.REG.register(bus);
+        MekNTFluid.REG.register(bus);
         MekNTItem.REG.register(bus);
         MekNTSound.REG.register(bus);
         MekNTTile.REG.register(bus);
         MekNTTab.REG.register(bus);
         MekNTParticle.REG.register(bus);
         MekNTRecipe.REG.register(bus);
-        MekNTRecipeSer.REG.register(bus);
 
         bus.addListener(this::commonSetup);
         bus.addListener(this::regPkgs);

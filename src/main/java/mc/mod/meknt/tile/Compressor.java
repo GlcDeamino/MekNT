@@ -45,7 +45,7 @@ public class Compressor extends Processor<Compressor> {
     @Override
     public IChemicalTankHolder getInitialChemicalTanks(IContentsListener l) {
         ChemicalTankHelper b = ChemicalTankHelper.forSide(facingSupplier);
-        b.addTank(in = new IChemTank<SingleChemicalRecipeInput, Compress>(Supply.const_long(32000l), l, MekNTRecipe.COMPRESS.get(), r -> r.in), RelativeSide.LEFT);
+        b.addTank(in = new IChemTank<SingleChemicalRecipeInput, Compress>(Supply.const_long(32000l), l, MekNTRecipe.COMPRESS.type(), r -> r.in), RelativeSide.LEFT);
         b.addTank(out = new OChemTank(Supply.const_long(3200l), l), RelativeSide.RIGHT);
         return b.build();
     }
@@ -58,7 +58,7 @@ public class Compressor extends Processor<Compressor> {
     @SuppressWarnings("null")
     @Nullable 
     public Compress getRecipe() {
-        for (var r : level.getRecipeManager().getAllRecipesFor(MekNTRecipe.COMPRESS.get())) {
+        for (var r : level.getRecipeManager().getAllRecipesFor(MekNTRecipe.COMPRESS.type())) {
             var recipe = r.value();
 
             if (recipe.in_chem().equals(in.getStack().getChemical())) return recipe;
