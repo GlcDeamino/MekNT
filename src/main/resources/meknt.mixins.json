@@ -6,6 +6,8 @@
   "mixins": [
     "FissionDataMixin",
     "FissionValiMixin",
+    "FusionDataMixin",
+    "FusionValiMixin",
     "MixinOreType",
     "MixinUpgrade",
     "MixinUpgradeUtils"
