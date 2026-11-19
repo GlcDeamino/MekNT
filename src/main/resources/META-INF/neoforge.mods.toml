@@ -7,7 +7,7 @@ license="Apache 2.0"
 
 [[mods]]
     modId="meknt"
-    version="0.0.0"
+    version="dev-2026.11.0"
     displayName="Mekanism: New Technology"
     displayURL=""
     credits=""
