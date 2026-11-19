@@ -12,13 +12,19 @@ import mekanism.common.capabilities.holder.slot.IInventorySlotHolder;
 import mekanism.common.inventory.container.sync.dynamic.ContainerSync;
 import mekanism.common.lib.multiblock.MultiblockManager;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class ICFCasing extends FusionCasing<ICFData> {
 
     public ICFCasing(BlockPos pos, BlockState state) {
         super(MekNTBlock.ICF_CASING, pos, state);
+    }
+
+    public ICFCasing(Holder<Block> block, BlockPos pos, BlockState state) {
+        super(block, pos, state);
     }
 
     @Override

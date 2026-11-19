@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "mode=input": {
+      "model": "meknt:block/mcf_port_in"
+    },
+    "mode=output_product": {
+      "model": "meknt:block/mcf_port_out"
+    },
+    "mode=output_coolant": {
+      "model": "meknt:block/mcf_port_out"
+    },
+    "mode=output_energy": {
+      "model": "meknt:block/mcf_port_out"
+    },
+    "mode=output_activation": {
+      "model": "meknt:block/mcf_port_out"
+    }
+  }
+}

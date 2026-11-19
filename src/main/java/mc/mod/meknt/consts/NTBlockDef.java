@@ -21,7 +21,8 @@ import mc.mod.meknt.tile.pwr.PWRCasing;
 import mc.mod.meknt.tile.pwr.PWRLogicAdapter;
 import mc.mod.meknt.tile.pwr.PWRPort;
 import mc.mod.meknt.tile.attr.AttrFissionPortMode;
-import mc.mod.meknt.tile.attr.AttrFusionPortMode;
+import mc.mod.meknt.tile.attr.AttrICFPortMode;
+import mc.mod.meknt.tile.attr.AttrMCFPortMode;
 import mc.mod.meknt.tile.icf.ICFCasing;
 import mc.mod.meknt.tile.icf.ICFCtrl;
 import mc.mod.meknt.tile.icf.ICFFocusMatrix;
@@ -29,6 +30,7 @@ import mc.mod.meknt.tile.icf.ICFPort;
 import mc.mod.meknt.tile.mcf.MCFCasing;
 import mc.mod.meknt.tile.mcf.MCFConnector;
 import mc.mod.meknt.tile.mcf.MCFCore;
+import mc.mod.meknt.tile.mcf.MCFPort;
 import mc.mod.meknt.tile.mcf.MCFStellartorCoil;
 import mc.mod.meknt.tile.mcf.MCFTransformerCoil;
 import mc.mod.meknt.tile.rbmk.RBMKCasing;
@@ -160,7 +162,7 @@ public class NTBlockDef {
                         .withSound(GeneratorsSounds.FUSION_REACTOR)
                         .externalMultiblock()
                         .withComputerSupport("icfPort")
-                        .with(new Attribute[] { new AttrFusionPortMode() })
+                        .with(new Attribute[] { new AttrICFPortMode() })
                         .build();
 
         public static final BlockTypeTile<ICFCtrl> ICF_CTRL = BlockTileBuilder
@@ -190,6 +192,8 @@ public class NTBlockDef {
                         .withSound(GeneratorsSounds.FUSION_REACTOR)
                         .externalMultiblock()
                         .with(new Attribute[] {Attributes.ACTIVE, new AttributeStateFacing(BlockStateProperties.HORIZONTAL_FACING, FacePlacementType.PLAYER_LOCATION)})
+                        .with(NTBoundingDef.BOUNDING333)
+                        .withCustomShape(NTShapeDef.MCF_CORE)
                         .withComputerSupport("mcfCore")
                         .build();
 
@@ -215,6 +219,14 @@ public class NTBlockDef {
                         .withSound(GeneratorsSounds.FUSION_REACTOR)
                         .externalMultiblock()
                         .withComputerSupport("mcfTransformerCoil")
+                        .build();
+
+        public static final BlockTypeTile<MCFPort> MCF_PORT = BlockTileBuilder
+                        .createBlock(() -> MekNTTile.MCF_PORT, MekNTLang.DESC_MCF_PORT)
+                        .withSound(GeneratorsSounds.FUSION_REACTOR)
+                        .externalMultiblock()
+                        .withComputerSupport("mcfPort")
+                        .with(new Attribute[] { new AttrMCFPortMode() })
                         .build();
 
         public static final BlockTypeTile<PulseLaser> PULSE_LASER = BlockTileBuilder

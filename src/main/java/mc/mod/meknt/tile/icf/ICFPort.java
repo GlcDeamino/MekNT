@@ -9,9 +9,8 @@ import java.util.function.Predicate;
 import mc.mod.meknt.MekNT;
 import mc.mod.meknt.mb.icf.ICFData;
 import mc.mod.meknt.reg.MekNTBlock;
-import mc.mod.meknt.tile.abc.FusionCasing;
-import mc.mod.meknt.tile.attr.AttrFusionPortMode;
-import mc.mod.meknt.tile.attr.AttrFusionPortMode.FusionPortMode;
+import mc.mod.meknt.tile.attr.AttrICFPortMode;
+import mc.mod.meknt.tile.attr.AttrICFPortMode.ICFPortMode;
 import mekanism.api.Action;
 import mekanism.api.IContentsListener;
 import mekanism.api.chemical.IChemicalHandler;
@@ -20,6 +19,7 @@ import mekanism.common.MekanismLang;
 import mekanism.common.attachments.containers.ContainerType;
 import mekanism.common.capabilities.Capabilities;
 import mekanism.common.capabilities.holder.chemical.IChemicalTankHolder;
+import mekanism.common.capabilities.holder.energy.IEnergyContainerHolder;
 import mekanism.common.capabilities.holder.fluid.IFluidTankHolder;
 import mekanism.common.capabilities.holder.slot.IInventorySlotHolder;
 import mekanism.common.integration.computer.annotation.ComputerMethod;
@@ -39,7 +39,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class ICFPort extends FusionCasing<ICFData> {
+public class ICFPort extends ICFCasing {
 
     public ICFPort(BlockPos pos, BlockState state) {
         super(MekNTBlock.ICF_PORT, pos, state);
@@ -53,19 +53,19 @@ public class ICFPort extends FusionCasing<ICFData> {
             Capabilities.FLUID.block(),
             Capabilities.ITEM.block()
     );
-    private final Predicate<FusionPortMode> MODE_MATCHES = mode -> mode == mode();
+    private final Predicate<ICFPortMode> MODE_MATCHES = mode -> mode == mode();
 
     @SuppressWarnings("null")
     @ComputerMethod
-    FusionPortMode mode() {
-        return getBlockState().getValue(AttrFusionPortMode.prop);
+    ICFPortMode mode() {
+        return getBlockState().getValue(AttrICFPortMode.prop);
     }
 
     @SuppressWarnings("null")
     @ComputerMethod
-    void setMode(FusionPortMode mode) {
+    void setMode(ICFPortMode mode) {
         if (mode != mode()) {
-            level.setBlockAndUpdate(worldPosition, getBlockState().setValue(AttrFusionPortMode.prop, mode));
+            level.setBlockAndUpdate(worldPosition, getBlockState().setValue(AttrICFPortMode.prop, mode));
             invalidateCapabilitiesAll(portCapabilities);
         }
     }
@@ -79,13 +79,20 @@ public class ICFPort extends FusionCasing<ICFData> {
     @NotNull
     @Override
     protected IFluidTankHolder getInitialFluidTanks(IContentsListener listener) {
-        return side -> mode() == FusionPortMode.INPUT ? getMultiblock().getFluidTanks(side) : Collections.emptyList();
+        return side -> mode() == ICFPortMode.INPUT ? getMultiblock().getFluidTanks(side) : Collections.emptyList();
+    }
+
+    @NotNull 
+    @Override 
+    protected IEnergyContainerHolder getInitialEnergyContainers(IContentsListener listener) {
+        return side -> mode() == ICFPortMode.OUTPUT_ENERGY ? getMultiblock().getEnergyContainers(side) : Collections.emptyList();
+
     }
 
     @NotNull
     @Override
     protected IInventorySlotHolder getInitialInventory(IContentsListener listener) {
-        return side -> mode() == FusionPortMode.INPUT ? getMultiblock().getInventorySlots(side) : Collections.emptyList();
+        return side -> mode() == ICFPortMode.INPUT ? getMultiblock().getInventorySlots(side) : Collections.emptyList();
     }
 
     @Override
@@ -100,7 +107,7 @@ public class ICFPort extends FusionCasing<ICFData> {
     @Override
     public InteractionResult onSneakRightClick(Player player) {
         if (!isRemote()) {
-            FusionPortMode next = mode().getNext();
+            ICFPortMode next = mode().getNext();
             setMode(next);
             player.displayClientMessage(MekanismLang.BOILER_VALVE_MODE_CHANGE.translateColored(EnumColor.GRAY, next), true);
         }
@@ -127,7 +134,7 @@ public class ICFPort extends FusionCasing<ICFData> {
     }
 
     @SuppressWarnings("null")
-    public void addChemicalTargetCapability(List<AdvancedCapabilityOutputTarget<IChemicalHandler, FusionPortMode>> outputTargets, Direction side) {
+    public void addChemicalTargetCapability(List<AdvancedCapabilityOutputTarget<IChemicalHandler, ICFPortMode>> outputTargets, Direction side) {
         BlockCapabilityCache<IChemicalHandler, @Nullable Direction> cache = chemicalCapabilityCaches.get(side);
         if (cache == null) {
             cache = Capabilities.CHEMICAL.createCache((ServerLevel) level, worldPosition.relative(side), side.getOpposite());
@@ -137,7 +144,7 @@ public class ICFPort extends FusionCasing<ICFData> {
     }
 
     @SuppressWarnings("null")
-    public void addItemTargetCapability(List<AdvancedCapabilityOutputTarget<IItemHandler, FusionPortMode>> outputTargets, Direction side) {
+    public void addItemTargetCapability(List<AdvancedCapabilityOutputTarget<IItemHandler, ICFPortMode>> outputTargets, Direction side) {
         BlockCapabilityCache<IItemHandler, @Nullable Direction> cache = itemCapabilityCaches.get(side);
         if (cache == null) {
             cache = Capabilities.ITEM.createCache((ServerLevel) level, worldPosition.relative(side), side.getOpposite());

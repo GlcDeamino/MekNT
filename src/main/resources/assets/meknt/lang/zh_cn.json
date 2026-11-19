@@ -105,6 +105,8 @@
   "fusion.meknt.input": "输入",
   "fusion.meknt.product": "输出聚变产物",
   "fusion.meknt.coolant": "输出冷却剂",
+  "fusion.meknt.energy": "输出能量",
+  "fusion.meknt.activation": "输出活化产物",
   "pwr.meknt.pwr": "压水堆",
   "pwr.meknt.stats": "压水堆统计",
   "rbmk.meknt.rbmk": "RBMK 反应堆",

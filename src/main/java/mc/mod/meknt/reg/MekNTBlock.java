@@ -23,6 +23,7 @@ import mc.mod.meknt.tile.icf.ICFPort;
 import mc.mod.meknt.tile.mcf.MCFCasing;
 import mc.mod.meknt.tile.mcf.MCFConnector;
 import mc.mod.meknt.tile.mcf.MCFCore;
+import mc.mod.meknt.tile.mcf.MCFPort;
 import mc.mod.meknt.tile.mcf.MCFStellartorCoil;
 import mc.mod.meknt.tile.mcf.MCFTransformerCoil;
 import mc.mod.meknt.tile.msr.MSRCasing;
@@ -157,6 +158,9 @@ public final class MekNTBlock {
 
         public static final BlockRegistryObject<BlockBasicMultiblock<MCFTransformerCoil>, ItemBlockTooltip<BlockBasicMultiblock<MCFTransformerCoil>>> MCF_TRANSFORMER_COIL = REG
                         .registerDetails("mcf_transformer_coil", () -> new BlockBasicMultiblock<>(NTBlockDef.MCF_TRANSFORMER_COIL, (prop) -> prop.mapColor(MapColor.METAL)));
+
+        public static final BlockRegistryObject<BlockBasicMultiblock<MCFPort>, ItemBlockTooltip<BlockBasicMultiblock<MCFPort>>> MCF_PORT = REG
+                        .registerDetails("mcf_port", () -> new BlockBasicMultiblock<>(NTBlockDef.MCF_PORT, (prop) -> prop.mapColor(MapColor.METAL)));
 
         public static final BlockRegistryObject<BlockTileModel<PulseLaser, BlockTypeTile<PulseLaser>>, ItemBlockTooltip<BlockTileModel<PulseLaser, BlockTypeTile<PulseLaser>>>> PULSE_LASER = REG
                         .registerDetails("pulse_laser", () -> new BlockTileModel<>(NTBlockDef.PULSE_LASER,

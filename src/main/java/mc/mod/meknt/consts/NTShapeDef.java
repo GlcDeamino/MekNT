@@ -14,6 +14,7 @@ public class NTShapeDef {
     public static final VoxelShape[] MCF_CONNECTOR = new VoxelShape[4];
     public static final VoxelShape[] BLOCK = new VoxelShape[] {box(0, 0, 0, 16, 16, 16)};
     public static final VoxelShape[] ARC_FURNACE = new VoxelShape[] {box(0, 0, 0, 16, 16, 16)};
+    public static final VoxelShape[] MCF_CORE = new VoxelShape[] {box(-16, 0, -16, 32, 48, 32)};
 
     static {
         VoxelShapeUtils.setShape(VoxelShapeUtils.combine(
@@ -21,7 +22,7 @@ public class NTShapeDef {
         ), PULSE_LASER, true, true);
 
         VoxelShapeUtils.setShape(VoxelShapeUtils.combine(
-            box(1, 0, 1, 15, 16, 15)
+            box(1, 1, 0, 15, 15, 16)
         ), MCF_CONNECTOR, false, true);
     }
 }

@@ -6,7 +6,10 @@
     "mode=output_product": {
       "model": "mekanismgenerators:block/fusion/port_output"
     },
-    "mode=output_coolant": {
+    "mode=output_activation": {
+      "model": "mekanismgenerators:block/fusion/port_output"
+    },
+    "mode=output_energy": {
       "model": "mekanismgenerators:block/fusion/port_output"
     }
   }

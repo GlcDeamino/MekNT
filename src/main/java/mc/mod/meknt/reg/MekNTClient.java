@@ -18,10 +18,12 @@ import mc.mod.meknt.client.gui.rbmk.GUIRBMK;
 import mc.mod.meknt.client.gui.rbmk.GUIRBMKLogicAdapter;
 import mc.mod.meknt.client.gui.rbmk.GUIRBMKStats;
 import mc.mod.meknt.client.item.ICFPelletColor;
+import mc.mod.meknt.client.model.MCFCoreBakedModel;
 import mc.mod.meknt.client.render.RenderICF;
 import mc.mod.meknt.client.render.RenderMSR;
 import mc.mod.meknt.client.render.RenderPWR;
 import mc.mod.meknt.client.render.RenderRBMK;
+import mekanism.client.ClientRegistration;
 import mekanism.client.ClientRegistrationUtil;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
@@ -46,6 +48,7 @@ public class MekNTClient {
             ItemBlockRenderTypes.setRenderLayer(MekNTFluid.HE_L.src().value(), RenderType.translucent());
             ItemBlockRenderTypes.setRenderLayer(MekNTFluid.HE_L.flow().value(), RenderType.translucent());
         });
+        ClientRegistration.addCustomModel(MekNTBlock.MCF_CORE, (orig, evt) -> new MCFCoreBakedModel(orig));
     }
 
 

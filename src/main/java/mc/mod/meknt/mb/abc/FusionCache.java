@@ -5,7 +5,7 @@ import mekanism.common.lib.multiblock.MultiblockCache;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 
-public class FusionCache<Data extends FusionData<?>> extends MultiblockCache<Data> {
+public class FusionCache<Data extends FusionData<?, ?>> extends MultiblockCache<Data> {
 
     private double plasmaTemperature = -1;
     private int injectionRate = -1;

@@ -51,6 +51,7 @@ public enum MekNTLang implements ILangEntry {
     DESC_MCF_TRANSFORMER_COIL("desc", "mcf_transformer_coil"),
     DESC_MCF_STELLARTOR_COIL("desc", "mcf_stellartor_coil"),
     DESC_MCF_CONNECTOR("desc", "mcf_connector"),
+    DESC_MCF_PORT("desc", "mcf_port"),
     FISSION_PORT_MODE_INPUT("fission", "input"),
     FISSION_PORT_MODE_WASTE("fission", "waste"),
     FISSION_PORT_MODE_COOLANT("fission", "coolant"),
@@ -71,7 +72,9 @@ public enum MekNTLang implements ILangEntry {
     FUSION_PORT_MODE_INPUT("fusion", "input"),
     FUSION_PORT_MODE_PRODUCT("fusion", "product"),
     FUSION_PORT_MODE_COOLANT("fusion", "coolant"), 
-    DESCRIPTION_PULSE_LASER("desc", "pulse_laser");
+    DESCRIPTION_PULSE_LASER("desc", "pulse_laser"), 
+    FUSION_PORT_MODE_ENERGY("fusion", "energy"),
+    FUSION_PORT_MODE_ACTIVATION("fusion", "activation");
 
     private final String key;
 

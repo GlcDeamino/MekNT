@@ -10,7 +10,7 @@ import mc.mod.meknt.item.ICFPellet;
 import mc.mod.meknt.mb.abc.FusionData;
 import mc.mod.meknt.recipe.Fusion;
 import mc.mod.meknt.tile.abc.FusionCasing;
-import mc.mod.meknt.tile.attr.AttrFusionPortMode.FusionPortMode;
+import mc.mod.meknt.tile.attr.AttrICFPortMode.ICFPortMode;
 import mc.mod.meknt.tile.icf.ICFCasing;
 import mc.mod.meknt.tile.icf.ICFPort;
 import mekanism.api.Action;
@@ -19,11 +19,12 @@ import mekanism.api.chemical.Chemical;
 import mekanism.api.chemical.IChemicalTank;
 import mekanism.common.inventory.container.sync.dynamic.ContainerSync;
 import mekanism.common.inventory.slot.InputInventorySlot;
+import mekanism.common.util.ChemicalUtil;
 import mekanism.common.util.WorldUtils;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-public class ICFData extends FusionData<ICFCasing> {
+public class ICFData extends FusionData<ICFCasing, ICFPortMode> {
 
     @ContainerSync
     public InputInventorySlot pelletInputSlot;
@@ -68,11 +69,12 @@ public class ICFData extends FusionData<ICFCasing> {
         pelletInputSlot.shrinkStack(1, Action.EXECUTE);
     }
 
-    public List<IChemicalTank> getChemicalTanks(FusionPortMode mode) {
+    public List<IChemicalTank> getChemicalTanks(ICFPortMode mode) {
         return switch (mode) {
             case INPUT -> Collections.emptyList();
             case OUTPUT_PRODUCT -> List.of(outTank);
-            case OUTPUT_COOLANT -> List.of(steamTank);
+            case OUTPUT_ACTIVATION -> Collections.emptyList();
+            case OUTPUT_ENERGY -> List.of(outActivation);
         };
     }
 
@@ -159,5 +161,15 @@ public class ICFData extends FusionData<ICFCasing> {
 
     public int getQueueMaxSize() {
         return QUEUE_MAX_SIZE;
+    }
+
+    @Override
+    protected void emitSubproducts(Level world)  {
+        if (chemicalOutputTargets.isEmpty()) {
+            return;
+        }
+        if (!outTank.isEmpty()) {
+            ChemicalUtil.emit(getActiveOutputs(chemicalOutputTargets, ICFPortMode.OUTPUT_PRODUCT), outTank);
+        }
     }
 }

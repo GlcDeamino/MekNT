@@ -15,6 +15,7 @@ import mc.mod.meknt.tile.icf.ICFPort;
 import mc.mod.meknt.tile.mcf.MCFCasing;
 import mc.mod.meknt.tile.mcf.MCFConnector;
 import mc.mod.meknt.tile.mcf.MCFCore;
+import mc.mod.meknt.tile.mcf.MCFPort;
 import mc.mod.meknt.tile.mcf.MCFTransformerCoil;
 import mc.mod.meknt.tile.mcf.MCFStellartorCoil;
 import mc.mod.meknt.tile.msr.MSRCasing;
@@ -164,6 +165,13 @@ public class MekNTTile {
 
       public static final TileEntityTypeRegistryObject<MCFTransformerCoil> MCF_TRANSFORMER_COIL = REG
                   .mekBuilder(MekNTBlock.MCF_TRANSFORMER_COIL, MCFTransformerCoil::new)
+                  .clientTicker(TileEntityMekanism::tickClient)
+                  .serverTicker(TileEntityMekanism::tickServer)
+                  .withSimple(Capabilities.CONFIGURABLE)
+                  .build();
+
+      public static final TileEntityTypeRegistryObject<MCFPort> MCF_PORT = REG
+                  .mekBuilder(MekNTBlock.MCF_PORT, MCFPort::new)
                   .clientTicker(TileEntityMekanism::tickClient)
                   .serverTicker(TileEntityMekanism::tickServer)
                   .withSimple(Capabilities.CONFIGURABLE)

@@ -24,16 +24,16 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import org.jetbrains.annotations.NotNull;
 
-public class AttrFusionPortMode implements AttributeState {
-   public static final EnumProperty<FusionPortMode> prop = EnumProperty.create("mode", FusionPortMode.class);
+public class AttrMCFPortMode implements AttributeState {
+   public static final EnumProperty<MCFPortMode> prop = EnumProperty.create("mode", MCFPortMode.class);
 
-   public AttrFusionPortMode() {
+   public AttrMCFPortMode() {
    }
 
    @SuppressWarnings("null")
    public BlockState copyStateData(BlockState oldState, BlockState newState) {
-      if (Attribute.has(newState, AttrFusionPortMode.class)) {
-         newState = (BlockState)newState.setValue(prop, (FusionPortMode)oldState.getValue(prop));
+      if (Attribute.has(newState, AttrMCFPortMode.class)) {
+         newState = (BlockState)newState.setValue(prop, (MCFPortMode)oldState.getValue(prop));
       }
 
       return newState;
@@ -41,7 +41,7 @@ public class AttrFusionPortMode implements AttributeState {
 
    @SuppressWarnings("null")
    public BlockState getDefaultState(@NotNull BlockState state) {
-      return (BlockState)state.setValue(prop, AttrFusionPortMode.FusionPortMode.INPUT);
+      return (BlockState)state.setValue(prop, AttrMCFPortMode.MCFPortMode.INPUT);
    }
 
    public void fillBlockStateContainer(Block block, List<Property<?>> properties) {
@@ -49,20 +49,23 @@ public class AttrFusionPortMode implements AttributeState {
    }
 
    @NothingNullByDefault
-   public static enum FusionPortMode implements StringRepresentable, IHasTextComponent.IHasEnumNameTextComponent, IIncrementalEnum<FusionPortMode> {
+   public static enum MCFPortMode implements StringRepresentable, IHasTextComponent.IHasEnumNameTextComponent, IIncrementalEnum<MCFPortMode> {
       INPUT("input", MekNTLang.FUSION_PORT_MODE_INPUT, EnumColor.BRIGHT_GREEN),
       OUTPUT_PRODUCT("output_product", MekNTLang.FUSION_PORT_MODE_PRODUCT, EnumColor.BRIGHT_PINK),
-      OUTPUT_COOLANT("output_coolant", MekNTLang.FUSION_PORT_MODE_COOLANT, EnumColor.DARK_AQUA);
+      OUTPUT_ENERGY("output_energy", MekNTLang.FUSION_PORT_MODE_ENERGY, EnumColor.WHITE),
+      OUTPUT_COOLANT("output_coolant", MekNTLang.FUSION_PORT_MODE_COOLANT, EnumColor.DARK_AQUA),
+      OUTPUT_ACTIVATION("output_activation", MekNTLang.FUSION_PORT_MODE_ACTIVATION, EnumColor.YELLOW);
+      
 
       @SuppressWarnings("null")
-      public static final IntFunction<FusionPortMode> BY_ID = ByIdMap.continuous(Enum::ordinal, values(), OutOfBoundsStrategy.WRAP);
+      public static final IntFunction<MCFPortMode> BY_ID = ByIdMap.continuous(Enum::ordinal, values(), OutOfBoundsStrategy.WRAP);
       @SuppressWarnings("null")
-      public static final StreamCodec<ByteBuf, FusionPortMode> STREAM_CODEC = ByteBufCodecs.idMapper(BY_ID, Enum::ordinal);
+      public static final StreamCodec<ByteBuf, MCFPortMode> STREAM_CODEC = ByteBufCodecs.idMapper(BY_ID, Enum::ordinal);
       private final String name;
       private final ILangEntry langEntry;
       private final EnumColor color;
 
-      private FusionPortMode(String name, ILangEntry langEntry, EnumColor color) {
+      private MCFPortMode(String name, ILangEntry langEntry, EnumColor color) {
          this.name = name;
          this.langEntry = langEntry;
          this.color = color;
@@ -76,8 +79,8 @@ public class AttrFusionPortMode implements AttributeState {
          return this.langEntry.translateColored(this.color);
       }
 
-      public FusionPortMode byIndex(int index) {
-         return (FusionPortMode)BY_ID.apply(index);
+      public MCFPortMode byIndex(int index) {
+         return (MCFPortMode)BY_ID.apply(index);
       }
    }
 }

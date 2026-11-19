@@ -10,25 +10,29 @@ import javax.annotation.Nullable;
 import org.jetbrains.annotations.NotNull;
 
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
+import mc.mod.meknt.base.IChemTank;
+import mc.mod.meknt.base.OChemTank;
+import mc.mod.meknt.base.Supply;
 import mc.mod.meknt.recipe.Fusion;
 import mc.mod.meknt.reg.MekNTRecipe;
 import mc.mod.meknt.tile.abc.FusionCasing;
-import mc.mod.meknt.tile.attr.AttrFusionPortMode.FusionPortMode;
 import mekanism.api.Action;
+import mekanism.api.AutomationType;
 import mekanism.api.SerializationConstants;
 import mekanism.api.chemical.Chemical;
 import mekanism.api.chemical.ChemicalStack;
 import mekanism.api.chemical.IChemicalHandler;
 import mekanism.api.chemical.IChemicalTank;
-import mekanism.api.fluid.IExtendedFluidTank;
+import mekanism.api.chemical.attribute.ChemicalAttributeValidator;
+import mekanism.api.energy.IEnergyContainer;
 import mekanism.api.heat.HeatAPI;
 import mekanism.api.heat.HeatAPI.HeatTransfer;
 import mekanism.api.math.MathUtils;
+import mekanism.api.recipes.MekanismRecipe;
 import mekanism.common.capabilities.chemical.VariableCapacityChemicalTank;
-import mekanism.common.capabilities.fluid.VariableCapacityFluidTank;
+import mekanism.common.capabilities.energy.VariableCapacityEnergyContainer;
 import mekanism.common.capabilities.heat.ITileHeatHandler;
 import mekanism.common.integration.computer.SpecialComputerMethodWrapper.ComputerChemicalTankWrapper;
-import mekanism.common.integration.computer.SpecialComputerMethodWrapper.ComputerFluidTankWrapper;
 import mekanism.common.integration.computer.SpecialComputerMethodWrapper.ComputerIInventorySlotWrapper;
 import mekanism.common.integration.computer.annotation.ComputerMethod;
 import mekanism.common.integration.computer.annotation.SyntheticComputerMethod;
@@ -36,7 +40,7 @@ import mekanism.common.integration.computer.annotation.WrappingComputerMethod;
 import mekanism.common.inventory.container.sync.dynamic.ContainerSync;
 import mekanism.common.lib.multiblock.IValveHandler;
 import mekanism.common.lib.multiblock.MultiblockData;
-import mekanism.common.registries.MekanismChemicals;
+import mekanism.common.recipe.MekanismRecipeType;
 import mekanism.common.tile.prefab.TileEntityStructuralMultiblock;
 import mekanism.common.util.ChemicalUtil;
 import mekanism.common.util.HeatUtils;
@@ -45,17 +49,15 @@ import mekanism.common.util.NBTUtils;
 import mekanism.common.util.WorldUtils;
 import mekanism.generators.common.config.MekanismGeneratorsConfig;
 import mekanism.generators.common.item.ItemHohlraum;
-import mekanism.generators.common.slot.ReactorInventorySlot;
 import mekanism.generators.common.tile.fusion.TileEntityFusionReactorPort;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 
-public abstract class FusionData<Casing extends FusionCasing<?>> extends MultiblockData implements IValveHandler  {
+public abstract class FusionData<Casing extends FusionCasing<?>, PortMode> extends MultiblockData implements IValveHandler  {
 
     public final List<RecipeHolder<Fusion>> RECIPES = new ArrayList<>();
 
@@ -74,20 +76,11 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
     private double formMaxPlasmaTemp  = 0;            // <=0 表示"尚未设置 / 不设上限"
     private long   formFuelCapacity   = 0;            // 0 表示回退到 config 基础值
 
-    protected final List<AdvancedCapabilityOutputTarget<IChemicalHandler, FusionPortMode>> chemicalOutputTargets = new ArrayList<>();
+    protected final List<AdvancedCapabilityOutputTarget<IChemicalHandler, PortMode>> chemicalOutputTargets = new ArrayList<>();
     private final Set<ITileHeatHandler> heatHandlers = new ObjectOpenHashSet<>();
 
     @ContainerSync
     private boolean burning = false;
-
-    @ContainerSync
-    @WrappingComputerMethod(wrapper = ComputerFluidTankWrapper.class, methodNames = {"getWater", "getWaterCapacity", "getWaterNeeded",
-                                                                                     "getWaterFilledPercentage"}, docPlaceholder = "water tank")
-    public IExtendedFluidTank waterTank;
-    @ContainerSync
-    @WrappingComputerMethod(wrapper = ComputerChemicalTankWrapper.class, methodNames = {"getSteam", "getSteamCapacity", "getSteamNeeded",
-                                                                                        "getSteamFilledPercentage"}, docPlaceholder = "steam tank")
-    public IChemicalTank steamTank;
 
     protected double biomeAmbientTemp;
     @ContainerSync
@@ -110,14 +103,19 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
 
     public double plasmaTemperature;
 
-    @WrappingComputerMethod(wrapper = ComputerIInventorySlotWrapper.class, methodNames = "getHohlraum", docPlaceholder = "Hohlraum slot")
-    final ReactorInventorySlot reactorSlot;
+    public IEnergyContainer energy;
 
     private boolean clientBurning;
     private double clientTemp;
 
     private int maxWater;
     private long maxSteam;
+
+    @ContainerSync 
+    protected IChemicalTank inActivation;
+
+    @ContainerSync 
+    protected IChemicalTank outActivation;
 
     public FusionData(FusionCasing<?> tile) {
         super(tile);
@@ -127,9 +125,12 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
 
         chemicalTanks.add(outTank = VariableCapacityChemicalTank.output(this, this::getFuelCapacity,
               (Predicate<ChemicalStack>) chem -> FUEL_OUT.contains(chem.getChemical()), createSaveAndComparator()));
-        chemicalTanks.add(steamTank = VariableCapacityChemicalTank.output(this, this::getMaxSteam, chemical -> chemical.is(MekanismChemicals.STEAM), this));
-        fluidTanks.add(waterTank = VariableCapacityFluidTank.input(this, this::getMaxWater, fluid -> fluid.is(FluidTags.WATER), this));
-        inventorySlots.add(reactorSlot = ReactorInventorySlot.at(stack -> stack.getItem() instanceof ItemHohlraum, this, 85, 39));
+        
+        chemicalTanks.add(inActivation = new IChemTank<>(Supply.const_long(32000), this, MekanismRecipeType.ACTIVATING.get(), r -> r.getInput()));
+
+        chemicalTanks.add(outActivation = new OChemTank(Supply.const_long(32000), this));
+
+        energyContainers.add(energy = VariableCapacityEnergyContainer.output(MekanismGeneratorsConfig.generators.fusionEnergyCapacity, this));
     }
 
     public void refreshRecipes(Level level) {
@@ -261,6 +262,9 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
             if (fuelBurned == 0) {
                 setBurning(false);
             }
+            var recipe = recipe();
+            if (recipe != null)
+                energy.insert(recipe.energy_per_op * fuelBurned, Action.EXECUTE, AutomationType.INTERNAL);
         }
 
         if (lastBurned != fuelBurned) {
@@ -285,17 +289,7 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
         return needsPacket;
     }
 
-    protected void emitSubproducts(Level world) {
-        if (chemicalOutputTargets.isEmpty()) {
-            return;
-        }
-        if (!outTank.isEmpty()) {
-            ChemicalUtil.emit(getActiveOutputs(chemicalOutputTargets, FusionPortMode.OUTPUT_PRODUCT), outTank);
-        }
-        if (!steamTank.isEmpty()) {
-            ChemicalUtil.emit(getActiveOutputs(chemicalOutputTargets, FusionPortMode.OUTPUT_COOLANT), steamTank);
-        }
-    }
+    protected abstract void emitSubproducts(Level world);
 
     @Override
     protected abstract void updateEjectors(Level world); 
@@ -385,16 +379,6 @@ public abstract class FusionData<Casing extends FusionCasing<?>> extends Multibl
     public void setBurnRate(int rate) {
         if (burnRate != rate) {
             burnRate = rate;
-            maxWater = burnRate * MekanismGeneratorsConfig.generators.fusionWaterPerInjection.get();
-            maxSteam = burnRate * MekanismGeneratorsConfig.generators.fusionSteamPerInjection.get();
-            if (getLevel() != null && !isRemote()) {
-                if (!waterTank.isEmpty()) {
-                    waterTank.setStackSize(Math.min(waterTank.getFluidAmount(), waterTank.getCapacity()), Action.EXECUTE);
-                }
-                if (!steamTank.isEmpty()) {
-                    steamTank.setStackSize(Math.min(steamTank.getStored(), steamTank.getCapacity()), Action.EXECUTE);
-                }
-            }
             markDirty();
         }
     }
