@@ -16,18 +16,18 @@
       "y": -90
     },
     "facing=north,active=true": {
-      "model": "meknt:block/mcf_core"
+      "model": "meknt:block/mcf_core_active"
     },
     "facing=south,active=true": {
-      "model": "meknt:block/mcf_core",
+      "model": "meknt:block/mcf_core_active",
       "y": 180
     },
     "facing=east,active=true": {
-      "model": "meknt:block/mcf_core",
+      "model": "meknt:block/mcf_core_active",
       "y": 90
     },
     "facing=west,active=true": {
-      "model": "meknt:block/mcf_core",
+      "model": "meknt:block/mcf_core_active",
       "y": -90
     }
   }

@@ -23,10 +23,12 @@ import mc.mod.meknt.tile.pwr.PWRPort;
 import mc.mod.meknt.tile.attr.AttrFissionPortMode;
 import mc.mod.meknt.tile.attr.AttrICFPortMode;
 import mc.mod.meknt.tile.attr.AttrMCFPortMode;
+import mc.mod.meknt.tile.attr.AttrHasMCFBounding;
 import mc.mod.meknt.tile.icf.ICFCasing;
 import mc.mod.meknt.tile.icf.ICFCtrl;
 import mc.mod.meknt.tile.icf.ICFFocusMatrix;
 import mc.mod.meknt.tile.icf.ICFPort;
+import mc.mod.meknt.tile.mcf.MCFBounding;
 import mc.mod.meknt.tile.mcf.MCFCasing;
 import mc.mod.meknt.tile.mcf.MCFConnector;
 import mc.mod.meknt.tile.mcf.MCFCore;
@@ -192,10 +194,16 @@ public class NTBlockDef {
                         .withSound(GeneratorsSounds.FUSION_REACTOR)
                         .externalMultiblock()
                         .with(new Attribute[] {Attributes.ACTIVE, new AttributeStateFacing(BlockStateProperties.HORIZONTAL_FACING, FacePlacementType.PLAYER_LOCATION)})
-                        .with(NTBoundingDef.BOUNDING333)
+                        .with(new AttrHasMCFBounding())
                         .withCustomShape(NTShapeDef.MCF_CORE)
                         .withComputerSupport("mcfCore")
                         .build();
+
+        public static final BlockTypeTile<MCFBounding> MCF_BOUNDING = BlockTileBuilder
+                .createBlock(() -> MekNTTile.MCF_BOUNDING, MekNTLang.DESC_TECHNICAL_BLOCK)
+                .withSound(GeneratorsSounds.FUSION_REACTOR)
+                .externalMultiblock()
+                .build();
 
         public static final BlockTypeTile<MCFConnector> MCF_CONNECTOR = BlockTileBuilder
                         .createBlock(() -> MekNTTile.MCF_CONNECTOR, MekNTLang.DESC_MCF_CONNECTOR)

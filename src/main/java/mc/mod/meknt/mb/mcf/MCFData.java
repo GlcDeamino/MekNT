@@ -24,6 +24,7 @@ import mekanism.api.fluid.IExtendedFluidTank;
 import mekanism.common.capabilities.fluid.VariableCapacityFluidTank;
 import mekanism.common.inventory.container.sync.dynamic.ContainerSync;
 import mekanism.common.util.ChemicalUtil;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.fluids.FluidStack;
 
@@ -40,6 +41,12 @@ public class MCFData extends FusionData<MCFCasing, MCFPortMode> {
 
     @ContainerSync 
     private IChemicalTank outLiquidHe;
+
+    private BlockPos coreCenter;
+
+    public BlockPos getCoreCenter() { return coreCenter; }
+    public void setCoreCenter(BlockPos coreCenter) { this.coreCenter = coreCenter; }
+
 
     public MCFData(FusionCasing<?> tile) {
         super(tile);

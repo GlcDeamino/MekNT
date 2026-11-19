@@ -74,7 +74,8 @@ public enum MekNTLang implements ILangEntry {
     FUSION_PORT_MODE_COOLANT("fusion", "coolant"), 
     DESCRIPTION_PULSE_LASER("desc", "pulse_laser"), 
     FUSION_PORT_MODE_ENERGY("fusion", "energy"),
-    FUSION_PORT_MODE_ACTIVATION("fusion", "activation");
+    FUSION_PORT_MODE_ACTIVATION("fusion", "activation"), 
+    DESC_TECHNICAL_BLOCK("desc", "technical_block");
 
     private final String key;
 

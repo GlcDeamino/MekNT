@@ -12,6 +12,7 @@ import mc.mod.meknt.tile.icf.ICFCasing;
 import mc.mod.meknt.tile.icf.ICFCtrl;
 import mc.mod.meknt.tile.icf.ICFFocusMatrix;
 import mc.mod.meknt.tile.icf.ICFPort;
+import mc.mod.meknt.tile.mcf.MCFBounding;
 import mc.mod.meknt.tile.mcf.MCFCasing;
 import mc.mod.meknt.tile.mcf.MCFConnector;
 import mc.mod.meknt.tile.mcf.MCFCore;
@@ -176,6 +177,14 @@ public class MekNTTile {
                   .serverTicker(TileEntityMekanism::tickServer)
                   .withSimple(Capabilities.CONFIGURABLE)
                   .build();
+
+      public static final TileEntityTypeRegistryObject<MCFBounding> MCF_BOUNDING = REG
+                  .mekBuilder(MekNTBlock.MCF_BOUNDING, MCFBounding::new)
+                  .clientTicker(TileEntityMekanism::tickClient)
+                  .serverTicker(TileEntityMekanism::tickServer)
+                  .withSimple(Capabilities.CONFIGURABLE)
+                  .build();
+
 
       public static final TileEntityTypeRegistryObject<ArcFurnace> ARC_FURNACE = REG
                   .mekBuilder(MekNTBlock.ARC_FURNACE, ArcFurnace::new)

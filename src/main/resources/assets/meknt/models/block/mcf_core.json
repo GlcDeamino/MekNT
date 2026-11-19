@@ -519,15 +519,6 @@
 				"up": {"uv": [0, 5, 7, 6], "texture": "#4"},
 				"down": {"uv": [0, 6, 7, 5], "texture": "#4"}
 			}
-		},
-		{
-			"name": "screen_2_led",
-			"from": [18, -5, -15.06],
-			"to": [30, 3, -15.06],
-			"rotation": {"angle": 0, "axis": "y", "origin": [24, -25, 9]},
-			"faces": {
-				"north": {"uv": [0, 0, 12, 8], "texture": "#5"}
-			}
 		}
 	],
 	"display": {

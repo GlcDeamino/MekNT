@@ -4,6 +4,8 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 import mc.mod.meknt.MekNT;
+import mc.mod.meknt.block.MCFBoundingBlock;
+import mc.mod.meknt.block.MCFCoreBlock;
 import mc.mod.meknt.block.NukeBlock;
 import mc.mod.meknt.consts.NTBlockDef;
 import mc.mod.meknt.consts.NTResDef;
@@ -22,7 +24,6 @@ import mc.mod.meknt.tile.icf.ICFFocusMatrix;
 import mc.mod.meknt.tile.icf.ICFPort;
 import mc.mod.meknt.tile.mcf.MCFCasing;
 import mc.mod.meknt.tile.mcf.MCFConnector;
-import mc.mod.meknt.tile.mcf.MCFCore;
 import mc.mod.meknt.tile.mcf.MCFPort;
 import mc.mod.meknt.tile.mcf.MCFStellartorCoil;
 import mc.mod.meknt.tile.mcf.MCFTransformerCoil;
@@ -147,8 +148,8 @@ public final class MekNTBlock {
         public static final BlockRegistryObject<BlockBasicMultiblock<MCFCasing>, ItemBlockTooltip<BlockBasicMultiblock<MCFCasing>>> MCF_CASING = REG
                         .registerDetails("mcf_casing", () -> new BlockBasicMultiblock<>(NTBlockDef.MCF_CASING, (prop) -> prop.mapColor(MapColor.METAL)));
 
-        public static final BlockRegistryObject<BlockBasicMultiblock<MCFCore>, ItemBlockTooltip<BlockBasicMultiblock<MCFCore>>> MCF_CORE = REG
-                        .registerDetails("mcf_core", () -> new BlockBasicMultiblock<>(NTBlockDef.MCF_CORE, (prop) -> prop.mapColor(MapColor.METAL)));
+        public static final BlockRegistryObject<MCFCoreBlock, ItemBlockTooltip<MCFCoreBlock>> MCF_CORE = REG
+                        .registerDetails("mcf_core", () -> new MCFCoreBlock(NTBlockDef.MCF_CORE, (prop) -> prop.mapColor(MapColor.METAL)));
 
         public static final BlockRegistryObject<BlockBasicMultiblock<MCFConnector>, ItemBlockTooltip<BlockBasicMultiblock<MCFConnector>>> MCF_CONNECTOR = REG
                         .registerDetails("mcf_connector", () -> new BlockBasicMultiblock<>(NTBlockDef.MCF_CONNECTOR, (prop) -> prop.mapColor(MapColor.METAL).noOcclusion()));
@@ -161,6 +162,15 @@ public final class MekNTBlock {
 
         public static final BlockRegistryObject<BlockBasicMultiblock<MCFPort>, ItemBlockTooltip<BlockBasicMultiblock<MCFPort>>> MCF_PORT = REG
                         .registerDetails("mcf_port", () -> new BlockBasicMultiblock<>(NTBlockDef.MCF_PORT, (prop) -> prop.mapColor(MapColor.METAL)));
+
+        public static final BlockRegistryObject<MCFBoundingBlock, ItemBlockTooltip<MCFBoundingBlock>> MCF_BOUNDING = REG
+        .registerDetails("mcf_bounding", () -> new MCFBoundingBlock(NTBlockDef.MCF_BOUNDING, (prop) -> prop
+                .mapColor(MapColor.METAL)
+                .noOcclusion()
+                .isSuffocating(BlockStateHelper.NEVER_PREDICATE)
+                .isViewBlocking(BlockStateHelper.NEVER_PREDICATE)
+                .sound(SoundType.METAL)));
+
 
         public static final BlockRegistryObject<BlockTileModel<PulseLaser, BlockTypeTile<PulseLaser>>, ItemBlockTooltip<BlockTileModel<PulseLaser, BlockTypeTile<PulseLaser>>>> PULSE_LASER = REG
                         .registerDetails("pulse_laser", () -> new BlockTileModel<>(NTBlockDef.PULSE_LASER,
