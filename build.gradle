@@ -24,7 +24,7 @@ dependencies {
     implementation "maven.modrinth:OFVYKsAk:a6gl7srE"
 }
 
-version = '0.0.0'
+version = 'dev-2026.11.0'
 base.archivesName = "meknt"
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
