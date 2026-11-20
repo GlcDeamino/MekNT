@@ -3,6 +3,7 @@ build
 bin
 .vscode
 .gradle
+.eclipse
 gradle
 gen/build
 **/*.out
