@@ -13,7 +13,7 @@ public class MekNTTab {
         MekNTBlock.RTG.getItemHolder(), builder ->
             builder.displayItems((displayParameters, output) -> {
                 CreativeTabDeferredRegister.addToDisplay(MekNTItem.REG, output);
-                CreativeTabDeferredRegister.addToDisplay(MekNTBlock.REG, output);
+                CreativeTabDeferredRegister.addToDisplay(MekNTBlock.REG.MEK, output);
             }
         )
     );
