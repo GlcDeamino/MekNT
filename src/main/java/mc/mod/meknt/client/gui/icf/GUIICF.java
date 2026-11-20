@@ -51,6 +51,7 @@ public class GUIICF extends GuiMekanismTile<ICFCasing, MekanismTileContainer<ICF
                     return (double) tile.syncedCurrentTemp() / (double) tile.syncedIgnitionTemp();
             }
 
+            @SuppressWarnings("null")
             @Override
             public Component getTooltip() {
                 if (tile.syncedIgnitionTemp() == 0)
@@ -75,6 +76,7 @@ public class GUIICF extends GuiMekanismTile<ICFCasing, MekanismTileContainer<ICF
         }));
     }
 
+    @SuppressWarnings("null")
     private Component pelletComponent() {
         var chem = ICFPellet.getChem(pellet.get());
         if (chem == null)

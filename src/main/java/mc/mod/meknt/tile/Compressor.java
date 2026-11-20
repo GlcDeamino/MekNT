@@ -20,6 +20,8 @@ import mekanism.api.RelativeSide;
 import mekanism.api.Upgrade;
 import mekanism.api.chemical.BasicChemicalTank;
 import mekanism.api.chemical.IChemicalHandler;
+import mekanism.api.recipes.cache.CachedRecipe;
+import mekanism.api.recipes.cache.CachedRecipe.OperationTracker.RecipeError;
 import mekanism.api.recipes.vanilla_input.SingleChemicalRecipeInput;
 import mekanism.common.capabilities.Capabilities;
 import mekanism.common.capabilities.holder.chemical.ChemicalTankHelper;
@@ -38,8 +40,10 @@ public class Compressor extends Processor<Compressor> {
     public static final LongSupplier energyUsage = Supply.const_long(32000l);
     private List<BlockCapabilityCache<IChemicalHandler, Direction>> push = Collections.emptyList();
 
+    private static final List<CachedRecipe.OperationTracker.RecipeError> TRACKED_ERROR_TYPES = List.of(RecipeError.NOT_ENOUGH_ENERGY, RecipeError.NOT_ENOUGH_ENERGY_REDUCED_RATE, RecipeError.NOT_ENOUGH_INPUT, RecipeError.INPUT_DOESNT_PRODUCE_OUTPUT);
+
     public Compressor(BlockPos pos, BlockState state) {
-        super(MekNTBlock.COMPRESSOR, pos, state);
+        super(MekNTBlock.COMPRESSOR, pos, state, TRACKED_ERROR_TYPES);
     }
 
     @Override

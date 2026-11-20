@@ -1,5 +1,3 @@
-// 
-
 plugins {
     id 'eclipse'
     id 'net.neoforged.moddev' version '2.0.141'
@@ -16,6 +14,21 @@ repositories {
         filter {
             includeGroup "maven.modrinth"
         }
+    }
+}
+
+afterEvaluate {
+    def toRemove = repositories.findAll { repo ->
+        repo instanceof MavenArtifactRepository && repo.url.toString().startsWith("https://maven.neoforged.net")
+    }
+    toRemove.each { repositories.remove(it) }
+
+    // 补上替代仓库
+    repositories {
+        maven { url "https://neoforged.forgecdn.net/releases" }
+        maven { url "https://neoforged.forgecdn.net/mojang-meta" }
+        maven { url "https://libraries.minecraft.net" }
+        mavenCentral()
     }
 }
 
@@ -69,3 +82,11 @@ def runGen = tasks.register('runGen', Exec) {
 
 tasks.named('compileJava') { dependsOn runGen }
 sourceSets.main.java.srcDir(genOut)
+
+// 打印仓库校验
+println "===== Final Repositories ====="
+repositories.each { repo ->
+    if (repo instanceof MavenArtifactRepository) {
+        println repo.url
+    }
+}

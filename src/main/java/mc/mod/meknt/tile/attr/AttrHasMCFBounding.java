@@ -17,6 +17,7 @@ public class AttrHasMCFBounding implements Attribute {
 
     public AttrHasMCFBounding() {}
 
+    @SuppressWarnings("null")
     public void removeBoundingBlocks(Level world, BlockPos pos, BlockState state) {
         handle(world, pos, state, null, (level, p, ignored) -> {
             BlockState boundingState = level.getBlockState(p);
@@ -33,6 +34,7 @@ public class AttrHasMCFBounding implements Attribute {
         });
     }
 
+    @SuppressWarnings("null")
     public void placeBoundingBlocks(Level world, BlockPos orig, BlockState state) {
         handle(world, orig, state, orig, (level, boundingLocation, data) -> {
             BlockState newState = BlockStateHelper.getStateForPlacement(
@@ -67,6 +69,7 @@ public class AttrHasMCFBounding implements Attribute {
         }
     }
 
+    @SuppressWarnings("null")
     public <DATA> boolean handle(Level level, BlockPos pos, BlockState state, DATA data, TriBooleanFunction<Level, BlockPos, DATA> predicate) {
         BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
         for (int x = -1; x <= 1; x++) {

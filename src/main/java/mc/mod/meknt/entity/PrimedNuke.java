@@ -22,7 +22,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.portal.DimensionTransition;
 
 public class PrimedNuke extends Entity implements TraceableEntity {
+    @SuppressWarnings("null")
     private static final EntityDataAccessor<Integer> DATA_FUSE_ID = SynchedEntityData.defineId(PrimedNuke.class, EntityDataSerializers.INT);
+    @SuppressWarnings("null")
     private static final EntityDataAccessor<BlockState> DATA_BLOCK_STATE_ID = SynchedEntityData.defineId(PrimedNuke.class, EntityDataSerializers.BLOCK_STATE);
     public static final String TAG_FUSE = "fuse";
     @Nullable
@@ -69,6 +71,7 @@ public class PrimedNuke extends Entity implements TraceableEntity {
         return 0.04;
     }
 
+    @SuppressWarnings("null")
     @Override
     public void tick() {
         this.handlePortal();
@@ -129,18 +132,22 @@ public class PrimedNuke extends Entity implements TraceableEntity {
         }
     }
 
+    @SuppressWarnings("null")
     public void setFuse(int val) {
         this.entityData.set(DATA_FUSE_ID, val);
     }
 
+    @SuppressWarnings("null")
     public int getFuse() {
         return this.entityData.get(DATA_FUSE_ID);
     }
 
+    @SuppressWarnings("null")
     public void setBlockState(BlockState bs) {
         this.entityData.set(DATA_BLOCK_STATE_ID, bs);
     }
 
+    @SuppressWarnings("null")
     public BlockState getBlockState() {
         return this.entityData.get(DATA_BLOCK_STATE_ID);
     }
@@ -152,6 +159,7 @@ public class PrimedNuke extends Entity implements TraceableEntity {
     @Nullable
     @Override
     public Entity changeDimension(@SuppressWarnings("null") DimensionTransition trans) {
+        @SuppressWarnings("null")
         Entity entity = super.changeDimension(trans);
         if (entity instanceof PrimedNuke primednuke) {
             primednuke.setUsedPortal(true);

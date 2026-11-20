@@ -22,6 +22,7 @@ public class ChemRecipeBiPred<I extends ChemicalRecipeInput, R extends MekanismR
             this.r = r;
         }
 
+        @SuppressWarnings("null")
         @Override
         public boolean test(ChemicalStack arg0, @NotNull AutomationType arg1) {
             var level = Minecraft.getInstance().level;

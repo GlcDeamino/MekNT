@@ -82,6 +82,7 @@ public class ICFData extends FusionData<ICFCasing, ICFPortMode> {
     protected void kill(Level world) {
     }
 
+    @SuppressWarnings("null")
     @Override
     @Nullable
     public final Fusion recipe() {

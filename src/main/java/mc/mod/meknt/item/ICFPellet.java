@@ -69,6 +69,7 @@ public class ICFPellet extends Item implements ICustomCreativeTabContents {
         return 0;
     }
 
+    @SuppressWarnings("null")
     public static long getMultiplyer(ItemStack stack) {
         long mul = 0;
         IChemicalHandler gas = Capabilities.CHEMICAL.getCapability(stack);
@@ -87,6 +88,7 @@ public class ICFPellet extends Item implements ICustomCreativeTabContents {
         return mul;
     }
 
+    @SuppressWarnings("null")
     @Override
     public void appendHoverText(@Nonnull ItemStack stack, @Nonnull Item.TooltipContext context, @Nonnull List<Component> tooltip, @Nonnull TooltipFlag flag) {
         IChemicalHandler gas = Capabilities.CHEMICAL.getCapability(stack);
@@ -106,6 +108,7 @@ public class ICFPellet extends Item implements ICustomCreativeTabContents {
         tooltip.add(GeneratorsLang.INSUFFICIENT_FUEL.translateColored(EnumColor.DARK_RED));
     }
 
+    @SuppressWarnings("null")
     @Override
     public void addItems(Holder<Item> item, Consumer<ItemStack> tab) {
         var rmgr = ServerLifecycleHooks.getCurrentServer().getRecipeManager();

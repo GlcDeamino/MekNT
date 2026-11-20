@@ -20,11 +20,13 @@ public class Electrolysis extends MekanismRecipe<SingleChemicalRecipeInput> impl
     public final ChemicalStackIngredient in;
     public final ChemicalStack left;
     public final ChemicalStack right;
+    public final long energy;
 
-    public Electrolysis(ChemicalStackIngredient in, ChemicalStack left, ChemicalStack right) {
+    public Electrolysis(ChemicalStackIngredient in, ChemicalStack left, ChemicalStack right, long energy) {
         this.in = in;
         this.left = left;
         this.right = right;
+        this.energy = energy;
     }
 
     public Chemical in_chem() {

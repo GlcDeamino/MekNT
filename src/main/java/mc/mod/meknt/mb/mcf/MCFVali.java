@@ -31,13 +31,13 @@ public class MCFVali implements IStructureValidator<MCFData> {
     protected Level world;
     protected MultiblockManager<MCFData> manager;
 
-    private final BlockType CORE = NTBlockDef.MCF_CORE;
-    private final BlockType BOUNDING = NTBlockDef.MCF_BOUNDING;
-    private final BlockType TRANSFORMER_COIL = NTBlockDef.MCF_TRANSFORMER_COIL;
-    private final BlockType CONNECTOR = NTBlockDef.MCF_CONNECTOR;
-    private final BlockType CASING = NTBlockDef.MCF_CASING;
-    private final BlockType STELLARTOR_COIL = NTBlockDef.MCF_STELLARTOR_COIL;
-    private final BlockType PORT = NTBlockDef.MCF_PORT;
+    protected final BlockType CORE = NTBlockDef.MCF_CORE;
+    protected final BlockType BOUNDING = NTBlockDef.MCF_BOUNDING;
+    protected final BlockType TRANSFORMER_COIL = NTBlockDef.MCF_TRANSFORMER_COIL;
+    protected final BlockType CONNECTOR = NTBlockDef.MCF_CONNECTOR;
+    protected final BlockType CASING = NTBlockDef.MCF_CASING;
+    protected final BlockType STELLARTOR_COIL = NTBlockDef.MCF_STELLARTOR_COIL;
+    protected final BlockType PORT = NTBlockDef.MCF_PORT;
 
     private static final Direction[] ALL_DIRS = Direction.values();
 
@@ -72,6 +72,7 @@ public class MCFVali implements IStructureValidator<MCFData> {
         while (!queue.isEmpty()) {
             BlockPos curr = queue.poll();
             for (Direction dir : ALL_DIRS) {
+                @SuppressWarnings("null")
                 BlockPos next = curr.relative(dir);
                 if (!structure.contains(next)) continue;
                 if (result.contains(next)) continue;
@@ -102,6 +103,7 @@ public class MCFVali implements IStructureValidator<MCFData> {
         boolean foundAnyCasing = false;
 
         for (BlockPos pos : allPositions) {
+            @SuppressWarnings("null")
             BlockState state = world.getBlockState(pos);
             if (BlockType.is(state.getBlock(), CORE)) {
                 if (foundCorePos != null) {
@@ -195,12 +197,14 @@ public class MCFVali implements IStructureValidator<MCFData> {
                     }
                     // 只有底部中心位置要求是 CORE
                     if (dx == 0 && dy == -1 && dz == 0) {
+                        @SuppressWarnings("null")
                         BlockState s = world.getBlockState(p);
                         if (!BlockType.is(s.getBlock(), CORE)) {
                             MekNT.LOGGER.warn("core center invalid at {}", p);
                             return false;
                         }
                     } else {
+                        @SuppressWarnings("null")
                         BlockState s = world.getBlockState(p);
                         if (!BlockType.is(s.getBlock(), BOUNDING)) {
                             MekNT.LOGGER.warn("core bounding invalid at {}", p);
@@ -250,6 +254,7 @@ public class MCFVali implements IStructureValidator<MCFData> {
 
         while (!queue.isEmpty()) {
             BlockPos curr = queue.poll();
+            @SuppressWarnings("null")
             BlockState currState = world.getBlockState(curr);
             Block currBlock = currState.getBlock();
 
@@ -261,6 +266,7 @@ public class MCFVali implements IStructureValidator<MCFData> {
             }
 
             for (Direction dir : ALL_DIRS) {
+                @SuppressWarnings("null")
                 BlockPos next = curr.relative(dir);
                 if (!structure.contains(next)) continue;
                 if (visited.contains(next)) continue;

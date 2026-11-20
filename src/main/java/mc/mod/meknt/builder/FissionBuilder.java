@@ -13,6 +13,7 @@ public abstract class FissionBuilder extends StructureBuilder {
         super(18, 18, 18);
     }
 
+    @SuppressWarnings("null")
     @Override
     protected void build(Level world, BlockPos start, boolean empty) {
         buildFrame(world, start);

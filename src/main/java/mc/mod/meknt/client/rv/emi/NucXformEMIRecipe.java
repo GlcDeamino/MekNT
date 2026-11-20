@@ -62,6 +62,7 @@ public final class NucXformEMIRecipe implements EmiRecipe {
         return HEIGHT;
     }
 
+    @SuppressWarnings("null")
     @Override
     public void addWidgets(WidgetHolder widgets) {
         EmiIngredient input = EmiIngredient.of(inputs);

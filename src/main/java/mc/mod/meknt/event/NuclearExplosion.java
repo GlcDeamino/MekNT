@@ -71,6 +71,7 @@ public class NuclearExplosion {
         }
     }
 
+    @SuppressWarnings("null")
     public NuclearExplosion(Level level, double x, double y, double z, float power) {
         if (level == null) throw new NullPointerException("level cannot be null");
         if (!(level instanceof ServerLevel sl)) throw new IllegalArgumentException("level must be ServerLevel");
@@ -135,6 +136,7 @@ public class NuclearExplosion {
         precomputeR++;
     }
 
+    @SuppressWarnings("null")
     public void detonate() {
         if (started || discarded) return;
         started = true;

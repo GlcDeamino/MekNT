@@ -32,7 +32,8 @@ import org.jetbrains.annotations.Nullable;
 
 public record MSRRecipe(ResourceLocation id, @Nullable ChemicalStackIngredient inputCoolant,
       ChemicalStackIngredient fuel, ChemicalStack outputCoolant, ChemicalStack waste) implements INamedRVRecipe {
-   public static final Codec<MSRRecipe> CODEC = RecordCodecBuilder.create((instance) -> instance
+   @SuppressWarnings("null")
+public static final Codec<MSRRecipe> CODEC = RecordCodecBuilder.create((instance) -> instance
          .group(ResourceLocation.CODEC.fieldOf("id").forGetter(MSRRecipe::id),
                ChemicalStackIngredient.CODEC.optionalFieldOf("extra_input")
                      .forGetter((recipe) -> Optional.ofNullable(recipe.inputCoolant())),
@@ -47,7 +48,7 @@ public record MSRRecipe(ResourceLocation id, @Nullable ChemicalStackIngredient i
             MathUtils.clampToInt(this.outputCoolant().getAmount()));
    }
 
-   @SuppressWarnings({ "removal", "unchecked" })
+   @SuppressWarnings({ "removal", "unchecked", "null" })
    public static List<MSRRecipe> getMSRRecipes() {
       List<MSRRecipe> recipes = new ArrayList<>();
       long energyPerFuel = MekanismGeneratorsConfig.generators.energyPerFissionFuel.get();

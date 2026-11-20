@@ -33,6 +33,7 @@ public class RenderICF extends MultiblockTileEntityRenderer<ICFData, ICFCasing> 
           int light, int overlayLight, ProfilerFiller profiler) {
         long scaledTemp = Math.round(multiblock.getLastPlasmaTemp() / SCALE);
         float ticks = Minecraft.getInstance().levelRenderer.getTicks() + partialTicks;
+        @SuppressWarnings("null")
         VertexConsumer buffer = renderer.getBuffer(core.RENDER_TYPE);
         matrix.pushPose();
         matrix.translate(0.5, -1.5, 0.5);
@@ -64,6 +65,7 @@ public class RenderICF extends MultiblockTileEntityRenderer<ICFData, ICFCasing> 
         return GeneratorsProfilerConstants.FUSION_REACTOR;
     }
 
+    @SuppressWarnings("null")
     private void renderPart(PoseStack matrix, VertexConsumer buffer, int overlayLight, EnumColor color, float scale, float ticks, int mult1, int mult2,
           int shift1, int shift2) {
         matrix.pushPose();
@@ -74,6 +76,7 @@ public class RenderICF extends MultiblockTileEntityRenderer<ICFData, ICFCasing> 
         matrix.popPose();
     }
 
+    @SuppressWarnings("null")
     private void renderPart(PoseStack matrix, VertexConsumer buffer, int overlayLight, int tint, float scale, float ticks, int mult1, int mult2,
           int shift1, int shift2) {
         matrix.pushPose();

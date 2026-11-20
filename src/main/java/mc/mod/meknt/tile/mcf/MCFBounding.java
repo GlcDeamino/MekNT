@@ -69,6 +69,7 @@ public class MCFBounding extends MCFCasing implements IUpgradeTile, Nameable {
         return (IBoundingBlock) tile;
     }
 
+    @SuppressWarnings("null")
     @Override
     public boolean triggerEvent(int id, int param) {
         boolean handled = super.triggerEvent(id, param);
@@ -78,6 +79,7 @@ public class MCFBounding extends MCFCasing implements IUpgradeTile, Nameable {
 
     public void onNeighborChange(Level level, Block block, BlockPos neighborPos) {
         if (!isRemote()) {
+            @SuppressWarnings("null")
             int power = level.getBestNeighborSignal(getBlockPos());
             if (currentRedstoneLevel != power) {
                 IBoundingBlock main = getMain();
@@ -89,6 +91,7 @@ public class MCFBounding extends MCFCasing implements IUpgradeTile, Nameable {
         }
     }
 
+    @SuppressWarnings("null")
     public int getComparatorSignal() {
         IBoundingBlock main = getMain();
         if (main != null && main.supportsComparator()) {
@@ -121,6 +124,7 @@ public class MCFBounding extends MCFCasing implements IUpgradeTile, Nameable {
         currentRedstoneLevel = nbt.getInt(SerializationConstants.REDSTONE);
     }
 
+    @SuppressWarnings("null")
     @Override
     public void saveAdditional(@NotNull CompoundTag nbtTags, @NotNull HolderLookup.Provider provider) {
         super.saveAdditional(nbtTags, provider);
@@ -130,6 +134,7 @@ public class MCFBounding extends MCFCasing implements IUpgradeTile, Nameable {
         nbtTags.putInt(SerializationConstants.REDSTONE, currentRedstoneLevel);
     }
 
+    @SuppressWarnings("null")
     @NotNull
     @Override
     public CompoundTag getReducedUpdateTag(@NotNull HolderLookup.Provider provider) {
@@ -174,6 +179,7 @@ public class MCFBounding extends MCFCasing implements IUpgradeTile, Nameable {
         return getMainTile(worldPosition) instanceof Nameable mainTile ? mainTile.getCustomName() : null;
     }
 
+    @SuppressWarnings("null")
     public static <CAP> void proxyCapability(RegisterCapabilitiesEvent event, BlockCapability<CAP, @Nullable Direction> capability) {
         event.registerBlock(capability, (level, pos, state, blockEntity, context) -> {
             if (blockEntity instanceof MCFBounding bounding) {

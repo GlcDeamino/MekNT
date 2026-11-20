@@ -55,6 +55,7 @@ public class ICFVali extends CuboidStructureValidator<ICFData> {
         return c != null && c.length() == 5 && c.height() == 5 && c.width() == 5;
     }
 
+    @SuppressWarnings("null")
     @Override
     protected StructureRequirement getStructureRequirement(BlockPos pos) {
         WallRelative relative = cuboid.getWallRelative(pos);

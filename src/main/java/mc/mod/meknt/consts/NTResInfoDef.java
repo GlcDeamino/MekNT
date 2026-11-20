@@ -35,6 +35,7 @@ public enum NTResInfoDef implements IResource {
         return false;
     }
 
+    @SuppressWarnings("null")
     public BlockBehaviour.Properties modifyProperties(BlockBehaviour.Properties prop) {
         return prop.mapColor(color).strength(hardness, resistance);
     }

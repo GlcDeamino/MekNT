@@ -9,6 +9,7 @@ import mekanism.common.registries.MekanismDataComponents;
 import javax.annotation.Nonnull;
 
 public class ICFPelletColor implements ItemColor {
+    @SuppressWarnings("null")
     @Override
     public int getColor(@Nonnull ItemStack stack, int tintIndex) {
         if (tintIndex == 1)

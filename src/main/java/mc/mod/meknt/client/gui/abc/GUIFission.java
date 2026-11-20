@@ -92,6 +92,7 @@ public abstract class GUIFission<Casing extends FissionCasing<?>> extends GuiMek
         activateButton = addRenderableWidget(new TranslationButton(this, 6, 75, 81, 16, GeneratorsLang.FISSION_ACTIVATE,
               (element, mouseX, mouseY) -> PacketUtils.sendToServer(new PkgMekNTGuiInter(activate(),
                     ((GUIFission) element.gui()).tile, 1)), () -> EnumColor.DARK_GREEN) {
+            @SuppressWarnings("null")
             @Override
             public void renderForeground(GuiGraphics guiGraphics, int mouseX, int mouseY) {
                 super.renderForeground(guiGraphics, mouseX, mouseY);

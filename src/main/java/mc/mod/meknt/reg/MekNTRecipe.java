@@ -22,7 +22,6 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class MekNTRecipe {
-    @SuppressWarnings("null")
 
     public static class RecipeHolder<T extends Recipe<?>, S extends RecipeSerializer<?>> {
         public final DeferredHolder<RecipeType<?>, RecipeType<T>> TYPE;
@@ -46,17 +45,21 @@ public class MekNTRecipe {
         public final DeferredRegister<RecipeType<?>> TYPE;
         public final DeferredRegister<RecipeSerializer<?>> SER;
 
+        @SuppressWarnings("null")
         public RecipeReg(String modid) {
             TYPE = DeferredRegister.create(Registries.RECIPE_TYPE, modid);
             SER = DeferredRegister.create(Registries.RECIPE_SERIALIZER, modid);
         }
 
         public <T extends Recipe<?>, S extends RecipeSerializer<?>> RecipeHolder<T, S> reg(String id, Supplier<RecipeType<T>> type, Supplier<S> ser) {
+            @SuppressWarnings("null")
             DeferredHolder<RecipeType<?>, RecipeType<T>> t = TYPE.register(id, type);
+            @SuppressWarnings("null")
             DeferredHolder<RecipeSerializer<?>, S> s = SER.register(id, ser);
             return new RecipeHolder<T, S>(t, s);
         }
 
+        @SuppressWarnings("null")
         public void register(IEventBus bus) {
             TYPE.register(bus);
             SER.register(bus);

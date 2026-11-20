@@ -45,6 +45,7 @@ public class NukeBlock extends Block implements IHasDescription {
         return CODEC;
     }
 
+    @SuppressWarnings("null")
     public NukeBlock(BlockBehaviour.Properties properties) {
         super(properties);
         this.registerDefaultState(this.defaultBlockState().setValue(UNSTABLE, false));
@@ -103,6 +104,7 @@ public class NukeBlock extends Block implements IHasDescription {
         explode(level, pos, null);
     }
 
+    @SuppressWarnings("null")
     @Deprecated
     private static void explode(Level level, BlockPos pos, @Nullable LivingEntity igniter) {
         if (!level.isClientSide) {

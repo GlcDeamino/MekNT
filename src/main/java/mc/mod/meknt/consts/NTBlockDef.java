@@ -39,6 +39,7 @@ import mc.mod.meknt.tile.rbmk.RBMKCasing;
 import mc.mod.meknt.tile.rbmk.RBMKLogicAdapter;
 import mc.mod.meknt.tile.rbmk.RBMKPort;
 import mekanism.api.Upgrade;
+import mekanism.api.math.MathUtils;
 import mekanism.common.block.attribute.Attribute;
 import mekanism.common.block.attribute.AttributeHasBounding.HandleBoundingBlock;
 import mekanism.common.block.attribute.AttributeHasBounding.TriBooleanFunction;
@@ -46,11 +47,14 @@ import mekanism.common.block.attribute.AttributeStateFacing;
 import mekanism.common.block.attribute.AttributeStateFacing.FacePlacementType;
 import mekanism.common.block.attribute.Attributes;
 import mekanism.common.block.attribute.Attributes.AttributeRedstoneEmitter;
+import mekanism.common.config.MekanismConfig;
 import mekanism.common.content.blocktype.BlockTypeTile;
 import mekanism.common.content.blocktype.BlockTypeTile.BlockTileBuilder;
 import mekanism.common.content.blocktype.Machine;
 import mekanism.common.content.blocktype.Machine.MachineBuilder;
+import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.registries.MekanismSounds;
+import mekanism.common.util.ChemicalUtil;
 import mekanism.generators.common.content.blocktype.Generator;
 import mekanism.generators.common.content.blocktype.Generator.GeneratorBuilder;
 import mekanism.generators.common.registries.GeneratorsSounds;
@@ -88,6 +92,7 @@ public class NTBlockDef {
                         .with(new Attribute[] { new AttrFissionPortMode() })
                         .build();
 
+        @SuppressWarnings("null")
         public static final BlockTypeTile<MSRLogicAdapter> MSR_LOGIC_ADAPTER = BlockTileBuilder
                         .createBlock(() -> MekNTTile.MSR_LOGIC_ADAPTER, MekNTLang.DESC_MSR_LOGIC_ADAPTER)
                         .withGui(() -> MekNTContainer.MSR_LOGIC_ADAPTER, MekNTLang.MSR_LOGIC_ADAPTER)
@@ -114,6 +119,7 @@ public class NTBlockDef {
                         .with(new Attribute[] { new AttrFissionPortMode() })
                         .build();
 
+        @SuppressWarnings("null")
         public static final BlockTypeTile<PWRLogicAdapter> PWR_LOGIC_ADAPTER = BlockTileBuilder
                         .createBlock(() -> MekNTTile.PWR_LOGIC_ADAPTER, MekNTLang.DESC_PWR_LOGIC_ADAPTER)
                         .withGui(() -> MekNTContainer.PWR_LOGIC_ADAPTER, MekNTLang.PWR_LOGIC_ADAPTER)
@@ -140,6 +146,7 @@ public class NTBlockDef {
                         .with(new Attribute[] { new AttrFissionPortMode() })
                         .build();
 
+        @SuppressWarnings("null")
         public static final BlockTypeTile<RBMKLogicAdapter> RBMK_LOGIC_ADAPTER = BlockTileBuilder
                         .createBlock(() -> MekNTTile.RBMK_LOGIC_ADAPTER, MekNTLang.DESC_RBMK_LOGIC_ADAPTER)
                         .withGui(() -> MekNTContainer.RBMK_LOGIC_ADAPTER, MekNTLang.RBMK_LOGIC_ADAPTER)
@@ -285,8 +292,9 @@ public class NTBlockDef {
         public static final Machine<GasElectrolyzer> GAS_ELECTROLYZER = MachineBuilder
                         .createMachine(() -> MekNTTile.GAS_ELECTROLYZER, MekNTLang.DESC_GAS_ELECTROLYZER)
                         .withGui(() -> MekNTContainer.GAS_ELECTROLYZER, MekNTLang.GAS_ELECTROLYZER)
-                        .withEnergyConfig(Supply.const_long(640000l))
+                        .withEnergyConfig(() -> MathUtils.multiplyClamped(2, ChemicalUtil.hydrogenEnergyDensity()), MekanismConfig.storage.electrolyticSeparator)
                         .withSupportedUpgrades(new Upgrade[] { Upgrade.SPEED, Upgrade.ENERGY })
+                        .withSideConfig(TransmissionType.CHEMICAL, TransmissionType.ITEM, TransmissionType.ENERGY)
                         .withCustomShape(NTShapeDef.BLOCK)
                         .withComputerSupport("gasElectrolyzer")
                         .replace(new Attribute[] { Attributes.ACTIVE })

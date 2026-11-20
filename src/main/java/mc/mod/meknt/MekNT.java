@@ -112,6 +112,7 @@ public class MekNT implements IModModule {
         return ver;
     }
 
+    @SuppressWarnings("null")
     @Nonnull
     public static ResourceLocation res(@Nonnull String p) {
         var result = ResourceLocation.fromNamespaceAndPath(MODID, p);
@@ -128,6 +129,7 @@ public class MekNT implements IModModule {
         Mekanism.logger.info("Loaded 'Mekanism: New Technology' module.");
     }
 
+    @SuppressWarnings("null")
     private void regPkgs(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar reg = event.registrar(MODID)
                 .versioned("1");

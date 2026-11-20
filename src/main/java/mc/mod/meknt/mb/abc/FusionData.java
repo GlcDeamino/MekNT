@@ -128,6 +128,7 @@ public abstract class FusionData<Casing extends FusionCasing<?>, PortMode> exten
         energyContainers.add(energy = VariableCapacityEnergyContainer.output(MekanismGeneratorsConfig.generators.fusionEnergyCapacity, this));
     }
 
+    @SuppressWarnings("null")
     public void refreshRecipes(Level level) {
         RECIPES.clear();
         RECIPES.addAll(level.getRecipeManager().getAllRecipesFor(MekNTRecipe.FUSION.type()));

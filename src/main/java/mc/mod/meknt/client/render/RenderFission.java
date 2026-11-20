@@ -48,6 +48,7 @@ public class RenderFission<D extends FissionData<C>, C extends FissionCasing<D>>
           .setSideRender(direction -> direction.getAxis().isHorizontal())
     );
 
+    @SuppressWarnings("null")
     private static Model3D getCoolantModel(ScaledRenderData renderData) {
         Model3D model = cachedCoolantModels.getIfPresent(renderData);
         if (model == null) {
@@ -66,6 +67,7 @@ public class RenderFission<D extends FissionData<C>, C extends FissionCasing<D>>
         super(context);
     }
 
+    @SuppressWarnings("null")
     @Override
     protected void render(C tile, D multiblock, float partialTick, PoseStack matrix, MultiBufferSource renderer,
           int light, int overlayLight, ProfilerFiller profiler) {
