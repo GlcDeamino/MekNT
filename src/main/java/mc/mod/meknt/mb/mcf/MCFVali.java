@@ -1,5 +1,15 @@
 package mc.mod.meknt.mb.mcf;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Queue;
+import java.util.Set;
+import java.util.UUID;
+
+import javax.annotation.Nonnull;
+
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import mc.mod.meknt.MekNT;
 import mc.mod.meknt.consts.NTBlockDef;
@@ -7,24 +17,27 @@ import mc.mod.meknt.mb.abc.FusionFormSpec;
 import mekanism.common.content.blocktype.BlockType;
 import mekanism.common.lib.math.voxel.IShape;
 import mekanism.common.lib.math.voxel.VoxelCuboid;
+import mekanism.common.lib.multiblock.FormationProtocol;
+import mekanism.common.lib.multiblock.FormationProtocol.FormationResult;
+import mekanism.common.lib.multiblock.IValveHandler.ValveData;
+import mekanism.common.lib.multiblock.MultiblockCache;
+import mekanism.common.lib.multiblock.IMultiblock;
+import mekanism.common.lib.multiblock.IMultiblockBase;
+import mekanism.common.lib.multiblock.IStructuralMultiblock;
 import mekanism.common.lib.multiblock.IStructureValidator;
 import mekanism.common.lib.multiblock.MultiblockManager;
 import mekanism.common.lib.multiblock.Structure;
-import mekanism.common.lib.multiblock.FormationProtocol;
-import mekanism.common.lib.multiblock.FormationProtocol.FormationResult;
-import mekanism.common.lib.multiblock.IMultiblock;
+import mekanism.generators.common.registries.GeneratorsBlockTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 
-import java.util.*;
-
 public class MCFVali implements IStructureValidator<MCFData> {
     private final VoxelCuboid minBounds = new VoxelCuboid(15, 5, 15);
-    private final VoxelCuboid maxBounds = new VoxelCuboid(41, 15, 41);
+    private final VoxelCuboid maxBounds = new VoxelCuboid(41, 21, 41);
 
     protected VoxelCuboid cuboid;
     protected Structure structure;
@@ -38,11 +51,17 @@ public class MCFVali implements IStructureValidator<MCFData> {
     protected final BlockType CASING = NTBlockDef.MCF_CASING;
     protected final BlockType STELLARTOR_COIL = NTBlockDef.MCF_STELLARTOR_COIL;
     protected final BlockType PORT = NTBlockDef.MCF_PORT;
+    protected final BlockType REACTOR_GLASS = GeneratorsBlockTypes.REACTOR_GLASS;
 
     private static final Direction[] ALL_DIRS = Direction.values();
 
-    private BlockPos coreCenter(VoxelCuboid coboid) {
-        return cuboid.getCenter();
+    private int cachedT = -1;
+    private long cachedHollowVolume = 0;
+    private BlockPos cachedCoreCenter;
+    private int cachedOuterHalf = -1;
+
+    private BlockPos coreCenter(VoxelCuboid cuboid) {
+        return this.cuboid.getCenter();
     }
 
     @Override
@@ -56,8 +75,13 @@ public class MCFVali implements IStructureValidator<MCFData> {
         this.manager = manager;
         this.structure = structure;
         this.cuboid = null;
+        cachedT = -1;
+        cachedHollowVolume = 0;
+        cachedCoreCenter = null;
+        cachedOuterHalf = -1;
     }
 
+    @SuppressWarnings("null")
     private Set<BlockPos> collectAllStructureTiles() {
         Set<BlockPos> result = new HashSet<>();
         Queue<BlockPos> queue = new LinkedList<>();
@@ -72,10 +96,11 @@ public class MCFVali implements IStructureValidator<MCFData> {
         while (!queue.isEmpty()) {
             BlockPos curr = queue.poll();
             for (Direction dir : ALL_DIRS) {
-                @SuppressWarnings("null")
                 BlockPos next = curr.relative(dir);
-                if (!structure.contains(next)) continue;
-                if (result.contains(next)) continue;
+                if (!structure.contains(next))
+                    continue;
+                if (result.contains(next))
+                    continue;
                 result.add(next);
                 queue.add(next);
             }
@@ -83,15 +108,16 @@ public class MCFVali implements IStructureValidator<MCFData> {
         return result;
     }
 
+    @SuppressWarnings("null")
     @Override
     public boolean precheck() {
         BlockPos coreCenter;
         Set<BlockPos> allPositions = collectAllStructureTiles();
         if (allPositions.isEmpty()) {
-            MekNT.LOGGER.warn("precheck fail: empty structure / no controller");
+            MekNT.LOGGER.debug("precheck fail: empty structure / no controller");
             return false;
         }
-        MekNT.LOGGER.info("MCF precheck start, tile count: {}", allPositions.size());
+        MekNT.LOGGER.debug("MCF precheck start, tile count: {}", allPositions.size());
 
         BlockPos foundCorePos = null;
         int minX = Integer.MAX_VALUE;
@@ -103,11 +129,10 @@ public class MCFVali implements IStructureValidator<MCFData> {
         boolean foundAnyCasing = false;
 
         for (BlockPos pos : allPositions) {
-            @SuppressWarnings("null")
             BlockState state = world.getBlockState(pos);
             if (BlockType.is(state.getBlock(), CORE)) {
                 if (foundCorePos != null) {
-                    MekNT.LOGGER.warn("precheck fail: multiple CORE found");
+                    MekNT.LOGGER.debug("precheck fail: multiple CORE found");
                     return false;
                 }
                 foundCorePos = pos;
@@ -124,156 +149,511 @@ public class MCFVali implements IStructureValidator<MCFData> {
         }
 
         if (foundCorePos == null) {
-            MekNT.LOGGER.warn("precheck fail: no CORE");
+            MekNT.LOGGER.debug("precheck fail: no CORE");
             return false;
         }
         if (!foundAnyCasing) {
-            MekNT.LOGGER.warn("precheck fail: no CASING");
+            MekNT.LOGGER.debug("precheck fail: no CASING");
             return false;
         }
 
-        // 唯一core就是3×3×3立方体的底部中心
         coreCenter = foundCorePos.above();
-        MekNT.LOGGER.info("Core center = {}", coreCenter);
+        MekNT.LOGGER.debug("Core center = {}", coreCenter);
 
-        this.cuboid = new VoxelCuboid(new BlockPos(minX - 1, minY - 1, minZ - 1), new BlockPos(maxX + 1, maxY + 1, maxZ + 1));
-        MekNT.LOGGER.info("Casing cuboid: {}", cuboid);
+        this.cuboid = new VoxelCuboid(new BlockPos(minX - 1, minY - 1, minZ - 1),
+                new BlockPos(maxX + 1, maxY + 1, maxZ + 1));
+        MekNT.LOGGER.debug("Casing cuboid: {}", cuboid);
 
         if (!cuboid.greaterOrEqual(minBounds) || !maxBounds.greaterOrEqual(cuboid)) {
-            MekNT.LOGGER.warn("precheck fail: cuboid size out of limit");
+            MekNT.LOGGER.debug("precheck fail: cuboid size out of limit");
             return false;
         }
 
         if (cuboid.getRelativeLocation(coreCenter) == VoxelCuboid.CuboidRelative.OUTSIDE) {
-            MekNT.LOGGER.warn("precheck fail: core center outside casing cuboid");
+            MekNT.LOGGER.debug("precheck fail: core center outside casing cuboid");
             return false;
         }
 
-        MekNT.LOGGER.info("MCF precheck successed");
+        int cx = coreCenter.getX();
+        int cz = coreCenter.getZ();
+        int halfX = maxX - cx;
+        int halfZ = maxZ - cz;
+        int halfXNeg = cx - minX;
+        int halfZNeg = cz - minZ;
+
+        // 强制外框正方形、四边对称
+        if (halfX != halfXNeg || halfZ != halfZNeg || halfX != halfZ) {
+            MekNT.LOGGER.debug("precheck fail: outer casing must be square and symmetric, halfX={}, halfZ={}", halfX,
+                    halfZ);
+            return false;
+        }
+        cachedOuterHalf = halfX;
+        MekNT.LOGGER.debug("Calculated real outerHalf = {}", cachedOuterHalf);
+
+        MekNT.LOGGER.debug("MCF precheck successed");
         return true;
     }
 
-    @Override
-    public FormationResult postcheck(MCFData data, Long2ObjectMap<ChunkAccess> chunkMap) {
-        MekNT.LOGGER.info("MCF postcheck started");
-        data.setCoreCenter(coreCenter(cuboid));
+    private record RingCheckResult(boolean valid, long hollowVolume) {
+    }
 
-        if (!validateCore3x3x3BoundingBox()) {
-            MekNT.LOGGER.warn("postcheck fail: core invalid");
-            return FormationResult.FAIL;
-        }
-        if (!validateTransformerCoilSymmetry()) {
-            MekNT.LOGGER.warn("postcheck fail: transformer invalid");
-            return FormationResult.FAIL;
-        }
-        if (!validateConnectorReachCasing()) {
-            MekNT.LOGGER.warn("postcheck fail: connector cannot reach casing from core");
-            return FormationResult.FAIL;
+    // IDE 报部分 BlockPos 可能为 null，但此处若它为 null 意味着 JVM 故障，状态不再可信。
+    @SuppressWarnings("null")
+    private RingCheckResult validateRings(FormationProtocol<MCFData> ctx,
+            int t, int cy,
+            int cx, int cz) {
+
+        int volume = 0;
+
+        int r = (int) Math.floor((cuboid.getMaxPos().getX() - cuboid.getMinPos().getX()) / 2.0);
+
+        MekNT.LOGGER.debug("r: {}", r);
+
+        BlockPos center = BlockPos.containing(cx, cy, cz);
+
+        RingCheckResult invalid = new RingCheckResult(false, 0);
+
+        int casing_inners[] = { 0, 0, 0, 0 };
+        int casing_outers[] = { 0, 0, 0, 0 };
+        boolean[] founded_inner = { false, false, false, false };
+
+        for (int i = 0; i < r; ++i) {
+            BlockPos[] poses = new BlockPos[4];
+
+            poses[0] = BlockPos.containing(cx - i, cy, cz);
+            poses[1] = BlockPos.containing(cx, cy, cz - i);
+            poses[2] = BlockPos.containing(cx + i, cy, cz);
+            poses[3] = BlockPos.containing(cx, cy, cz + i);
+
+            for (int j = 0; j < 4; ++j)
+                if (is_block(poses[j], CASING, REACTOR_GLASS, PORT)) {
+                    if (!founded_inner[j]) {
+                        casing_inners[j] = i;
+                        founded_inner[j] = true;
+                    } else {
+                        casing_outers[j] = i;
+                    }
+                }
         }
 
-        MekNT.LOGGER.info("MCF postcheck successed");
+        if (casing_inners[0] != casing_inners[1] || casing_inners[1] != casing_inners[2]
+                || casing_inners[2] != casing_inners[3]) {
+            MekNT.LOGGER.debug("Inner ring casing eccentric : {}", casing_inners);
+            return invalid;
+        }
 
-        data.applyForm(FusionFormSpec.scaled(3, 1e10, 3));
-        return FormationResult.SUCCESS;
+        if (casing_outers[0] != casing_outers[1] || casing_outers[1] != casing_outers[2]
+                || casing_outers[2] != casing_outers[3]) {
+            MekNT.LOGGER.debug("Outer ring casing eccentric : {}", casing_outers);
+            return invalid;
+        }
+
+        int casing_inner = casing_inners[0];
+        int casing_outer = casing_outers[0];
+
+        MekNT.LOGGER.debug("casing_inner: {}, casing_outer: {}", casing_inner, casing_outer);
+
+        @SuppressWarnings("unchecked")
+        ArrayList<Integer>[] stell = new ArrayList[4];
+        stell[0] = new ArrayList<Integer>(); // +x
+        stell[1] = new ArrayList<Integer>(); // +z
+        stell[2] = new ArrayList<Integer>(); // -x
+        stell[3] = new ArrayList<Integer>(); // -z
+
+        {
+            int min = -casing_inner + 1;
+            int max = casing_inner - 1;
+
+            // 拐角集合
+            Set<BlockPos> corners = Set.of(
+                    new BlockPos(max, 0, max),
+                    new BlockPos(min, 0, max),
+                    new BlockPos(min, 0, min),
+                    new BlockPos(max, 0, min));
+
+            // 0. +x 边 dx=max
+            for (int dz = min; dz <= max; dz++) {
+                int dx = max;
+                BlockPos rel = new BlockPos(dx, 0, dz);
+                BlockPos pos = center.offset(dx, 0, dz);
+                if (is_block(pos, STELLARTOR_COIL)) {
+                    // 拐角直接非法
+                    if (corners.contains(rel)) {
+                        MekNT.LOGGER.debug("Coil cannot be placed at corner! rel={}", rel);
+                        return invalid;
+                    }
+                    stell[0].add(dz);
+                }
+            }
+            // 1. +z 边 dz=max
+            for (int dx = min; dx <= max; dx++) {
+                int dz = max;
+                BlockPos rel = new BlockPos(dx, 0, dz);
+                BlockPos pos = center.offset(dx, 0, dz);
+                if (is_block(pos, STELLARTOR_COIL)) {
+                    if (corners.contains(rel)) {
+                        MekNT.LOGGER.debug("Coil cannot be placed at corner! rel={}", rel);
+                        return invalid;
+                    }
+                    stell[1].add(dx);
+                }
+            }
+            // 2. -x 边 dx=min
+            for (int dz = max; dz >= min; dz--) {
+                int dx = min;
+                BlockPos rel = new BlockPos(dx, 0, dz);
+                BlockPos pos = center.offset(dx, 0, dz);
+                if (is_block(pos, STELLARTOR_COIL)) {
+                    if (corners.contains(rel)) {
+                        MekNT.LOGGER.debug("Coil cannot be placed at corner! rel={}", rel);
+                        return invalid;
+                    }
+                    stell[2].add(dz);
+                }
+            }
+            // 3. -z 边 dz=min
+            for (int dx = max; dx >= min; dx--) {
+                int dz = min;
+                BlockPos rel = new BlockPos(dx, 0, dz);
+                BlockPos pos = center.offset(dx, 0, dz);
+                if (is_block(pos, STELLARTOR_COIL)) {
+                    if (corners.contains(rel)) {
+                        MekNT.LOGGER.debug("Coil cannot be placed at corner! rel={}", rel);
+                        return invalid;
+                    }
+                    stell[3].add(dx);
+                }
+            }
+        }
+
+        if (stell[0].size() != 2 * t ||
+                stell[1].size() != 2 * t ||
+                stell[2].size() != 2 * t ||
+                stell[3].size() != 2 * t) {
+            MekNT.LOGGER.debug("Stellarator coil count mismatch! required={}, +x={}, +z={}, -x={}, -z={}",
+                    2 * t,
+                    stell[0].size(),
+                    stell[1].size(),
+                    stell[2].size(),
+                    stell[3].size());
+            return invalid;
+        }
+
+        // ========== 新增：构造基准点列表（带边类型） ==========
+        enum EdgeType {
+            PLUS_X, PLUS_Z, MINUS_X, MINUS_Z
+        }
+        record RefPoint(BlockPos rel, EdgeType type) {
+        }
+        List<RefPoint> refList = new ArrayList<>();
+        int xi = casing_inner - 1;
+        int zi = casing_inner - 1;
+
+        for (int rz : stell[0])
+            refList.add(new RefPoint(new BlockPos(xi, 0, rz), EdgeType.PLUS_X));
+        for (int rx : stell[1])
+            refList.add(new RefPoint(new BlockPos(rx, 0, zi), EdgeType.PLUS_Z));
+        for (int rz : stell[2])
+            refList.add(new RefPoint(new BlockPos(-xi, 0, rz), EdgeType.MINUS_X));
+        for (int rx : stell[3])
+            refList.add(new RefPoint(new BlockPos(rx, 0, -zi), EdgeType.MINUS_Z));
+
+        int xo = casing_outer + 1;
+        int zo = casing_outer + 1;
+        // =====================================================
+
+        for (int dx = -r; dx <= r; ++dx)
+            for (int dy = -t - 1; dy <= t + 1; ++dy)
+                for (int dz = -r; dz <= r; ++dz) {
+                    int ax = Math.abs(dx);
+                    int ay = Math.abs(dy);
+                    int az = Math.abs(dz);
+                    BlockPos relative = BlockPos.containing(dx, dy, dz);
+                    BlockPos absolute = BlockPos.containing(cx + dx, cy + dy, cz + dz);
+                    // core
+                    if (ax <= 1)
+                        if (ay <= 1)
+                            if (az <= 1) {
+                                if (!is_block(absolute, CORE, BOUNDING)) {
+                                    MekNT.LOGGER.debug("Invalid core at (abs {}, rel {}): {}", absolute, relative,
+                                            world.getBlockState(absolute));
+                                    return invalid;
+                                } else {
+                                    ctx.locations.add(absolute);
+                                }
+                            }
+                    // transformet_coil
+                    if (ax <= 1)
+                        if (ay > 1)
+                            if (az <= 1) {
+                                if (!is_block(absolute, TRANSFORMER_COIL)) {
+                                    MekNT.LOGGER.debug("Invalid transformet_coil at (abs {}, rel {}): {}", absolute, relative,
+                                            world.getBlockState(absolute));
+                                    return invalid;
+                                } else {
+                                    ctx.locations.add(absolute);
+                                }
+                            }
+                    // connector
+                    if (dy == 0)
+                        if (dz == 0) {
+                            if (ax < casing_inner) {
+                                if (!is_block(absolute, CONNECTOR, BOUNDING)) {
+                                    MekNT.LOGGER.debug("Invalid connector at (abs {}, rel {}): {}", absolute, relative,
+                                            world.getBlockState(absolute));
+                                    return invalid;
+                                } else {
+                                    ctx.locations.add(absolute);
+                                }
+                            }
+                        } else if (dx == 0) {
+                            if (az < casing_inner) {
+                                if (!is_block(absolute, CONNECTOR, BOUNDING)) {
+                                    MekNT.LOGGER.debug("Invalid connector at (abs {}, rel {}): {}", absolute, relative,
+                                            world.getBlockState(absolute));
+                                    return invalid;
+                                } else {
+                                    ctx.locations.add(absolute);
+                                }
+                            }
+                        }
+                    // frame
+                    if ((ax == casing_inner || az == casing_inner) && ax <= casing_inner && az <= casing_inner) {
+                        if (ay == t) {
+                            if (!is_block(absolute, CASING)) {
+                                MekNT.LOGGER.debug("Invalid ring frame at (abs {}, rel {}): {}", absolute, relative,
+                                        world.getBlockState(absolute));
+                                return invalid;
+                            } else {
+                                ctx.locations.add(absolute);
+                            }
+                        }
+                    } else if ((ax == casing_outer || az == casing_outer) && ax <= casing_outer && az <= casing_outer) {
+                        if (ay == t) {
+                            if (!is_block(absolute, CASING)) {
+                                MekNT.LOGGER.debug("Invalid ring frame at (abs {}, rel {}): {}", absolute, relative,
+                                        world.getBlockState(absolute));
+                                return invalid;
+                            } else {
+                                ctx.locations.add(absolute);
+                            }
+                        }
+                    }
+                    // face
+                    if ((ax == casing_inner || az == casing_inner) && ax <= casing_inner && az <= casing_inner) {
+                        if (ay < t) {
+                            if (is_block(absolute, CASING, REACTOR_GLASS)) {
+                                ctx.locations.add(absolute);
+                            } else if (is_block(absolute, PORT)) {
+                                MekNT.LOGGER.warn("Unsupport to get valve side for vert facing yet.");
+                                return invalid;
+                            } else {
+                                MekNT.LOGGER.debug("Invalid ring face at (abs {}, rel {}): {}", absolute, relative,
+                                        world.getBlockState(absolute));
+                                return invalid;
+                            }
+                        }
+                    } else if ((ax == casing_outer || az == casing_outer) && ax <= casing_outer && az <= casing_outer) {
+                        if (ay < t) {
+                            if (is_block(absolute, CASING, REACTOR_GLASS)) {
+                                ctx.locations.add(absolute);
+                            } else if (is_block(absolute, PORT)) {
+                                MekNT.LOGGER.warn("Unsupport to get valve side for vert facing yet.");
+                                return invalid;
+                            } else {
+                                MekNT.LOGGER.debug("Invalid ring face at (abs {}, rel {}): {}", absolute, relative,
+                                        world.getBlockState(absolute));
+                                return invalid;
+                            }
+                        }
+                    } else if ((casing_inner < ax || casing_inner < az) && ax < casing_outer && az < casing_outer) {
+                        if (ay == t) {
+                            if (is_block(absolute, CASING, REACTOR_GLASS)) {
+                                ctx.locations.add(absolute);
+                            } else if (is_block(absolute, PORT)) {
+                                ValveData valve = new ValveData(absolute, dy == t ? Direction.UP : Direction.DOWN);
+                                ctx.valves.add(valve);
+                            } else {
+                                MekNT.LOGGER.debug("Invalid ring face at (abs {}, rel {}): {}", absolute, relative,
+                                        world.getBlockState(absolute));
+                                return invalid;
+                            }
+                        }
+                    }
+                    // volume
+                    if ((casing_inner < ax || casing_inner < az) && ax < casing_outer && az < casing_outer) {
+                        if (ay < t) {
+                            if (is_air(absolute)) {
+                                ctx.internalLocations.add(absolute);
+                                volume++;
+                            } else {
+                                MekNT.LOGGER.debug("Invalid ring volume at (abs {}, rel {}): {}", absolute, relative,
+                                        world.getBlockState(absolute));
+                                return invalid;
+                            }
+                        }
+                    }
+                    // stellartor_coil
+                    for (RefPoint rp : refList) {
+                        boolean match = false;
+                        switch (rp.type()) {
+                            case PLUS_X -> {
+                                int rz = rp.rel().getZ();
+                                if (dz == rz && (dx == xi || dx == xo)) {
+                                    match = true;
+                                }
+                            }
+                            case MINUS_X -> {
+                                int rz = rp.rel().getZ();
+                                if (dz == rz && (dx == -xi || dx == -xo)) {
+                                    match = true;
+                                }
+                            }
+                            case PLUS_Z -> {
+                                int rx = rp.rel().getX();
+                                if (dx == rx && (dz == zi || dz == zo)) {
+                                    match = true;
+                                }
+                            }
+                            case MINUS_Z -> {
+                                int rx = rp.rel().getX();
+                                if (dx == rx && (dz == -zi || dz == -zo)) {
+                                    match = true;
+                                }
+                            }
+                        }
+                        if (match) {
+                            boolean coilOk = is_block(absolute, STELLARTOR_COIL);
+                            if (!coilOk) {
+                                MekNT.LOGGER.debug("Stellarator coil missing at (abs {}, rel {}), type={}", absolute,
+                                        relative,
+                                        rp.type());
+                                return invalid;
+                            } else {
+                                ctx.locations.add(absolute);
+                            }
+                        }
+                    }
+
+                    if (is_block(absolute, CORE, BOUNDING, TRANSFORMER_COIL, CONNECTOR, CASING, STELLARTOR_COIL, PORT, REACTOR_GLASS)) {
+                        IMultiblockBase tile = structure.getTile(absolute);
+                        if (tile != null && is_frame((BlockEntity) tile)) {
+                            if (tile instanceof IMultiblock mt) {
+                                UUID uuid = mt.getCacheID();
+                                if (uuid != null && mt.getManager() == this.manager) {
+                                    MultiblockCache<MCFData> cache = this.manager.getCache(uuid);
+                                    if (cache == null) {
+                                        mt.resetCache();
+                                    } else {
+                                        ctx.idsFound.put(uuid, cache);
+                                    }
+                                }
+                            }
+                        } else {
+                            MekNT.LOGGER.debug("error tile at (abs {}, rel {})", absolute, relative);
+                            return invalid;
+                        }
+                    }
+                }
+
+        return new RingCheckResult(true, volume);
+    }
+
+    private boolean is_block(@Nonnull BlockPos pos, BlockType... type) {
+        return BlockType.is(world.getBlockState(pos).getBlock(), type);
+    }
+
+    private boolean is_air(@Nonnull BlockPos pos) {
+        return world.getBlockState(pos).isAir();
+    }
+
+    private int countUpTransformerCoils(int cy) {
+        int upCount = 0;
+        while (true) {
+            BlockPos check = new BlockPos(coreCenter(cuboid).getX(), cy + 2 + upCount, coreCenter(cuboid).getZ());
+            if (!structure.contains(check))
+                break;
+            BlockState st = world.getBlockState(check);
+            if (BlockType.is(st.getBlock(), TRANSFORMER_COIL)) {
+                upCount++;
+            } else
+                break;
+        }
+        return upCount;
+    }
+
+    private int countDownTransformerCoils(int cy) {
+        int downCount = 0;
+        while (true) {
+            BlockPos check = new BlockPos(coreCenter(cuboid).getX(), cy - 2 - downCount, coreCenter(cuboid).getZ());
+            if (!structure.contains(check))
+                break;
+            BlockState st = world.getBlockState(check);
+            if (BlockType.is(st.getBlock(), TRANSFORMER_COIL)) {
+                downCount++;
+            } else
+                break;
+        }
+        return downCount;
+    }
+
+    private boolean validateTransformerCoilSymmetry() {
+        int cy = coreCenter(cuboid).getY();
+        int upCount = countUpTransformerCoils(cy);
+        int downCount = countDownTransformerCoils(cy);
+        MekNT.LOGGER.debug("transformer coil up: {}, down: {}", upCount, downCount);
+        return upCount == downCount && upCount > 0;
     }
 
     @Override
     public FormationResult validate(FormationProtocol<MCFData> ctx, Long2ObjectMap<ChunkAccess> chunkMap) {
+        MekNT.LOGGER.debug("MCF validate start");
+        BlockPos coreCenterPos = coreCenter(cuboid);
+        int cy = coreCenterPos.getY();
+        int t = countUpTransformerCoils(cy);
+        if (t <= 0) {
+            MekNT.LOGGER.debug("t <= 0, no transformer coil");
+            return FormationResult.FAIL;
+        }
+
+        RingCheckResult ringCheck = validateRings(ctx, t, cy, coreCenterPos.getX(), coreCenterPos.getZ());
+        if (!ringCheck.valid()) {
+            return FormationResult.FAIL;
+        }
+        cachedT = t;
+        cachedHollowVolume = ringCheck.hollowVolume();
+        cachedCoreCenter = coreCenterPos;
+        MekNT.LOGGER.debug("MCF validate passed, hollow volume cached: {}", cachedHollowVolume);
+
         return FormationResult.SUCCESS;
     }
 
-    /**
-     * 校验3×3×3包围盒：
-     * 中心 = CORE；其余26格只要求属于本结构（bounding_block）
-     */
-    private boolean validateCore3x3x3BoundingBox() {
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dy = -1; dy <= 1; dy++) { // 向上：core在底部(y=0)，y=0,1,2 三层
-                for (int dz = -1; dz <= 1; dz++) {
-                    BlockPos p = coreCenter(cuboid).offset(dx, dy, dz);
-                    if (!structure.contains(p)) {
-                        MekNT.LOGGER.warn("core bounding box missing tile at {}", p);
-                        return false;
-                    }
-                    // 只有底部中心位置要求是 CORE
-                    if (dx == 0 && dy == -1 && dz == 0) {
-                        @SuppressWarnings("null")
-                        BlockState s = world.getBlockState(p);
-                        if (!BlockType.is(s.getBlock(), CORE)) {
-                            MekNT.LOGGER.warn("core center invalid at {}", p);
-                            return false;
-                        }
-                    } else {
-                        @SuppressWarnings("null")
-                        BlockState s = world.getBlockState(p);
-                        if (!BlockType.is(s.getBlock(), BOUNDING)) {
-                            MekNT.LOGGER.warn("core bounding invalid at {}", p);
-                            return false;
-                        }
-                    }
-                }
-            }
+    @Override
+    public FormationResult postcheck(MCFData data, Long2ObjectMap<ChunkAccess> chunkMap) {
+        MekNT.LOGGER.debug("MCF postcheck started");
+        if (!validateTransformerCoilSymmetry()) {
+            MekNT.LOGGER.debug("postcheck fail: transformer invalid");
+            return FormationResult.FAIL;
         }
-        return true;
+        if (cachedT < 0 || cachedCoreCenter == null) {
+            MekNT.LOGGER.error("postcheck error: validate cached data missing!");
+            return FormationResult.FAIL;
+        }
+        data.setRingLayer(cachedT);
+        data.setHollowVolume(cachedHollowVolume);
+        data.setCoreCenter(cachedCoreCenter);
+        MekNT.LOGGER.debug("MCF postcheck successed, t={}, hollow={}", cachedT, cachedHollowVolume);
+        data.applyForm(FusionFormSpec.scaled(3, 1e10, 3));
+        return FormationResult.SUCCESS;
     }
 
-    private boolean validateTransformerCoilSymmetry() {
-        int upCount = 0;
-        int downCount = 0;
-        int cy = coreCenter(cuboid).getY();
-
-        while (true) {
-            BlockPos check = new BlockPos(coreCenter(cuboid).getX(), cy + 2 + upCount, coreCenter(cuboid).getZ());
-            if (!structure.contains(check)) break;
-            BlockState st = world.getBlockState(check);
-            if (BlockType.is(st.getBlock(), TRANSFORMER_COIL)) {
-                upCount++;
-            } else break;
-        }
-        while (true) {
-            BlockPos check = new BlockPos(coreCenter(cuboid).getX(), cy - 2 - downCount, coreCenter(cuboid).getZ());
-            if (!structure.contains(check)) break;
-            BlockState st = world.getBlockState(check);
-            if (BlockType.is(st.getBlock(), TRANSFORMER_COIL)) {
-                downCount++;
-            } else break;
-        }
-        MekNT.LOGGER.info("transformer coil up: {}, down: {}", upCount, downCount);
-        return upCount == downCount && upCount > 0;
-    }
-
-    /**
-     * BFS起点改为唯一的CORE方块，允许走 core / connector
-     */
-    private boolean validateConnectorReachCasing() {
-        Queue<BlockPos> queue = new LinkedList<>();
-        Set<BlockPos> visited = new HashSet<>();
-
-        queue.add(coreCenter(cuboid));
-        visited.add(coreCenter(cuboid));
-
-        while (!queue.isEmpty()) {
-            BlockPos curr = queue.poll();
-            @SuppressWarnings("null")
-            BlockState currState = world.getBlockState(curr);
-            Block currBlock = currState.getBlock();
-
-            if (BlockType.is(currBlock, CASING)) {
+    protected boolean is_frame(BlockEntity tile) {
+        if (tile instanceof IStructuralMultiblock multiblock) {
+            if (multiblock.canInterface(this.manager)) {
                 return true;
             }
-            if (!BlockType.is(currBlock, CORE) && !BlockType.is(currBlock, BOUNDING) && !BlockType.is(currBlock, CONNECTOR)) {
-                continue;
-            }
-
-            for (Direction dir : ALL_DIRS) {
-                @SuppressWarnings("null")
-                BlockPos next = curr.relative(dir);
-                if (!structure.contains(next)) continue;
-                if (visited.contains(next)) continue;
-                visited.add(next);
-                queue.add(next);
-            }
         }
-        return false;
+
+        return this.manager.isCompatible(tile);
     }
 }

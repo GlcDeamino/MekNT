@@ -1,5 +1,5 @@
 {
-  "parent": "meknt:block/deepslate_th_ore",
+  "parent": "meknt:block/deepslate_ag_ore",
   "display": {
     "thirdperson": {
       "rotation": [

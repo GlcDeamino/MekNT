@@ -1,5 +1,5 @@
 {
-  "parent": "meknt:block/ag_ore",
+  "parent": "meknt:block/th_ore",
   "display": {
     "thirdperson": {
       "rotation": [

@@ -30,23 +30,45 @@ import net.neoforged.neoforge.fluids.FluidStack;
 
 public class MCFData extends FusionData<MCFCasing, MCFPortMode> {
 
-    @ContainerSync 
+    @ContainerSync
     private int burnRate = 1;
 
-    @ContainerSync 
+    @ContainerSync
     private IChemicalTank inTank;
 
     @ContainerSync
     private IExtendedFluidTank inLiquidHe;
 
-    @ContainerSync 
+    @ContainerSync
     private IChemicalTank outLiquidHe;
 
+    private int ringLayer;
+    private long hollowVolume;
     private BlockPos coreCenter;
 
-    public BlockPos getCoreCenter() { return coreCenter; }
-    public void setCoreCenter(BlockPos coreCenter) { this.coreCenter = coreCenter; }
+    public void setRingLayer(int v) {
+        ringLayer = v;
+    }
 
+    public int getRingLayer() {
+        return ringLayer;
+    }
+
+    public void setHollowVolume(long v) {
+        hollowVolume = v;
+    }
+
+    public long getHollowVolume() {
+        return hollowVolume;
+    }
+
+    public void setCoreCenter(BlockPos pos) {
+        coreCenter = pos;
+    }
+
+    public BlockPos getCoreCenter() {
+        return coreCenter;
+    }
 
     public MCFData(FusionCasing<?> tile) {
         super(tile);
@@ -57,7 +79,7 @@ public class MCFData extends FusionData<MCFCasing, MCFPortMode> {
             public boolean test(FluidStack stack) {
                 return stack.getFluidType().equals(MekNTFluid.HE_L.type().get());
             }
-            
+
         }, this);
 
         outLiquidHe = new OChemTank(Supply.const_long(32000), this);
@@ -109,22 +131,23 @@ public class MCFData extends FusionData<MCFCasing, MCFPortMode> {
     @Override
     protected long burnFuel() {
         var recipe = recipe();
-        if (recipe == null) return 0;
+        if (recipe == null)
+            return 0;
         int op = 0;
         while (op < burnRate) {
             if (inTank.getStored() > recipe.in_amount())
-            if (outTank.getNeeded() < recipe.out_amount())
-            {
-                inTank.extract(recipe.in_amount(), Action.EXECUTE, AutomationType.INTERNAL);
-                outTank.insert(recipe.out.copy(), Action.EXECUTE, AutomationType.INTERNAL);
-                ++op;
-            } else break;
+                if (outTank.getNeeded() < recipe.out_amount()) {
+                    inTank.extract(recipe.in_amount(), Action.EXECUTE, AutomationType.INTERNAL);
+                    outTank.insert(recipe.out.copy(), Action.EXECUTE, AutomationType.INTERNAL);
+                    ++op;
+                } else
+                    break;
         }
         return op;
     }
 
     @Override
-    protected void emitSubproducts(Level world)  {
+    protected void emitSubproducts(Level world) {
         if (chemicalOutputTargets.isEmpty()) {
             return;
         }
@@ -132,5 +155,5 @@ public class MCFData extends FusionData<MCFCasing, MCFPortMode> {
             ChemicalUtil.emit(getActiveOutputs(chemicalOutputTargets, MCFPortMode.OUTPUT_PRODUCT), outTank);
         }
     }
-    
+
 }
