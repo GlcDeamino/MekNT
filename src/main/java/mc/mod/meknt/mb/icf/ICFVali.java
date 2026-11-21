@@ -109,12 +109,14 @@ public class ICFVali extends CuboidStructureValidator<ICFData> {
 
     @Override 
     public FormationResult postcheck(ICFData structure, Long2ObjectMap<ChunkAccess> chunkMap) {
-        
+        int volume = 0;
         if (is777Cuboid(cuboid)) {
-            structure.applyForm(FusionFormSpec.scaled(0, 1.5e9, 1.5));
+            volume = 5 * 5 * 5;
         } else if (is555Cuboid(cuboid)) {
-            structure.applyForm(FusionFormSpec.scaled(0, 1e9, 1));
+            volume = 3 * 3 * 3;
         }
+        
+       structure.applyForm(FusionFormSpec.forVolume(volume));
 
         return FormationResult.SUCCESS;
     }

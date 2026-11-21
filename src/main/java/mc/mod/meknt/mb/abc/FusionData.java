@@ -66,8 +66,6 @@ public abstract class FusionData<Casing extends FusionCasing<?>, PortMode> exten
     private static final double plasmaHeatCapacity = 0.1;
 
     @ContainerSync
-    private int    formTier           = 0;
-    @ContainerSync
     private double formMaxPlasmaTemp  = 0;            // <=0 表示"尚未设置 / 不设上限"
     private long   formFuelCapacity   = 0;            // 0 表示回退到 config 基础值
 
@@ -156,7 +154,6 @@ public abstract class FusionData<Casing extends FusionCasing<?>, PortMode> exten
      *       因此不必担心成型后超容。
      */
     public void applyForm(@NotNull FusionFormSpec form) {
-        this.formTier = form.tier();
         this.formMaxPlasmaTemp = form.maxPlasmaTemp();
         this.formFuelCapacity = form.fuelCapacity();
 
@@ -181,11 +178,6 @@ public abstract class FusionData<Casing extends FusionCasing<?>, PortMode> exten
     @ComputerMethod(nameOverride = "getMaxPlasmaTemperatureCap")
     public double getFormMaxPlasmaTemp() {
         return formMaxPlasmaTemp;
-    }
-
-    @ComputerMethod(nameOverride = "getReactorTier")
-    public int getFormTier() {
-        return formTier;
     }
 
     /** 燃料/产物罐容量：堆型给定值优先，未注入时回退 config 基础值。 */

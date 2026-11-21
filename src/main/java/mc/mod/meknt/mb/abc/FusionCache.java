@@ -53,7 +53,6 @@ public class FusionCache<Data extends FusionData<?, ?>> extends MultiblockCache<
         // [堆型] 复原堆型必须在灌燃料/能量之前：容量要先生效，随后 super.apply 复制内容才不会按旧容量溢出。
         if (formTier >= 0) {
             data.applyForm(new FusionFormSpec(
-                  formTier,
                   formMaxPlasmaTemp,
                   Math.max(formFuelCapacity, 0) 
             ));   // <0 -> 交给 getFuelCapacity 回退 config
@@ -78,7 +77,6 @@ public class FusionCache<Data extends FusionData<?, ?>> extends MultiblockCache<
 
         // [堆型] 抄回当前堆型。容量取 data 的"有效容量"（堆型给定值，或成型前回退的 config 值），
         //        这样重载后 applyForm 写回的仍是同一组容量。
-        formTier           = data.getFormTier();
         formMaxPlasmaTemp  = data.getFormMaxPlasmaTemp();
         formFuelCapacity   = data.getFuelCapacity();
     }

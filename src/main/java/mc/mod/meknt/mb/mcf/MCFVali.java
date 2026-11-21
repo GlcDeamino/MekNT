@@ -510,6 +510,7 @@ public class MCFVali implements IStructureValidator<MCFData> {
                             if (is_block(absolute, CASING, REACTOR_GLASS)) {
                                 ctx.locations.add(absolute);
                             } else if (is_block(absolute, PORT)) {
+                                ctx.locations.add(absolute);
                                 ValveData valve = new ValveData(absolute, dy == t ? Direction.UP : Direction.DOWN);
                                 ctx.valves.add(valve);
                             } else {
@@ -659,6 +660,7 @@ public class MCFVali implements IStructureValidator<MCFData> {
         if (!validateRings(ctx, t, cy, coreCenterPos.getX(), coreCenterPos.getZ())) {
             return FormationResult.FAIL;
         }
+        MekNT.LOGGER.debug("int={}, loc={}, val={}", ctx.internalLocations.size(), ctx.locations.size(), ctx.valves.size());
         MekNT.LOGGER.debug("MCF validate passed.");
 
         return FormationResult.SUCCESS;
@@ -676,8 +678,9 @@ public class MCFVali implements IStructureValidator<MCFData> {
             MekNT.LOGGER.error("postcheck error: validate cached data missing!");
             return FormationResult.FAIL;
         }
-        MekNT.LOGGER.debug("MCF postcheck successed, t={}, v={}", t, calcRingVolume(t, coreCenter(cuboid)));
-        data.applyForm(FusionFormSpec.scaled(3, 1e10, 3));
+        int v = calcRingVolume(t, coreCenter(cuboid));
+        MekNT.LOGGER.debug("MCF postcheck successed, t={}, v={}", t, v);
+        data.applyForm(FusionFormSpec.forVolume(v));
         return FormationResult.SUCCESS;
     }
 
