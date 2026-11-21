@@ -55,11 +55,6 @@ public class MCFVali implements IStructureValidator<MCFData> {
 
     private static final Direction[] ALL_DIRS = Direction.values();
 
-    private int cachedT = -1;
-    private long cachedHollowVolume = 0;
-    private BlockPos cachedCoreCenter;
-    private int cachedOuterHalf = -1;
-
     private BlockPos coreCenter(VoxelCuboid cuboid) {
         return this.cuboid.getCenter();
     }
@@ -74,11 +69,6 @@ public class MCFVali implements IStructureValidator<MCFData> {
         this.world = world;
         this.manager = manager;
         this.structure = structure;
-        this.cuboid = null;
-        cachedT = -1;
-        cachedHollowVolume = 0;
-        cachedCoreCenter = null;
-        cachedOuterHalf = -1;
     }
 
     @SuppressWarnings("null")
@@ -106,6 +96,57 @@ public class MCFVali implements IStructureValidator<MCFData> {
             }
         }
         return result;
+    }
+
+    @SuppressWarnings("null")
+    private int calcRingVolume(int t, BlockPos center) {
+        int cx = center.getX();
+        int cy = center.getY();
+        int cz = center.getZ();
+        int r = (int) Math.floor((cuboid.getMaxPos().getX() - cuboid.getMinPos().getX()) / 2.0);
+        int casing_inner = 0;
+        int casing_outer = 0;
+        int casing_inners[] = { 0, 0, 0, 0 };
+        int casing_outers[] = { 0, 0, 0, 0 };
+        boolean[] founded_inner = { false, false, false, false };
+        for (int i = 0; i < r; i++) {
+            BlockPos[] poses = new BlockPos[4];
+            poses[0] = BlockPos.containing(cx - i, cy, cz);
+            poses[1] = BlockPos.containing(cx, cy, cz - i);
+            poses[2] = BlockPos.containing(cx + i, cy, cz);
+            poses[3] = BlockPos.containing(cx, cy, cz + i);
+            for (int j = 0; j < 4; j++) {
+                if (is_block(poses[j], CASING, REACTOR_GLASS, PORT)) {
+                    if (!founded_inner[j]) {
+                        casing_inners[j] = i;
+                        founded_inner[j] = true;
+                    } else {
+                        casing_outers[j] = i;
+                    }
+                }
+            }
+        }
+        casing_inner = casing_inners[0];
+        casing_outer = casing_outers[0];
+
+        int volume = 0;
+        // 只遍历空腔区域：inner < ax/az < outer，ay < t
+        for (int dx = -r; dx <= r; ++dx) {
+            for (int dy = 0; dy < t; ++dy) {
+                for (int dz = -r; dz <= r; ++dz) {
+                    int ax = Math.abs(dx);
+                    int az = Math.abs(dz);
+                    // 空腔判定条件：在内环外环之间、y在环高度以内
+                    if ((casing_inner < ax || casing_inner < az) && ax < casing_outer && az < casing_outer) {
+                        BlockPos absolute = BlockPos.containing(cx + dx, cy + dy, cz + dz);
+                        if (is_air(absolute)) {
+                            volume++;
+                        }
+                    }
+                }
+            }
+        }
+        return volume;
     }
 
     @SuppressWarnings("null")
@@ -187,31 +228,23 @@ public class MCFVali implements IStructureValidator<MCFData> {
                     halfZ);
             return false;
         }
-        cachedOuterHalf = halfX;
-        MekNT.LOGGER.debug("Calculated real outerHalf = {}", cachedOuterHalf);
+        MekNT.LOGGER.debug("Calculated real outerHalf = {}", halfX);
 
         MekNT.LOGGER.debug("MCF precheck successed");
         return true;
     }
 
-    private record RingCheckResult(boolean valid, long hollowVolume) {
-    }
-
     // IDE 报部分 BlockPos 可能为 null，但此处若它为 null 意味着 JVM 故障，状态不再可信。
     @SuppressWarnings("null")
-    private RingCheckResult validateRings(FormationProtocol<MCFData> ctx,
+    private boolean validateRings(FormationProtocol<MCFData> ctx,
             int t, int cy,
             int cx, int cz) {
-
-        int volume = 0;
 
         int r = (int) Math.floor((cuboid.getMaxPos().getX() - cuboid.getMinPos().getX()) / 2.0);
 
         MekNT.LOGGER.debug("r: {}", r);
 
         BlockPos center = BlockPos.containing(cx, cy, cz);
-
-        RingCheckResult invalid = new RingCheckResult(false, 0);
 
         int casing_inners[] = { 0, 0, 0, 0 };
         int casing_outers[] = { 0, 0, 0, 0 };
@@ -239,13 +272,13 @@ public class MCFVali implements IStructureValidator<MCFData> {
         if (casing_inners[0] != casing_inners[1] || casing_inners[1] != casing_inners[2]
                 || casing_inners[2] != casing_inners[3]) {
             MekNT.LOGGER.debug("Inner ring casing eccentric : {}", casing_inners);
-            return invalid;
+            return false;
         }
 
         if (casing_outers[0] != casing_outers[1] || casing_outers[1] != casing_outers[2]
                 || casing_outers[2] != casing_outers[3]) {
             MekNT.LOGGER.debug("Outer ring casing eccentric : {}", casing_outers);
-            return invalid;
+            return false;
         }
 
         int casing_inner = casing_inners[0];
@@ -280,7 +313,7 @@ public class MCFVali implements IStructureValidator<MCFData> {
                     // 拐角直接非法
                     if (corners.contains(rel)) {
                         MekNT.LOGGER.debug("Coil cannot be placed at corner! rel={}", rel);
-                        return invalid;
+                        return false;
                     }
                     stell[0].add(dz);
                 }
@@ -293,7 +326,7 @@ public class MCFVali implements IStructureValidator<MCFData> {
                 if (is_block(pos, STELLARTOR_COIL)) {
                     if (corners.contains(rel)) {
                         MekNT.LOGGER.debug("Coil cannot be placed at corner! rel={}", rel);
-                        return invalid;
+                        return false;
                     }
                     stell[1].add(dx);
                 }
@@ -306,7 +339,7 @@ public class MCFVali implements IStructureValidator<MCFData> {
                 if (is_block(pos, STELLARTOR_COIL)) {
                     if (corners.contains(rel)) {
                         MekNT.LOGGER.debug("Coil cannot be placed at corner! rel={}", rel);
-                        return invalid;
+                        return false;
                     }
                     stell[2].add(dz);
                 }
@@ -319,7 +352,7 @@ public class MCFVali implements IStructureValidator<MCFData> {
                 if (is_block(pos, STELLARTOR_COIL)) {
                     if (corners.contains(rel)) {
                         MekNT.LOGGER.debug("Coil cannot be placed at corner! rel={}", rel);
-                        return invalid;
+                        return false;
                     }
                     stell[3].add(dx);
                 }
@@ -336,7 +369,7 @@ public class MCFVali implements IStructureValidator<MCFData> {
                     stell[1].size(),
                     stell[2].size(),
                     stell[3].size());
-            return invalid;
+            return false;
         }
 
         // ========== 新增：构造基准点列表（带边类型） ==========
@@ -362,8 +395,8 @@ public class MCFVali implements IStructureValidator<MCFData> {
         int zo = casing_outer + 1;
         // =====================================================
 
-        for (int dx = -r; dx <= r; ++dx)
-            for (int dy = -t - 1; dy <= t + 1; ++dy)
+        for (int dx = -r; dx <= r; ++dx) {
+            for (int dy = -t - 1; dy <= t + 1; ++dy) {
                 for (int dz = -r; dz <= r; ++dz) {
                     int ax = Math.abs(dx);
                     int ay = Math.abs(dy);
@@ -371,37 +404,42 @@ public class MCFVali implements IStructureValidator<MCFData> {
                     BlockPos relative = BlockPos.containing(dx, dy, dz);
                     BlockPos absolute = BlockPos.containing(cx + dx, cy + dy, cz + dz);
                     // core
-                    if (ax <= 1)
-                        if (ay <= 1)
+                    if (ax <= 1) {
+                        if (ay <= 1) {
                             if (az <= 1) {
                                 if (!is_block(absolute, CORE, BOUNDING)) {
                                     MekNT.LOGGER.debug("Invalid core at (abs {}, rel {}): {}", absolute, relative,
                                             world.getBlockState(absolute));
-                                    return invalid;
+                                    return false;
                                 } else {
                                     ctx.locations.add(absolute);
                                 }
                             }
+                        }
+                    }
                     // transformet_coil
-                    if (ax <= 1)
-                        if (ay > 1)
+                    if (ax <= 1) {
+                        if (ay > 1) {
                             if (az <= 1) {
                                 if (!is_block(absolute, TRANSFORMER_COIL)) {
-                                    MekNT.LOGGER.debug("Invalid transformet_coil at (abs {}, rel {}): {}", absolute, relative,
+                                    MekNT.LOGGER.debug("Invalid transformet_coil at (abs {}, rel {}): {}", absolute,
+                                            relative,
                                             world.getBlockState(absolute));
-                                    return invalid;
+                                    return false;
                                 } else {
                                     ctx.locations.add(absolute);
                                 }
                             }
+                        }
+                    }
                     // connector
-                    if (dy == 0)
+                    if (dy == 0) {
                         if (dz == 0) {
                             if (ax < casing_inner) {
                                 if (!is_block(absolute, CONNECTOR, BOUNDING)) {
                                     MekNT.LOGGER.debug("Invalid connector at (abs {}, rel {}): {}", absolute, relative,
                                             world.getBlockState(absolute));
-                                    return invalid;
+                                    return false;
                                 } else {
                                     ctx.locations.add(absolute);
                                 }
@@ -411,19 +449,20 @@ public class MCFVali implements IStructureValidator<MCFData> {
                                 if (!is_block(absolute, CONNECTOR, BOUNDING)) {
                                     MekNT.LOGGER.debug("Invalid connector at (abs {}, rel {}): {}", absolute, relative,
                                             world.getBlockState(absolute));
-                                    return invalid;
+                                    return false;
                                 } else {
                                     ctx.locations.add(absolute);
                                 }
                             }
                         }
+                    }
                     // frame
                     if ((ax == casing_inner || az == casing_inner) && ax <= casing_inner && az <= casing_inner) {
                         if (ay == t) {
                             if (!is_block(absolute, CASING)) {
                                 MekNT.LOGGER.debug("Invalid ring frame at (abs {}, rel {}): {}", absolute, relative,
                                         world.getBlockState(absolute));
-                                return invalid;
+                                return false;
                             } else {
                                 ctx.locations.add(absolute);
                             }
@@ -433,7 +472,7 @@ public class MCFVali implements IStructureValidator<MCFData> {
                             if (!is_block(absolute, CASING)) {
                                 MekNT.LOGGER.debug("Invalid ring frame at (abs {}, rel {}): {}", absolute, relative,
                                         world.getBlockState(absolute));
-                                return invalid;
+                                return false;
                             } else {
                                 ctx.locations.add(absolute);
                             }
@@ -446,11 +485,11 @@ public class MCFVali implements IStructureValidator<MCFData> {
                                 ctx.locations.add(absolute);
                             } else if (is_block(absolute, PORT)) {
                                 MekNT.LOGGER.warn("Unsupport to get valve side for vert facing yet.");
-                                return invalid;
+                                return false;
                             } else {
                                 MekNT.LOGGER.debug("Invalid ring face at (abs {}, rel {}): {}", absolute, relative,
                                         world.getBlockState(absolute));
-                                return invalid;
+                                return false;
                             }
                         }
                     } else if ((ax == casing_outer || az == casing_outer) && ax <= casing_outer && az <= casing_outer) {
@@ -459,11 +498,11 @@ public class MCFVali implements IStructureValidator<MCFData> {
                                 ctx.locations.add(absolute);
                             } else if (is_block(absolute, PORT)) {
                                 MekNT.LOGGER.warn("Unsupport to get valve side for vert facing yet.");
-                                return invalid;
+                                return false;
                             } else {
                                 MekNT.LOGGER.debug("Invalid ring face at (abs {}, rel {}): {}", absolute, relative,
                                         world.getBlockState(absolute));
-                                return invalid;
+                                return false;
                             }
                         }
                     } else if ((casing_inner < ax || casing_inner < az) && ax < casing_outer && az < casing_outer) {
@@ -476,7 +515,7 @@ public class MCFVali implements IStructureValidator<MCFData> {
                             } else {
                                 MekNT.LOGGER.debug("Invalid ring face at (abs {}, rel {}): {}", absolute, relative,
                                         world.getBlockState(absolute));
-                                return invalid;
+                                return false;
                             }
                         }
                     }
@@ -485,11 +524,10 @@ public class MCFVali implements IStructureValidator<MCFData> {
                         if (ay < t) {
                             if (is_air(absolute)) {
                                 ctx.internalLocations.add(absolute);
-                                volume++;
                             } else {
                                 MekNT.LOGGER.debug("Invalid ring volume at (abs {}, rel {}): {}", absolute, relative,
                                         world.getBlockState(absolute));
-                                return invalid;
+                                return false;
                             }
                         }
                     }
@@ -528,14 +566,15 @@ public class MCFVali implements IStructureValidator<MCFData> {
                                 MekNT.LOGGER.debug("Stellarator coil missing at (abs {}, rel {}), type={}", absolute,
                                         relative,
                                         rp.type());
-                                return invalid;
+                                return false;
                             } else {
                                 ctx.locations.add(absolute);
                             }
                         }
                     }
 
-                    if (is_block(absolute, CORE, BOUNDING, TRANSFORMER_COIL, CONNECTOR, CASING, STELLARTOR_COIL, PORT, REACTOR_GLASS)) {
+                    if (is_block(absolute, CORE, BOUNDING, TRANSFORMER_COIL, CONNECTOR, CASING, STELLARTOR_COIL, PORT,
+                            REACTOR_GLASS)) {
                         IMultiblockBase tile = structure.getTile(absolute);
                         if (tile != null && is_frame((BlockEntity) tile)) {
                             if (tile instanceof IMultiblock mt) {
@@ -551,12 +590,13 @@ public class MCFVali implements IStructureValidator<MCFData> {
                             }
                         } else {
                             MekNT.LOGGER.debug("error tile at (abs {}, rel {})", absolute, relative);
-                            return invalid;
+                            return false;
                         }
                     }
                 }
-
-        return new RingCheckResult(true, volume);
+            }
+        }
+        return true;
     }
 
     private boolean is_block(@Nonnull BlockPos pos, BlockType... type) {
@@ -616,14 +656,10 @@ public class MCFVali implements IStructureValidator<MCFData> {
             return FormationResult.FAIL;
         }
 
-        RingCheckResult ringCheck = validateRings(ctx, t, cy, coreCenterPos.getX(), coreCenterPos.getZ());
-        if (!ringCheck.valid()) {
+        if (!validateRings(ctx, t, cy, coreCenterPos.getX(), coreCenterPos.getZ())) {
             return FormationResult.FAIL;
         }
-        cachedT = t;
-        cachedHollowVolume = ringCheck.hollowVolume();
-        cachedCoreCenter = coreCenterPos;
-        MekNT.LOGGER.debug("MCF validate passed, hollow volume cached: {}", cachedHollowVolume);
+        MekNT.LOGGER.debug("MCF validate passed.");
 
         return FormationResult.SUCCESS;
     }
@@ -635,14 +671,12 @@ public class MCFVali implements IStructureValidator<MCFData> {
             MekNT.LOGGER.debug("postcheck fail: transformer invalid");
             return FormationResult.FAIL;
         }
-        if (cachedT < 0 || cachedCoreCenter == null) {
+        int t = countUpTransformerCoils(coreCenter(cuboid).getY());
+        if (t < 0 || coreCenter(cuboid) == null) {
             MekNT.LOGGER.error("postcheck error: validate cached data missing!");
             return FormationResult.FAIL;
         }
-        data.setRingLayer(cachedT);
-        data.setHollowVolume(cachedHollowVolume);
-        data.setCoreCenter(cachedCoreCenter);
-        MekNT.LOGGER.debug("MCF postcheck successed, t={}, hollow={}", cachedT, cachedHollowVolume);
+        MekNT.LOGGER.debug("MCF postcheck successed, t={}, v={}", t, calcRingVolume(t, coreCenter(cuboid)));
         data.applyForm(FusionFormSpec.scaled(3, 1e10, 3));
         return FormationResult.SUCCESS;
     }
