@@ -43,7 +43,7 @@ public class MCFData extends FusionData<MCFCasing, MCFPortMode> {
 
     public MCFData(FusionCasing<?> tile) {
         super(tile);
-        inTank = new IChemTank<>(Supply.const_long(32000), this, MekNTRecipe.FUSION.type(), fusion -> fusion.in);
+        inTank = new IChemTank<>(Supply.const_long(32000), this, MekNTRecipe.FUSION.type(), fusion -> fusion.in());
         inLiquidHe = VariableCapacityFluidTank.create(this, Supply.const_int(32000), new Predicate<FluidStack>() {
 
             @Override
@@ -109,7 +109,7 @@ public class MCFData extends FusionData<MCFCasing, MCFPortMode> {
             if (inTank.getStored() > recipe.in_amount())
                 if (outTank.getNeeded() < recipe.out_amount()) {
                     inTank.extract(recipe.in_amount(), Action.EXECUTE, AutomationType.INTERNAL);
-                    outTank.insert(recipe.out.copy(), Action.EXECUTE, AutomationType.INTERNAL);
+                    outTank.insert(recipe.out(), Action.EXECUTE, AutomationType.INTERNAL);
                     ++op;
                 } else
                     break;

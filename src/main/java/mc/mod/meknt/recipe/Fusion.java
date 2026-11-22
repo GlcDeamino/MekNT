@@ -5,6 +5,7 @@ import java.util.function.Predicate;
 import javax.annotation.Nonnull;
 
 import mc.mod.meknt.MekNT;
+import mc.mod.meknt.util.util;
 import mekanism.api.chemical.Chemical;
 import mekanism.api.chemical.ChemicalStack;
 import mekanism.api.recipes.MekanismRecipe;
@@ -17,32 +18,40 @@ import net.minecraft.world.level.Level;
 public class Fusion extends MekanismRecipe<SingleChemicalRecipeInput> implements Predicate<ChemicalStack> {
     public static final RecipeType<Fusion> TYPE = RecipeType.simple(MekNT.res("fusion"));
 
-    public final ChemicalStackIngredient in;
-    public final ChemicalStack out;
+    private final ChemicalStackIngredient m_in;
+    private final ChemicalStack m_out;
     public final long energy_per_op;
     public final long ignition_temp;
 
+    public ChemicalStackIngredient in() {
+        return util.copy(m_in);
+    }
+
+    public ChemicalStack out() {
+        return util.copy(m_out);
+    }
+
     public Fusion(ChemicalStackIngredient in, ChemicalStack out, long energy_per_op, long ignition_temp) {
-        this.in = in;
-        this.out = out;
+        this.m_in = in;
+        this.m_out = out;
         this.energy_per_op = energy_per_op;
         this.ignition_temp = ignition_temp;
     }
 
     public Chemical in_chem() {
-        return this.in.ingredient().getChemicalHolders().get(0).value();
+        return this.in().ingredient().getChemicalHolders().get(0).value();
     }
 
     public Chemical out_chem() {
-        return this.out.getChemical();
+        return this.out().getChemical();
     }
 
     public long in_amount() {
-        return this.in.amount();
+        return this.in().amount();
     }
     
     public long out_amount() {
-        return this.out.getAmount();
+        return this.out().getAmount();
     }
 
     @Override
@@ -66,6 +75,6 @@ public class Fusion extends MekanismRecipe<SingleChemicalRecipeInput> implements
     }
 
     public boolean test(ChemicalStack s) {
-        return in.test(s);
+        return m_in.test(s);
     }
 }

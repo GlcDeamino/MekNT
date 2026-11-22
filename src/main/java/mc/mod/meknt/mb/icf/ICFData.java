@@ -134,7 +134,7 @@ public class ICFData extends FusionData<ICFCasing, ICFPortMode> {
         // 消耗队首，FIFO：移除下标0
         pelletQueue.remove(0);
         plasmaTemperature = biomeAmbientTemp;
-        outTank.insert(r.out.copyWithAmount(out_p * op), Action.EXECUTE, AutomationType.INTERNAL);
+        outTank.insert(r.out().copyWithAmount(out_p * op), Action.EXECUTE, AutomationType.INTERNAL);
 
         return op;
     }

@@ -5,6 +5,7 @@ import java.util.function.Predicate;
 import javax.annotation.Nonnull;
 
 import mc.mod.meknt.MekNT;
+import mc.mod.meknt.util.util;
 import mekanism.api.chemical.Chemical;
 import mekanism.api.chemical.ChemicalStack;
 import mekanism.api.recipes.MekanismRecipe;
@@ -17,40 +18,52 @@ import net.minecraft.world.level.Level;
 public class Electrolysis extends MekanismRecipe<SingleChemicalRecipeInput> implements Predicate<ChemicalStack> {
     public static final RecipeType<Electrolysis> TYPE = RecipeType.simple(MekNT.res("electrolysis"));
 
-    public final ChemicalStackIngredient in;
-    public final ChemicalStack left;
-    public final ChemicalStack right;
+    private final ChemicalStackIngredient m_in;
+    private final ChemicalStack m_left;
+    private final ChemicalStack m_right;
     public final long energy;
 
+    public ChemicalStackIngredient in() {
+        return util.copy(m_in);
+    }
+
+    public ChemicalStack left() {
+        return util.copy(m_left);
+    }
+
+    public ChemicalStack right() {
+        return util.copy(m_right);
+    }
+
     public Electrolysis(ChemicalStackIngredient in, ChemicalStack left, ChemicalStack right, long energy) {
-        this.in = in;
-        this.left = left;
-        this.right = right;
+        this.m_in = in;
+        this.m_left = left;
+        this.m_right = right;
         this.energy = energy;
     }
 
     public Chemical in_chem() {
-        return this.in.ingredient().getChemicalHolders().get(0).value();
+        return this.in().ingredient().getChemicalHolders().get(0).value();
     }
 
     public Chemical left_chem() {
-        return this.left.getChemical();
+        return this.left().getChemical();
     }
 
     public Chemical right_chem() {
-        return this.right.getChemical();
+        return this.right().getChemical();
     }
 
     public long in_amount() {
-        return this.in.amount();
+        return this.in().amount();
     }
     
     public long left_amount() {
-        return this.left.getAmount();
+        return this.left().getAmount();
     }
 
     public long right_amount() {
-        return this.right.getAmount();
+        return this.right().getAmount();
     }
 
     @Override
@@ -75,6 +88,6 @@ public class Electrolysis extends MekanismRecipe<SingleChemicalRecipeInput> impl
 
     @Override
     public boolean test(ChemicalStack s) {
-        return in.test(s);
+        return m_in.test(s);
     }
 }

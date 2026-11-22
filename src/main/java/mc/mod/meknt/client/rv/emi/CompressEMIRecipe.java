@@ -15,8 +15,8 @@ public class CompressEMIRecipe extends MekanismEmiRecipe<Compress> {
 
     public CompressEMIRecipe(Compress recipe, CompressCategory category) {
         super(category, MekNT.res("compress"), recipe, -3, -12, 170, 64);
-        addInputDefinition(recipe.in);
-        addChemicalOutputDefinition(List.of(recipe.out));
+        addInputDefinition(recipe.in());
+        addChemicalOutputDefinition(List.of(recipe.out()));
     }
 
     @Override

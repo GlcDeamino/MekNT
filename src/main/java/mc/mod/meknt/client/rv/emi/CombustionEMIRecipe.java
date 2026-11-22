@@ -15,9 +15,9 @@ public class CombustionEMIRecipe extends MekanismEmiRecipe<Combustion> {
 
     public CombustionEMIRecipe(Combustion recipe, CombustionCategory category) {
         super(category, MekNT.res("combustion"), recipe, -3, -12, 170, 64);
-        addInputDefinition(recipe.fuel);
-        addInputDefinition(recipe.oxidizer);
-        addChemicalOutputDefinition(List.of(recipe.out));
+        addInputDefinition(recipe.fuel());
+        addInputDefinition(recipe.oxidizer());
+        addChemicalOutputDefinition(List.of(recipe.out()));
     }
 
     @Override

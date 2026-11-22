@@ -116,7 +116,7 @@ public class GasElectrolyzer extends Processor<GasElectrolyzer> {
     @Override
     public IChemicalTankHolder getInitialChemicalTanks(IContentsListener l) {
         ChemicalTankHelper b = ChemicalTankHelper.forSideWithConfig(this);
-        b.addTank(in = new IChemTank<>(Supply.const_long(2400L), l, MekNTRecipe.ELECTROLYSIS.type(), r -> r.in));
+        b.addTank(in = new IChemTank<>(Supply.const_long(2400L), l, MekNTRecipe.ELECTROLYSIS.type(), r -> r.in()));
         b.addTank(left = new OChemTank(Supply.const_long(2400L), l));
         b.addTank(right = new OChemTank(Supply.const_long(2400L), l));
         return b.build();
@@ -166,19 +166,19 @@ public class GasElectrolyzer extends Processor<GasElectrolyzer> {
             return false;
         if (r.left_amount() > left.getNeeded())
             return false;
-        if (!(left.isEmpty() || r.left.getChemical() == left.getStack().getChemical()))
+        if (!(left.isEmpty() || r.left().getChemical() == left.getStack().getChemical()))
             return false;
         if (r.right_amount() > right.getNeeded())
             return false;
-        return right.isEmpty() || r.right.getChemical() == right.getStack().getChemical();
+        return right.isEmpty() || r.right().getChemical() == right.getStack().getChemical();
     }
 
     private boolean function(Electrolysis recipe) {
         if (!canFunction())
             return false;
         in.extract(recipe.in_amount(), Action.EXECUTE, AutomationType.INTERNAL);
-        left.insert(recipe.left, Action.EXECUTE, AutomationType.INTERNAL);
-        right.insert(recipe.right, Action.EXECUTE, AutomationType.INTERNAL);
+        left.insert(recipe.left(), Action.EXECUTE, AutomationType.INTERNAL);
+        right.insert(recipe.right(), Action.EXECUTE, AutomationType.INTERNAL);
         getEnergyContainer().extract(recipe.energy, Action.EXECUTE, AutomationType.INTERNAL);
         return true;
     }

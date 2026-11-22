@@ -17,8 +17,8 @@ public class FusionSer implements RecipeSerializer<Fusion> {
 
     @SuppressWarnings("null")
     public static final MapCodec<Fusion> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-        ChemicalStackIngredient.CODEC.fieldOf("in").forGetter(r -> r.in),
-        ChemicalStack.CODEC.fieldOf("out").forGetter(r -> r.out),
+        ChemicalStackIngredient.CODEC.fieldOf("in").forGetter(r -> r.in()),
+        ChemicalStack.CODEC.fieldOf("out").forGetter(r -> r.out()),
         Codec.LONG.fieldOf("energy_per_op").forGetter(r -> r.energy_per_op),
         Codec.LONG.fieldOf("ignition_temp").forGetter(r -> r.ignition_temp)
     ).apply(i, Fusion::new));
@@ -26,8 +26,8 @@ public class FusionSer implements RecipeSerializer<Fusion> {
     @SuppressWarnings("null")
     public static final StreamCodec<RegistryFriendlyByteBuf, Fusion> STREAM = 
         StreamCodec.composite(
-            ChemicalStackIngredient.STREAM_CODEC, r -> r.in, 
-            ChemicalStack.STREAM_CODEC, r -> r.out,
+            ChemicalStackIngredient.STREAM_CODEC, r -> r.in(), 
+            ChemicalStack.STREAM_CODEC, r -> r.out(),
             ByteBufCodecs.VAR_LONG, r -> r.energy_per_op,
             ByteBufCodecs.VAR_LONG, r -> r.ignition_temp,
             Fusion::new

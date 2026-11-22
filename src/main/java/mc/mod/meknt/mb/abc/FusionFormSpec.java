@@ -13,6 +13,6 @@ public record FusionFormSpec(
     }
 
     public static FusionFormSpec forVolume(int volume) {
-        return FusionFormSpec.scaled(1e9 * Math.cbrt(volume), Math.log(volume + 1));
+        return FusionFormSpec.scaled(1e9 * Math.cbrt(volume - 2), volume);
     }
 }

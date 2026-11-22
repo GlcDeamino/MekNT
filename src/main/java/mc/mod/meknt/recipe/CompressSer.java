@@ -17,16 +17,16 @@ public class CompressSer implements RecipeSerializer<Compress> {
 
     @SuppressWarnings("null")
     public static final MapCodec<Compress> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-        ChemicalStackIngredient.CODEC.fieldOf("in").forGetter(r -> r.in),
-        ChemicalStack.CODEC.fieldOf("out").forGetter(r -> r.out),
+        ChemicalStackIngredient.CODEC.fieldOf("in").forGetter(r -> r.in()),
+        ChemicalStack.CODEC.fieldOf("out").forGetter(r -> r.out()),
         Codec.BOOL.fieldOf("overload").forGetter(r -> r.overload)
     ).apply(i, Compress::new));
 
     @SuppressWarnings("null")
     public static final StreamCodec<RegistryFriendlyByteBuf, Compress> STREAM = 
         StreamCodec.composite(
-            ChemicalStackIngredient.STREAM_CODEC, r -> r.in, 
-            ChemicalStack.STREAM_CODEC, r -> r.out,
+            ChemicalStackIngredient.STREAM_CODEC, r -> r.in(), 
+            ChemicalStack.STREAM_CODEC, r -> r.out(),
             ByteBufCodecs.BOOL, r -> r.overload,
             Compress::new
         );

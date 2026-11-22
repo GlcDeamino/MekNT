@@ -3,6 +3,7 @@ package mc.mod.meknt.recipe;
 import javax.annotation.Nonnull;
 
 import mc.mod.meknt.MekNT;
+import mc.mod.meknt.util.util;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.world.item.ItemStack;
@@ -17,17 +18,25 @@ public class NucXform implements Recipe<RadInput> {
     public static final RecipeType<NucXform> TYPE =
         RecipeType.simple(MekNT.res("nuc_xform"));
 
-    public final Ingredient in;
-    public final ItemStack out;
+    public final Ingredient m_in;
+    public final ItemStack m_out;
     public final float radMin;
     public final float radMax;
     public final float pMin;
     public final float pMax;
 
+    public Ingredient in() {
+        return util.copy(m_in);
+    }
+
+    public ItemStack out() {
+        return util.copy(m_out);
+    }
+
     public NucXform(Ingredient in, ItemStack out,
                     float radMin, float radMax, float pMin, float pMax) {
-        this.in = in;
-        this.out = out;
+        this.m_in = in;
+        this.m_out = out;
         this.radMin = radMin;
         this.radMax = radMax;
         this.pMin = pMin;
@@ -43,12 +52,12 @@ public class NucXform implements Recipe<RadInput> {
 
     @Override
     public boolean matches(@Nonnull RadInput input, @Nonnull Level level) {
-        return in.test(input.stack());
+        return m_in.test(input.stack());
     }
 
     @Override
     public ItemStack assemble(@Nonnull RadInput input, @Nonnull HolderLookup.Provider rp) {
-        return out.copy();
+        return out();
     }
 
     @Override
@@ -68,6 +77,6 @@ public class NucXform implements Recipe<RadInput> {
 
     @Override
     public ItemStack getResultItem(@Nonnull Provider p_336125_) {
-        return out.copy();
+        return out();
     }
 }

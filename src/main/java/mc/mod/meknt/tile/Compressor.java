@@ -49,7 +49,7 @@ public class Compressor extends Processor<Compressor> {
     @Override
     public IChemicalTankHolder getInitialChemicalTanks(IContentsListener l) {
         ChemicalTankHelper b = ChemicalTankHelper.forSide(facingSupplier);
-        b.addTank(in = new IChemTank<SingleChemicalRecipeInput, Compress>(Supply.const_long(32000l), l, MekNTRecipe.COMPRESS.type(), r -> r.in), RelativeSide.LEFT);
+        b.addTank(in = new IChemTank<SingleChemicalRecipeInput, Compress>(Supply.const_long(32000l), l, MekNTRecipe.COMPRESS.type(), r -> r.in()), RelativeSide.LEFT);
         b.addTank(out = new OChemTank(Supply.const_long(3200l), l), RelativeSide.RIGHT);
         return b.build();
     }
@@ -86,8 +86,8 @@ public class Compressor extends Processor<Compressor> {
         if (!canFunction()) return false;
         Compress recipe = getRecipe();
         if (recipe == null) throw new IllegalStateException("Unreachable");
-        in.extract(recipe.in.amount(), Action.EXECUTE, AutomationType.INTERNAL);
-        out.insert(recipe.out, Action.EXECUTE, AutomationType.INTERNAL);
+        in.extract(recipe.in_amount(), Action.EXECUTE, AutomationType.INTERNAL);
+        out.insert(recipe.out(), Action.EXECUTE, AutomationType.INTERNAL);
         getEnergyContainer().extract(energyUsage.getAsLong(), Action.EXECUTE, AutomationType.INTERNAL);
         return true;
     }

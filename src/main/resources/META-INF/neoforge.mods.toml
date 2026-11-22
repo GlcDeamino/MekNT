@@ -11,6 +11,7 @@ license="Apache 2.0"
     displayName="Mekanism: New Technology"
     displayURL=""
     credits=""
+    logoFile="logo.png"
 
 [[dependencies.meknt]]
     modId="neoforge"

@@ -63,8 +63,8 @@ public class CombustionChamber extends TileEntityMekanism {
     @Override
     public IChemicalTankHolder getInitialChemicalTanks(IContentsListener l) {
         ChemicalTankHelper b = ChemicalTankHelper.forSide(facingSupplier);
-        b.addTank(fuel = new IChemTank<>(Supply.const_long(32000l), l, MekNTRecipe.COMBUSTION.type(), r -> r.fuel), RelativeSide.LEFT);
-        b.addTank(oxidizer = new IChemTank<>(Supply.const_long(32000l), l, MekNTRecipe.COMBUSTION.type(), r -> r.oxidizer), RelativeSide.RIGHT);
+        b.addTank(fuel = new IChemTank<>(Supply.const_long(32000l), l, MekNTRecipe.COMBUSTION.type(), r -> r.fuel()), RelativeSide.LEFT);
+        b.addTank(oxidizer = new IChemTank<>(Supply.const_long(32000l), l, MekNTRecipe.COMBUSTION.type(), r -> r.oxidizer()), RelativeSide.RIGHT);
         b.addTank(out = new OChemTank(Supply.const_long(3200l), l), RelativeSide.FRONT);
         return b.build();
     }
@@ -98,7 +98,7 @@ public class CombustionChamber extends TileEntityMekanism {
         if (recipe == null) throw new IllegalStateException("Unreachable");
         fuel.extract(recipe.fuel_amount(), Action.EXECUTE, AutomationType.INTERNAL);
         oxidizer.extract(recipe.oxidizer_amount(), Action.EXECUTE, AutomationType.INTERNAL);
-        out.insert(recipe.out, Action.EXECUTE, AutomationType.INTERNAL);
+        out.insert(recipe.out(), Action.EXECUTE, AutomationType.INTERNAL);
         energy.insert(energyUsage.getAsLong(), Action.EXECUTE, AutomationType.INTERNAL);
         return true;
     }

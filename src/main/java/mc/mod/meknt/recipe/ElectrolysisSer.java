@@ -17,18 +17,18 @@ public class ElectrolysisSer implements RecipeSerializer<Electrolysis> {
 
     @SuppressWarnings("null")
     public static final MapCodec<Electrolysis> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-        ChemicalStackIngredient.CODEC.fieldOf("in").forGetter(r -> r.in),
-        ChemicalStack.CODEC.fieldOf("left").forGetter(r -> r.left),
-        ChemicalStack.CODEC.fieldOf("right").forGetter(r -> r.right),
+        ChemicalStackIngredient.CODEC.fieldOf("in").forGetter(r -> r.in()),
+        ChemicalStack.CODEC.fieldOf("left").forGetter(r -> r.left()),
+        ChemicalStack.CODEC.fieldOf("right").forGetter(r -> r.right()),
         Codec.LONG.fieldOf("energy").forGetter(r -> r.energy)
     ).apply(i, Electrolysis::new));
 
     @SuppressWarnings("null")
     public static final StreamCodec<RegistryFriendlyByteBuf, Electrolysis> STREAM = 
         StreamCodec.composite(
-            ChemicalStackIngredient.STREAM_CODEC, r -> r.in, 
-            ChemicalStack.STREAM_CODEC, r -> r.left,
-            ChemicalStack.STREAM_CODEC, r -> r.right,
+            ChemicalStackIngredient.STREAM_CODEC, r -> r.in(), 
+            ChemicalStack.STREAM_CODEC, r -> r.left(),
+            ChemicalStack.STREAM_CODEC, r -> r.right(),
             ByteBufCodecs.VAR_LONG, r -> r.energy,
             Electrolysis::new
         );

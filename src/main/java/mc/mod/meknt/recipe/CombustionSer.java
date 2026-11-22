@@ -14,17 +14,17 @@ public class CombustionSer implements RecipeSerializer<Combustion> {
     public static final CombustionSer SER = new CombustionSer();
 
     public static final MapCodec<Combustion> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-        ChemicalStackIngredient.CODEC.fieldOf("fuel").forGetter(r -> r.fuel),
-        ChemicalStackIngredient.CODEC.fieldOf("oxidizer").forGetter(r -> r.oxidizer),
-        ChemicalStack.CODEC.fieldOf("out").forGetter(r -> r.out)
+        ChemicalStackIngredient.CODEC.fieldOf("fuel").forGetter(r -> r.fuel()),
+        ChemicalStackIngredient.CODEC.fieldOf("oxidizer").forGetter(r -> r.oxidizer()),
+        ChemicalStack.CODEC.fieldOf("out").forGetter(r -> r.out())
     ).apply(i, Combustion::new));
 
     @SuppressWarnings("null")
     public static final StreamCodec<RegistryFriendlyByteBuf, Combustion> STREAM = 
         StreamCodec.composite(
-            ChemicalStackIngredient.STREAM_CODEC, r -> r.fuel, 
-            ChemicalStackIngredient.STREAM_CODEC, r -> r.oxidizer, 
-            ChemicalStack.STREAM_CODEC, r -> r.out,
+            ChemicalStackIngredient.STREAM_CODEC, r -> r.fuel(), 
+            ChemicalStackIngredient.STREAM_CODEC, r -> r.oxidizer(), 
+            ChemicalStack.STREAM_CODEC, r -> r.out(),
             Combustion::new
         );
 

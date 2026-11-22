@@ -16,8 +16,8 @@ public class NucXformSer implements RecipeSerializer<NucXform> {
 
     @SuppressWarnings("null")
     private static final MapCodec<NucXform> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-        Ingredient.CODEC.fieldOf("in").forGetter(r -> r.in),
-        ItemStack.CODEC.fieldOf("out").forGetter(r -> r.out),
+        Ingredient.CODEC.fieldOf("in").forGetter(r -> r.in()),
+        ItemStack.CODEC.fieldOf("out").forGetter(r -> r.out()),
         Codec.FLOAT.fieldOf("radMin").forGetter(r -> r.radMin),
         Codec.FLOAT.fieldOf("radMax").forGetter(r -> r.radMax),
         Codec.FLOAT.fieldOf("pMin").forGetter(r -> r.pMin),
@@ -27,8 +27,8 @@ public class NucXformSer implements RecipeSerializer<NucXform> {
     @SuppressWarnings("null")
     private static final StreamCodec<RegistryFriendlyByteBuf, NucXform> STREAM =
         StreamCodec.composite(
-            Ingredient.CONTENTS_STREAM_CODEC, r -> r.in,
-            ItemStack.STREAM_CODEC, r -> r.out,
+            Ingredient.CONTENTS_STREAM_CODEC, r -> r.in(),
+            ItemStack.STREAM_CODEC, r -> r.out(),
             ByteBufCodecs.FLOAT, r -> r.radMin,
             ByteBufCodecs.FLOAT, r -> r.radMax,
             ByteBufCodecs.FLOAT, r -> r.pMin,

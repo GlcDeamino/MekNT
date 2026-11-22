@@ -28,8 +28,8 @@ public final class NucXformEMIRecipe implements EmiRecipe {
         this.recipe   = recipe;
         this.category = category;
 
-        this.inputs = List.of(EmiIngredient.of(recipe.in));
-        this.outputs = EmiStack.of(recipe.out);
+        this.inputs = List.of(EmiIngredient.of(recipe.in()));
+        this.outputs = EmiStack.of(recipe.out());
     }
 
     @Override

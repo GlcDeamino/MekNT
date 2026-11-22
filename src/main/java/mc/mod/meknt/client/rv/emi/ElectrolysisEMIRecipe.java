@@ -15,9 +15,9 @@ public class ElectrolysisEMIRecipe extends MekanismEmiRecipe<Electrolysis> {
 
     public ElectrolysisEMIRecipe(Electrolysis recipe, ElectrolysisCategory category) {
         super(category, MekNT.res("electrolysis"), recipe, -3, -12, 170, 64);
-        addInputDefinition(recipe.in);
-        addChemicalOutputDefinition(List.of(recipe.left));
-        addChemicalOutputDefinition(List.of(recipe.right));
+        addInputDefinition(recipe.in());
+        addChemicalOutputDefinition(List.of(recipe.left()));
+        addChemicalOutputDefinition(List.of(recipe.right()));
     }
 
     @Override
