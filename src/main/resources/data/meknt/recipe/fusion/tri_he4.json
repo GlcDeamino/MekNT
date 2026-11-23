@@ -1,0 +1,14 @@
+{
+    "type": "meknt:fusion",
+    "in": {
+        "amount": 1,
+        "chemical": "meknt:tri_he4_mix"
+    },
+    "out": {
+        "amount": 1,
+        "id": "mekanism:carbon"
+    },
+    "ignition_temp": 2.0e9,
+    "energy_per_op": 9000000,
+    "neutron_flux": 0
+}

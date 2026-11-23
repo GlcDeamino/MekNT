@@ -22,6 +22,7 @@ public class Fusion extends MekanismRecipe<SingleChemicalRecipeInput> implements
     private final ChemicalStack m_out;
     public final long energy_per_op;
     public final long ignition_temp;
+    public final double neutron_flux;
 
     public ChemicalStackIngredient in() {
         return util.copy(m_in);
@@ -31,11 +32,12 @@ public class Fusion extends MekanismRecipe<SingleChemicalRecipeInput> implements
         return util.copy(m_out);
     }
 
-    public Fusion(ChemicalStackIngredient in, ChemicalStack out, long energy_per_op, long ignition_temp) {
+    public Fusion(ChemicalStackIngredient in, ChemicalStack out, long energy_per_op, long ignition_temp, double neutron_flux) {
         this.m_in = in;
         this.m_out = out;
         this.energy_per_op = energy_per_op;
         this.ignition_temp = ignition_temp;
+        this.neutron_flux = neutron_flux;
     }
 
     public Chemical in_chem() {

@@ -1,0 +1,14 @@
+{
+    "type": "meknt:fusion",
+    "in": {
+        "amount": 1,
+        "chemical": "meknt:ni56"
+    },
+    "out": {
+        "amount": 1,
+        "id": "meknt:fe56"
+    },
+    "ignition_temp": 1.0e10,
+    "energy_per_op": 16000000,
+    "neutron_flux": 0
+}

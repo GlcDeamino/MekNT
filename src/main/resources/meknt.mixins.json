@@ -12,6 +12,9 @@
     "MixinUpgrade",
     "MixinUpgradeUtils"
   ],
+  "client": [
+    "MixinMekanismEMI"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

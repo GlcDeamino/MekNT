@@ -1,0 +1,14 @@
+{
+    "type": "meknt:fusion",
+    "in": {
+        "amount": 1,
+        "chemical": "meknt:ti44_he4_mix"
+    },
+    "out": {
+        "amount": 1,
+        "id": "meknt:cr48"
+    },
+    "ignition_temp": 8.2e9,
+    "energy_per_op": 22000000,
+    "neutron_flux": 0
+}

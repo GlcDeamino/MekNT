@@ -1,0 +1,14 @@
+{
+    "type": "meknt:fusion",
+    "in": {
+        "amount": 1,
+        "chemical": "meknt:ar36_he4_mix"
+    },
+    "out": {
+        "amount": 1,
+        "id": "meknt:ca40"
+    },
+    "ignition_temp": 5.8e9,
+    "energy_per_op": 18000000,
+    "neutron_flux": 0
+}

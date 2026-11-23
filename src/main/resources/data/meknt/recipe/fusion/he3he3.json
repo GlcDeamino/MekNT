@@ -1,0 +1,14 @@
+{
+    "type": "meknt:fusion",
+    "in": {
+        "amount": 1,
+        "chemical": "meknt:he3_he3_mix"
+    },
+    "out": {
+        "amount": 1,
+        "id": "meknt:mix_he4_2p"
+    },
+    "ignition_temp": 1.7e9,
+    "energy_per_op": 6000000,
+    "neutron_flux": 0
+}

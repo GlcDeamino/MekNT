@@ -1,0 +1,14 @@
+{
+    "type": "meknt:fusion",
+    "in": {
+        "amount": 1,
+        "chemical": "meknt:p_p_mix"
+    },
+    "out": {
+        "amount": 1,
+        "id": "mekanismgenerators:deuterium"
+    },
+    "ignition_temp": 1.5e9,
+    "energy_per_op": 1200000,
+    "neutron_flux": 0
+}

@@ -7,6 +7,7 @@ import mc.mod.meknt.tile.Compressor;
 import mc.mod.meknt.tile.GasElectrolyzer;
 import mc.mod.meknt.tile.RTGTile;
 import mc.mod.meknt.tile.icf.ICFCasing;
+import mc.mod.meknt.tile.mcf.MCFCasing;
 import mc.mod.meknt.tile.msr.MSRCasing;
 import mc.mod.meknt.tile.msr.MSRLogicAdapter;
 import mc.mod.meknt.tile.pwr.PWRCasing;
@@ -54,6 +55,10 @@ public class MekNTContainer {
     // ICF
     public static final ContainerTypeRegistryObject<MekanismTileContainer<ICFCasing>> ICF = REG
             .custom("icf", ICFCasing.class).build();
+
+    // MCF
+    public static final ContainerTypeRegistryObject<MekanismTileContainer<MCFCasing>> MCF = REG
+            .custom("mcf", MCFCasing.class).offset(10, 91).build();
     
     // 机器
     public static final ContainerTypeRegistryObject<MekanismTileContainer<ArcFurnace>> ARC_FURNACE = REG

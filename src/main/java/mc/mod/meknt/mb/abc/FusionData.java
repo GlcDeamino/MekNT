@@ -39,17 +39,13 @@ import mekanism.common.lib.multiblock.IValveHandler;
 import mekanism.common.lib.multiblock.MultiblockData;
 import mekanism.common.recipe.MekanismRecipeType;
 import mekanism.common.tile.prefab.TileEntityStructuralMultiblock;
-import mekanism.common.util.HeatUtils;
 import mekanism.common.util.MekanismUtils;
 import mekanism.common.util.NBTUtils;
-import mekanism.common.util.WorldUtils;
 import mekanism.generators.common.config.MekanismGeneratorsConfig;
-import mekanism.generators.common.tile.fusion.TileEntityFusionReactorPort;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
 
 
 public abstract class FusionData<Casing extends FusionCasing<?>, PortMode> extends MultiblockData implements IValveHandler  {
@@ -66,8 +62,8 @@ public abstract class FusionData<Casing extends FusionCasing<?>, PortMode> exten
     private static final double plasmaHeatCapacity = 0.1;
 
     @ContainerSync
-    private double formMaxPlasmaTemp  = 0;            // <=0 表示"尚未设置 / 不设上限"
-    private long   formFuelCapacity   = 0;            // 0 表示回退到 config 基础值
+    protected double formMaxPlasmaTemp  = 0;            // <=0 表示"尚未设置 / 不设上限"
+    protected long   formFuelCapacity   = 0;            // 0 表示回退到 config 基础值
 
     protected final List<AdvancedCapabilityOutputTarget<IChemicalHandler, PortMode>> chemicalOutputTargets = new ArrayList<>();
     private final Set<ITileHeatHandler> heatHandlers = new ObjectOpenHashSet<>();
@@ -105,10 +101,10 @@ public abstract class FusionData<Casing extends FusionCasing<?>, PortMode> exten
     private long maxSteam;
 
     @ContainerSync 
-    protected IChemicalTank inActivation;
+    public IChemicalTank inActivation;
 
     @ContainerSync 
-    protected IChemicalTank outActivation;
+    public IChemicalTank outActivation;
 
     public FusionData(FusionCasing<?> tile) {
         super(tile);
@@ -191,12 +187,6 @@ public abstract class FusionData<Casing extends FusionCasing<?>, PortMode> exten
     @Override
     public void onCreated(Level world) {
         super.onCreated(world);
-        for (ValveData data : valves) {
-            BlockEntity tile = WorldUtils.getTileEntity(world, data.location);
-            if (tile instanceof TileEntityFusionReactorPort port) {
-                heatHandlers.add(port);
-            }
-        }
         biomeAmbientTemp = calculateAverageAmbientTemperature(world);
     }
 
@@ -231,14 +221,14 @@ public abstract class FusionData<Casing extends FusionCasing<?>, PortMode> exten
         }
     }
 
-    public void tickingExec(Level world) {
+    protected void tickSubsys(Level world) {
 
     }
 
     @Override
     public boolean tick(Level world) {
         if (RECIPES.isEmpty()) refreshRecipes(world);
-        tickingExec(world);
+        tickSubsys(world);
         boolean needsPacket = super.tick(world);
         long fuelBurned = 0;
 
@@ -379,7 +369,7 @@ public abstract class FusionData<Casing extends FusionCasing<?>, PortMode> exten
         return maxSteam;
     }
 
-    @ComputerMethod(nameOverride = "isIgnited", methodDescription = "Checks if a reaction is occurring.")
+    @ComputerMethod
     public boolean isBurning() {
         return burning;
     }
@@ -396,10 +386,6 @@ public abstract class FusionData<Casing extends FusionCasing<?>, PortMode> exten
         return MekanismUtils.redstoneLevelFromContents(outTank.getStored(), outTank.getCapacity());
     }
 
-    // ===================================================================
-    //  理论/GUI 计算：能量/点火相关取参考配方（[改]），可维持温度上限取堆型（[堆型]）。
-    // ===================================================================
-
     public double getIgnitionTemp() {
         Fusion f = recipe();
         return f == null ? 0 : f.ignition_temp;
@@ -410,22 +396,11 @@ public abstract class FusionData<Casing extends FusionCasing<?>, PortMode> exten
         return f == null ? 0 : f.energy_per_op;
     }
 
-    @ComputerMethod(methodDescription = "true -> water cooled, false -> air cooled")
-    public double getMaxPlasmaTemperature(boolean active) {
-        Fusion f = recipe();
-        if (f == null) return 0;
-        double energyPerFuel = f.energy_per_op;
-        double k = active ? MekanismGeneratorsConfig.generators.fusionWaterHeatingRatio.get() : 0;
-        long burnRate = Math.max(this.burnRate, lastBurned);
-        // 热平衡趋近温度（配方+冷却决定的"会升到多高"）
-        double equilibrium = burnRate * energyPerFuel / k;
-        // [堆型] 实际可维持 = 热平衡温度 与 堆型物理上限 取较小者。
-        //        小堆上限低 -> 即使堆燃料/拉高燃率也维持不住；大堆上限高 -> 能吃到更高的平衡温度。
-        double ceiling = getFormMaxPlasmaTemp();
-        return ceiling > 0 ? Math.min(equilibrium, ceiling) : equilibrium;
+    public double getMaxPlasmaTemperature() {
+       return formMaxPlasmaTemp;
     }
 
-    @ComputerMethod(methodDescription = "true -> water cooled, false -> air cooled")
+    @ComputerMethod
     public double getMaxCasingTemperature(boolean active) {
         Fusion f = recipe();
         if (f == null) return 0;
@@ -435,15 +410,10 @@ public abstract class FusionData<Casing extends FusionCasing<?>, PortMode> exten
                / (k + MekanismGeneratorsConfig.generators.fusionCasingThermalConductivity.get());
     }
 
-    @ComputerMethod(methodDescription = "true -> water cooled, false -> air cooled")
+    @ComputerMethod
     public double getIgnitionTemperature(boolean active) {
         Fusion f = recipe();
         if (f == null) return 0;
         return f.ignition_temp;
-    }
-
-    public long getSteamPerTick(boolean current) {
-        double temperature = current ? getLastPlasmaTemp() : getMaxPlasmaTemperature(true);
-        return MathUtils.clampToLong(HeatUtils.getSteamEnergyEfficiency() * MekanismGeneratorsConfig.generators.fusionWaterHeatingRatio.get() * temperature / HeatUtils.getWaterThermalEnthalpy());
     }
 }

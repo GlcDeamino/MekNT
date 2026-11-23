@@ -9,5 +9,6 @@
         "id": "meknt:he"
     },
     "ignition_temp": 1e9,
-    "energy_per_op": 1000
+    "energy_per_op": 10000000,
+    "neutron_flux": 1
 }

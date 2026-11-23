@@ -16,8 +16,9 @@ public class util {
         return s.copy();
     }
 
+    @SuppressWarnings("null")
     public static Ingredient copy(Ingredient i) {
-        return new Ingredient(i.getCustomIngredient());
+        return Ingredient.of(i.getItems());
     }
 
     public static ItemStack copy(ItemStack s) {

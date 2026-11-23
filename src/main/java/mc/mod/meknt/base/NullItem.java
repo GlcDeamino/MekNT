@@ -1,16 +1,12 @@
 package mc.mod.meknt.base;
 
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.item.Item;
 
-public class NullItem extends BlockItem {
 
-    public NullItem(Block block, Properties prop) {
-        super(block, prop);
+public class NullItem extends Item {
+
+    public NullItem(Properties prop) {
+        super(prop);
     }
 
-    protected boolean canPlace() {
-        return false;
-    }
-    
 }
