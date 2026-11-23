@@ -68,6 +68,7 @@ public enum MekNTLang implements ILangEntry {
     COMBUSTION_CHAMBER("block", "combustion_chamber"),
     DESC_GAS_ELECTROLYZER("desc", "gas_electrolyzer"),
     GAS_ELECTROLYZER("block", "gas_electrolyzer"), 
+    CENTRIFUGE("block", "centrifuge"),
     DESC_IRRADIATION_ASSEMBLY("desc", "irradiation_assembly"), 
     FUSION_PORT_MODE_INPUT("fusion", "input"),
     FUSION_PORT_MODE_PRODUCT("fusion", "product"),

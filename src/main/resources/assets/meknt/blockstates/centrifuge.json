@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "meknt:block/centrifuge"
+    },
+    "facing=south": {
+      "model": "meknt:block/centrifuge",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "meknt:block/centrifuge",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "meknt:block/centrifuge",
+      "y": -90
+    }
+  }
+}

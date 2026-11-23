@@ -8,6 +8,7 @@ import mc.mod.meknt.base.Supply;
 import mc.mod.meknt.reg.MekNTContainer;
 import mc.mod.meknt.reg.MekNTTile;
 import mc.mod.meknt.tile.ArcFurnace;
+import mc.mod.meknt.tile.Centrifuge;
 import mc.mod.meknt.tile.CombustionChamber;
 import mc.mod.meknt.tile.Compressor;
 import mc.mod.meknt.tile.GasElectrolyzer;
@@ -304,6 +305,18 @@ public class NTBlockDef {
                         .withSideConfig(TransmissionType.CHEMICAL, TransmissionType.ITEM, TransmissionType.ENERGY)
                         .withCustomShape(NTShapeDef.BLOCK)
                         .withComputerSupport("gasElectrolyzer")
+                        .replace(new Attribute[] { Attributes.ACTIVE })
+                        .build();
+
+        public static final Machine<Centrifuge> CENTRIFUGE = MachineBuilder
+                        .createMachine(() -> MekNTTile.CENTRIFUGE, MekNTLang.CENTRIFUGE)
+                        .withGui(() -> MekNTContainer.CENTRIFUGE, MekNTLang.CENTRIFUGE)
+                        .withEnergyConfig(() -> MathUtils.multiplyClamped(2, ChemicalUtil.hydrogenEnergyDensity()), MekanismConfig.storage.electrolyticSeparator)
+                        .withSupportedUpgrades(new Upgrade[] { Upgrade.SPEED, Upgrade.ENERGY })
+                        .withSideConfig(TransmissionType.CHEMICAL, TransmissionType.ITEM, TransmissionType.ENERGY)
+                        .withCustomShape(NTShapeDef.CENTRIFUGE)
+                        .withComputerSupport("centrifuge")
+                        .with(new Attribute[] { NTBoundingDef.B121 })
                         .replace(new Attribute[] { Attributes.ACTIVE })
                         .build();
 

@@ -2,6 +2,7 @@ package mc.mod.meknt.reg;
 
 import mc.mod.meknt.MekNT;
 import mc.mod.meknt.tile.ArcFurnace;
+import mc.mod.meknt.tile.Centrifuge;
 import mc.mod.meknt.tile.CombustionChamber;
 import mc.mod.meknt.tile.Compressor;
 import mc.mod.meknt.tile.GasElectrolyzer;
@@ -209,6 +210,13 @@ public class MekNTTile {
 
       public static final TileEntityTypeRegistryObject<GasElectrolyzer> GAS_ELECTROLYZER = REG
                   .mekBuilder(MekNTBlock.GAS_ELECTROLYZER, GasElectrolyzer::new)
+                  .clientTicker(TileEntityMekanism::tickClient)
+                  .serverTicker(TileEntityMekanism::tickServer)
+                  .withSimple(Capabilities.CONFIG_CARD)
+                  .without(new BlockCapability[]{Capabilities.ITEM.block()}).build();
+
+      public static final TileEntityTypeRegistryObject<Centrifuge> CENTRIFUGE = REG
+                  .mekBuilder(MekNTBlock.CENTRIFUGE, Centrifuge::new)
                   .clientTicker(TileEntityMekanism::tickClient)
                   .serverTicker(TileEntityMekanism::tickServer)
                   .withSimple(Capabilities.CONFIG_CARD)

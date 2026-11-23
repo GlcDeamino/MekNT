@@ -8,11 +8,13 @@ import mc.mod.meknt.MekNT;
 import mc.mod.meknt.block.MCFBoundingBlock;
 import mc.mod.meknt.block.MCFCoreBlock;
 import mc.mod.meknt.block.NukeBlock;
+import mc.mod.meknt.consts.NTAttachDef;
 import mc.mod.meknt.consts.NTBlockDef;
 import mc.mod.meknt.consts.NTResDef;
 import mc.mod.meknt.consts.NTResBlockDef;
 import mc.mod.meknt.consts.NTResInfoDef;
 import mc.mod.meknt.tile.ArcFurnace;
+import mc.mod.meknt.tile.Centrifuge;
 import mc.mod.meknt.tile.CombustionChamber;
 import mc.mod.meknt.tile.Compressor;
 import mc.mod.meknt.tile.GasElectrolyzer;
@@ -38,7 +40,6 @@ import mc.mod.meknt.tile.rbmk.RBMKCasing;
 import mc.mod.meknt.tile.rbmk.RBMKLogicAdapter;
 import mc.mod.meknt.tile.rbmk.RBMKPort;
 import mekanism.common.attachments.component.AttachedEjector;
-import mekanism.common.attachments.component.AttachedSideConfig;
 import mekanism.common.attachments.containers.ContainerType;
 import mekanism.common.attachments.containers.chemical.ChemicalTanksBuilder;
 import mekanism.common.attachments.containers.item.ItemSlotsBuilder;
@@ -60,6 +61,7 @@ import mekanism.common.resource.ore.OreBlockType;
 import mekanism.common.resource.ore.OreType;
 import mekanism.common.tile.TileEntityChemicalTank.GasMode;
 import mekanism.common.tile.machine.TileEntityElectrolyticSeparator;
+import mekanism.common.tile.machine.TileEntityIsotopicCentrifuge;
 import mekanism.generators.common.content.blocktype.Generator;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -298,13 +300,43 @@ public final class MekNTBlock {
                                                         .component(MekanismDataComponents.EJECTOR,
                                                                         AttachedEjector.DEFAULT)
                                                         .component(MekanismDataComponents.SIDE_CONFIG,
-                                                                        AttachedSideConfig.SEPARATOR)))
+                                                                        NTAttachDef.GAS_ELECTROLYZER)))
                         .forItemHolder(holder -> holder
                                         .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder
                                                         .builder()
                                                         .addBasic(TileEntityElectrolyticSeparator.MAX_FLUID)
                                                         .addBasic(TileEntityElectrolyticSeparator.MAX_GAS)
                                                         .addBasic(TileEntityElectrolyticSeparator.MAX_GAS)
+                                                        .build())
+                                        .addAttachmentOnlyContainers(ContainerType.ITEM,
+                                                        () -> ItemSlotsBuilder.builder()
+                                                                        .addChemicalFillSlot(0)
+                                                                        .addChemicalDrainSlot(1)
+                                                                        .addChemicalDrainSlot(2)
+                                                                        .addEnergy()
+                                                                        .build()));
+
+        @SuppressWarnings("null")
+        public static final BlockRegistryObject<BlockTileModel<Centrifuge, Machine<Centrifuge>>, ItemBlockTooltip<BlockTileModel<Centrifuge, Machine<Centrifuge>>>> CENTRIFUGE = REG.MEK
+                        .register(
+                                        "centrifuge",
+                                        () -> new BlockTileModel<>(NTBlockDef.CENTRIFUGE,
+                                                        properties -> properties.mapColor(
+                                                                        BlockResourceInfo.STEEL.getMapColor())),
+                                        (block, properties) -> new ItemBlockTooltip<>(block, true, properties
+                                                        .component(MekanismDataComponents.DUMP_MODE, GasMode.IDLE)
+                                                        .component(MekanismDataComponents.SECONDARY_DUMP_MODE,
+                                                                        GasMode.IDLE)
+                                                        .component(MekanismDataComponents.EJECTOR,
+                                                                        AttachedEjector.DEFAULT)
+                                                        .component(MekanismDataComponents.SIDE_CONFIG,
+                                                                        NTAttachDef.CENTRIFUGE)))
+                        .forItemHolder(holder -> holder
+                                        .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder
+                                                        .builder()
+                                                        .addBasic(TileEntityIsotopicCentrifuge.MAX_GAS)
+                                                        .addBasic(TileEntityIsotopicCentrifuge.MAX_GAS)
+                                                        .addBasic(TileEntityIsotopicCentrifuge.MAX_GAS)
                                                         .build())
                                         .addAttachmentOnlyContainers(ContainerType.ITEM,
                                                         () -> ItemSlotsBuilder.builder()

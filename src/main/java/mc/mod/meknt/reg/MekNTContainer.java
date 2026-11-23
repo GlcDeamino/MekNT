@@ -2,6 +2,7 @@ package mc.mod.meknt.reg;
 
 import mc.mod.meknt.MekNT;
 import mc.mod.meknt.tile.ArcFurnace;
+import mc.mod.meknt.tile.Centrifuge;
 import mc.mod.meknt.tile.CombustionChamber;
 import mc.mod.meknt.tile.Compressor;
 import mc.mod.meknt.tile.GasElectrolyzer;
@@ -69,4 +70,6 @@ public class MekNTContainer {
             .custom("combustion_chamber", CombustionChamber.class).build();
     public static final ContainerTypeRegistryObject<MekanismTileContainer<GasElectrolyzer>> GAS_ELECTROLYZER = REG
             .custom("gas_electrolyzer", GasElectrolyzer.class).build();
+    public static final ContainerTypeRegistryObject<MekanismTileContainer<Centrifuge>> CENTRIFUGE = REG
+            .custom("centrifuge", Centrifuge.class).build();
 }

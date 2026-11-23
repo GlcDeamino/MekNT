@@ -33,7 +33,7 @@ public enum NTChemDef implements IChemicalConstant {
     LI7("li7", 0xfff0b0ff, 0, 300f, 0.534f),
 
     // 核素混合物（需分离）
-    MIX_HE4_2P("mix_he4_p", 0xff80c0c0, 0, 300f, 0.25f),
+    MIX_HE4_2P("mix_he4_2p", 0xff80c0c0, 0, 300f, 0.25f),
     MIX_T_P("mix_t_p", 0xffc080c0, 0, 300f, 0.30f),
     MIX_NE20_HE4("mix_ne20_he4", 0xffb0d0e0, 0, 300f, 0.60f),
     MIX_MG24_HE4("mix_mg24_he4", 0xffd0d0b0, 0, 300f, 1.20f),
