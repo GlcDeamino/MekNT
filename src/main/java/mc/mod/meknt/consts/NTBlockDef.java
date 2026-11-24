@@ -305,6 +305,7 @@ public class NTBlockDef {
                         .withSideConfig(TransmissionType.CHEMICAL, TransmissionType.ITEM, TransmissionType.ENERGY)
                         .withCustomShape(NTShapeDef.BLOCK)
                         .withComputerSupport("gasElectrolyzer")
+                        .withSound(MekanismSounds.ELECTROLYTIC_SEPARATOR)
                         .replace(new Attribute[] { Attributes.ACTIVE })
                         .build();
 
@@ -312,11 +313,12 @@ public class NTBlockDef {
                         .createMachine(() -> MekNTTile.CENTRIFUGE, MekNTLang.CENTRIFUGE)
                         .withGui(() -> MekNTContainer.CENTRIFUGE, MekNTLang.CENTRIFUGE)
                         .withEnergyConfig(() -> MathUtils.multiplyClamped(2, ChemicalUtil.hydrogenEnergyDensity()), MekanismConfig.storage.electrolyticSeparator)
-                        .withSupportedUpgrades(new Upgrade[] { Upgrade.SPEED, Upgrade.ENERGY })
+                        .withSupportedUpgrades(new Upgrade[] { Upgrade.SPEED, Upgrade.ENERGY, NTUpgradeDef.OVERLOAD })
                         .withSideConfig(TransmissionType.CHEMICAL, TransmissionType.ITEM, TransmissionType.ENERGY)
                         .withCustomShape(NTShapeDef.CENTRIFUGE)
                         .withComputerSupport("centrifuge")
                         .with(new Attribute[] { NTBoundingDef.B121 })
+                        .withSound(MekanismSounds.ISOTOPIC_CENTRIFUGE)
                         .replace(new Attribute[] { Attributes.ACTIVE })
                         .build();
 

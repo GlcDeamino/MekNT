@@ -1,0 +1,16 @@
+{
+    "type": "meknt:centrifugal",
+    "in": {
+        "amount": 10,
+        "chemical": "mekanism:lithium"
+    },
+    "left": {
+        "amount": 1,
+        "id": "meknt:li6"
+    },
+    "right": {
+        "amount": 9,
+        "id": "meknt:li7"
+    },
+    "overload": true
+}

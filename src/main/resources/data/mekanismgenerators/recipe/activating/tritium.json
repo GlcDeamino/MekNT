@@ -1,0 +1,11 @@
+{
+  "type": "mekanism:activating",
+  "input": {
+    "amount": 1,
+    "chemical": "meknt:li6"
+  },
+  "output": {
+    "amount": 1,
+    "id": "mekanismgenerators:tritium"
+  }
+}

@@ -5,6 +5,8 @@ import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.stack.EmiStack;
 import mc.mod.meknt.client.rv.base.MSRRecipe;
+import mc.mod.meknt.client.rv.emi.CentrifugalCategory;
+import mc.mod.meknt.client.rv.emi.CentrifugalEMIRecipe;
 import mc.mod.meknt.client.rv.emi.CombustionCategory;
 import mc.mod.meknt.client.rv.emi.CombustionEMIRecipe;
 import mc.mod.meknt.client.rv.emi.CompressCategory;
@@ -17,6 +19,7 @@ import mc.mod.meknt.client.rv.emi.MSREMIRecipe;
 import mc.mod.meknt.client.rv.emi.NucXformCategory;
 import mc.mod.meknt.client.rv.emi.NucXformEMIRecipe;
 import mc.mod.meknt.recipe.Compress;
+import mc.mod.meknt.recipe.Centrifugal;
 import mc.mod.meknt.recipe.Combustion;
 import mc.mod.meknt.recipe.Electrolysis;
 import mc.mod.meknt.recipe.Fusion;
@@ -27,11 +30,12 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 @EmiEntrypoint
 public class MekNTEMI implements EmiPlugin {
-    public static NucXformCategory NUC_XFORM_CAT = new NucXformCategory();
-    public static CompressCategory COMPRESS_CAT = new CompressCategory();
-    public static CombustionCategory COMBUSTION_CAT = new CombustionCategory();
-    public static ElectrolysisCategory ELECTROLYSIS_CAT = new ElectrolysisCategory();
-    public static FusionCategory FUSION_CAT = new FusionCategory();
+    public static final NucXformCategory NUC_XFORM_CAT = new NucXformCategory();
+    public static final CompressCategory COMPRESS_CAT = new CompressCategory();
+    public static final CombustionCategory COMBUSTION_CAT = new CombustionCategory();
+    public static final ElectrolysisCategory ELECTROLYSIS_CAT = new ElectrolysisCategory();
+    public static final FusionCategory FUSION_CAT = new FusionCategory();
+    public static final CentrifugalCategory CENTRIFUGAL_CAT = new CentrifugalCategory();
 
     @Override
     public void register(EmiRegistry reg) {
@@ -79,6 +83,13 @@ public class MekNTEMI implements EmiPlugin {
 
         for (var i : rmgr.getAllRecipesFor(Fusion.TYPE)) {
             reg.addRecipe(new FusionEMIRecipe(i.value(), FUSION_CAT));
+        }
+
+        reg.addCategory(CENTRIFUGAL_CAT);
+        reg.addWorkstation(CENTRIFUGAL_CAT, EmiStack.of(MekNTBlock.CENTRIFUGE.get()));
+
+        for (var i : rmgr.getAllRecipesFor(Centrifugal.TYPE)) {
+            reg.addRecipe(new CentrifugalEMIRecipe(i.value(), CENTRIFUGAL_CAT));
         }
     }
 }

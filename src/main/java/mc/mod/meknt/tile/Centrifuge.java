@@ -8,6 +8,7 @@ import javax.annotation.Nullable;
 import mc.mod.meknt.base.IChemTank;
 import mc.mod.meknt.base.OChemTank;
 import mc.mod.meknt.base.Supply;
+import mc.mod.meknt.consts.NTUpgradeDef;
 import mc.mod.meknt.recipe.Centrifugal;
 import mc.mod.meknt.reg.MekNTBlock;
 import mc.mod.meknt.reg.MekNTRecipe;
@@ -118,7 +119,7 @@ public class Centrifuge extends Processor<Centrifuge> implements IBoundingBlock 
     @Override
     public IChemicalTankHolder getInitialChemicalTanks(IContentsListener l) {
         ChemicalTankHelper b = ChemicalTankHelper.forSideWithConfig(this);
-        b.addTank(in = new IChemTank<>(Supply.const_long(2400L), l, MekNTRecipe.ELECTROLYSIS.type(), r -> r.in()));
+        b.addTank(in = new IChemTank<>(Supply.const_long(2400L), l, MekNTRecipe.CENTRIFUGAL.type(), r -> r.in()));
         b.addTank(left = new OChemTank(Supply.const_long(2400L), l));
         b.addTank(right = new OChemTank(Supply.const_long(2400L), l));
         return b.build();
@@ -163,6 +164,8 @@ public class Centrifuge extends Processor<Centrifuge> implements IBoundingBlock 
             return false;
         if (getEnergyContainer().getEnergy() < ENERGY)
             return false;
+        if (r.overload && upgradeComponent.getUpgrades(NTUpgradeDef.OVERLOAD) < 1) 
+            return false;
 
         if (r.in_amount() > in.getStored())
             return false;
@@ -181,7 +184,7 @@ public class Centrifuge extends Processor<Centrifuge> implements IBoundingBlock 
         in.extract(recipe.in_amount(), Action.EXECUTE, AutomationType.INTERNAL);
         left.insert(recipe.left(), Action.EXECUTE, AutomationType.INTERNAL);
         right.insert(recipe.right(), Action.EXECUTE, AutomationType.INTERNAL);
-        getEnergyContainer().extract(ENERGY, Action.EXECUTE, AutomationType.INTERNAL);
+        getEnergyContainer().extract(recipe.overload ? ENERGY * 4 : ENERGY, Action.EXECUTE, AutomationType.INTERNAL);
         return true;
     }
 
@@ -204,20 +207,6 @@ public class Centrifuge extends Processor<Centrifuge> implements IBoundingBlock 
         clientEnergyUsed = totalEnergyThisTick;
         setActive(func);
 
-        // 【重要】Mek原版是ejectorComponent自动推送，推荐直接用ejector，而不是自己写ChemicalUtil.emit
-        // 如果你想保留自己emit，这里给你修正方向版本：
-        /*
-        if (!left.isEmpty()) {
-            push_l = List.of(Capabilities.CHEMICAL.createCache((ServerLevel) level,
-                    worldPosition.relative(getLeftSide()), getLeftSide().getOpposite()));
-        }
-        ChemicalUtil.emit(push_l, left);
-        if (!right.isEmpty()) {
-            push_r = List.of(Capabilities.CHEMICAL.createCache((ServerLevel) level,
-                    worldPosition.relative(getRightSide()), getRightSide().getOpposite()));
-        }
-        ChemicalUtil.emit(push_r, right);
-        */
         return super.onUpdateServer();
     }
 

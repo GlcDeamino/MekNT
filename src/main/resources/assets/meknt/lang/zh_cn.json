@@ -93,7 +93,7 @@
   "desc.meknt.nuke": "一种极度危险，可以瞬间释放巨大能量从而造成大规模破坏的方块，然而这种不可控的释放有概率使部分物质发生核嬗变。",
   "desc.meknt.arc_furnace": "一种利用电极电弧产生的高温熔炼矿石和金属的电炉。具有能量集中，灵活性大等优势。",
   "desc.meknt.compressor": "一台能将物质压缩的机器。",
-  "desc.meknt.overload": "提升机器的发热并导致一些意想不到的效果…",
+  "desc.meknt.overload": "提升机器的发热，可能导致部分设备发生未定义行为。",
   "desc.meknt.combustion_chamber": "可以替代执行一些燃烧反应的机器，同时，它可以利用燃烧反应产出少量能量。",
   "desc.meknt.gas_electrolyzer": "同样可以使用电将物质分离成两种新物质的机器，但它可以直接处理化学品。",
   "desc.meknt.irradiation_assembly": "利用裂变反应释放的中子制造同位素的反应堆组件。",
@@ -112,6 +112,7 @@
   "emi.category.meknt.combustion": "燃烧室",
   "emi.category.meknt.electrolysis": "气相电解器",
   "emi.category.meknt.fusion": "热核聚变",
+  "emi.category.meknt.centrifugal": "离心",
   "entity.meknt.nuke": "核弹",
   "fluid.meknt.he_l": "液氦",
   "item.meknt.crystal_th": "钍晶体",
@@ -190,5 +191,6 @@
   "tag.item.c.shards.ag": "银碎片",
   "tag.item.c.storage_blocks.ag": "银块",
   "tag.item.c.storage_blocks.raw_ag": "粗银块",
-  "tag.item.meknt.blocks.carbon_nd": "非钻石碳块"
+  "tag.item.meknt.blocks.carbon_nd": "非钻石碳块",
+  "misc.meknt.overload": "需要过载：%1$s"
 }
