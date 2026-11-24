@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "mekanism:isotopic_centrifuge" }
+  ],
+  "result": {
+    "id": "meknt:centrifuge",
+    "count": 1
+  }
+}

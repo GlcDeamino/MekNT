@@ -37,7 +37,7 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 
 public class MCFVali implements IStructureValidator<MCFData> {
     private final VoxelCuboid minBounds = new VoxelCuboid(15, 5, 15);
-    private final VoxelCuboid maxBounds = new VoxelCuboid(41, 21, 41);
+    private final VoxelCuboid maxBounds = new VoxelCuboid(65, 21, 65);
 
     protected VoxelCuboid cuboid;
     protected Structure structure;
