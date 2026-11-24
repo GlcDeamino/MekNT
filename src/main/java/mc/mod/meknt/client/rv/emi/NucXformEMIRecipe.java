@@ -23,13 +23,15 @@ public final class NucXformEMIRecipe implements EmiRecipe {
     private final EmiRecipeCategory category;
     private final List<EmiIngredient> inputs;
     private final EmiStack outputs;
+    private final ResourceLocation id;
 
-    public NucXformEMIRecipe(NucXform recipe, EmiRecipeCategory category) {
+    public NucXformEMIRecipe(NucXform recipe, EmiRecipeCategory category, ResourceLocation id) {
         this.recipe   = recipe;
         this.category = category;
 
         this.inputs = List.of(EmiIngredient.of(recipe.in()));
         this.outputs = EmiStack.of(recipe.out());
+        this.id = id;
     }
 
     @Override
@@ -39,7 +41,7 @@ public final class NucXformEMIRecipe implements EmiRecipe {
 
     @Override
     public @Nullable ResourceLocation getId() {
-        return MekNT.res("nuc_xform");
+        return this.id;
     }
 
     @Override

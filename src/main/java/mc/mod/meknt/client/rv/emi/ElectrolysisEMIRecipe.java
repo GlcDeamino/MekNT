@@ -10,11 +10,12 @@ import mekanism.client.gui.element.gauge.GuiChemicalGauge;
 import mekanism.client.gui.element.progress.ProgressType;
 import mekanism.client.recipe_viewer.emi.recipe.MekanismEmiRecipe;
 import mekanism.common.tile.component.config.DataType;
+import net.minecraft.resources.ResourceLocation;
 
 public class ElectrolysisEMIRecipe extends MekanismEmiRecipe<Electrolysis> {
 
-    public ElectrolysisEMIRecipe(Electrolysis recipe, ElectrolysisCategory category) {
-        super(category, MekNT.res("electrolysis"), recipe, -3, -12, 170, 64);
+    public ElectrolysisEMIRecipe(Electrolysis recipe, ElectrolysisCategory category, ResourceLocation id) {
+        super(category, id, recipe, -3, -12, 170, 64);
         addInputDefinition(recipe.in());
         addChemicalOutputDefinition(List.of(recipe.left()));
         addChemicalOutputDefinition(List.of(recipe.right()));

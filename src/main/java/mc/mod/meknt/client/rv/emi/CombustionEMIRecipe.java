@@ -10,11 +10,12 @@ import mekanism.client.gui.element.gauge.GuiChemicalGauge;
 import mekanism.client.gui.element.progress.ProgressType;
 import mekanism.client.recipe_viewer.emi.recipe.MekanismEmiRecipe;
 import mekanism.common.tile.component.config.DataType;
+import net.minecraft.resources.ResourceLocation;
 
 public class CombustionEMIRecipe extends MekanismEmiRecipe<Combustion> {
 
-    public CombustionEMIRecipe(Combustion recipe, CombustionCategory category) {
-        super(category, MekNT.res("combustion"), recipe, -3, -12, 170, 64);
+    public CombustionEMIRecipe(Combustion recipe, CombustionCategory category, ResourceLocation id) {
+        super(category, id, recipe, -3, -12, 170, 64);
         addInputDefinition(recipe.fuel());
         addInputDefinition(recipe.oxidizer());
         addChemicalOutputDefinition(List.of(recipe.out()));

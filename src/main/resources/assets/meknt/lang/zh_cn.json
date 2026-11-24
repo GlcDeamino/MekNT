@@ -93,7 +93,7 @@
   "desc.meknt.nuke": "一种极度危险，可以瞬间释放巨大能量从而造成大规模破坏的方块，然而这种不可控的释放有概率使部分物质发生核嬗变。",
   "desc.meknt.arc_furnace": "一种利用电极电弧产生的高温熔炼矿石和金属的电炉。具有能量集中，灵活性大等优势。",
   "desc.meknt.compressor": "一台能将物质压缩的机器。",
-  "desc.meknt.overload": "提升机器的发热，可能导致部分设备发生未定义行为。",
+  "desc.meknt.overload": "过载会提升机器的发热，安装过多可能导致未定义行为。",
   "desc.meknt.combustion_chamber": "可以替代执行一些燃烧反应的机器，同时，它可以利用燃烧反应产出少量能量。",
   "desc.meknt.gas_electrolyzer": "同样可以使用电将物质分离成两种新物质的机器，但它可以直接处理化学品。",
   "desc.meknt.irradiation_assembly": "利用裂变反应释放的中子制造同位素的反应堆组件。",

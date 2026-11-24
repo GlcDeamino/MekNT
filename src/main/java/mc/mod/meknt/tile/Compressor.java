@@ -26,6 +26,7 @@ import mekanism.api.recipes.vanilla_input.SingleChemicalRecipeInput;
 import mekanism.common.capabilities.Capabilities;
 import mekanism.common.capabilities.holder.chemical.ChemicalTankHelper;
 import mekanism.common.capabilities.holder.chemical.IChemicalTankHolder;
+import mekanism.common.config.MekanismConfig;
 import mekanism.common.util.ChemicalUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -37,7 +38,7 @@ public class Compressor extends Processor<Compressor> {
 
     public BasicChemicalTank in;
     public BasicChemicalTank out;
-    public static final LongSupplier energyUsage = Supply.const_long(32000l);
+    public static final LongSupplier energyUsage = MekanismConfig.usage.chemicalInfuser;
     private List<BlockCapabilityCache<IChemicalHandler, Direction>> push = Collections.emptyList();
 
     private static final List<CachedRecipe.OperationTracker.RecipeError> TRACKED_ERROR_TYPES = List.of(RecipeError.NOT_ENOUGH_ENERGY, RecipeError.NOT_ENOUGH_ENERGY_REDUCED_RATE, RecipeError.NOT_ENOUGH_INPUT, RecipeError.INPUT_DOESNT_PRODUCE_OUTPUT);

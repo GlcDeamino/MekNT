@@ -11,11 +11,12 @@ import mekanism.client.gui.element.gauge.GuiChemicalGauge;
 import mekanism.client.gui.element.progress.ProgressType;
 import mekanism.client.recipe_viewer.emi.recipe.MekanismEmiRecipe;
 import mekanism.common.tile.component.config.DataType;
+import net.minecraft.resources.ResourceLocation;
 
 public class CentrifugalEMIRecipe extends MekanismEmiRecipe<Centrifugal> {
 
-    public CentrifugalEMIRecipe(Centrifugal recipe, CentrifugalCategory category) {
-        super(category, MekNT.res("centrifugal"), recipe, -3, -12, 170, 72);
+    public CentrifugalEMIRecipe(Centrifugal recipe, CentrifugalCategory category, ResourceLocation id) {
+        super(category, id, recipe, -3, -12, 170, 72);
         addInputDefinition(recipe.in());
         addChemicalOutputDefinition(List.of(recipe.left()));
         addChemicalOutputDefinition(List.of(recipe.right()));

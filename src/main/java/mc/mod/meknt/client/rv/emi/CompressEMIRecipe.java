@@ -10,11 +10,12 @@ import mekanism.client.gui.element.gauge.GuiChemicalGauge;
 import mekanism.client.gui.element.progress.ProgressType;
 import mekanism.client.recipe_viewer.emi.recipe.MekanismEmiRecipe;
 import mekanism.common.tile.component.config.DataType;
+import net.minecraft.resources.ResourceLocation;
 
 public class CompressEMIRecipe extends MekanismEmiRecipe<Compress> {
 
-    public CompressEMIRecipe(Compress recipe, CompressCategory category) {
-        super(category, MekNT.res("compress"), recipe, -3, -12, 170, 64);
+    public CompressEMIRecipe(Compress recipe, CompressCategory category, ResourceLocation id) {
+        super(category, id, recipe, -3, -12, 170, 64);
         addInputDefinition(recipe.in());
         addChemicalOutputDefinition(List.of(recipe.out()));
     }

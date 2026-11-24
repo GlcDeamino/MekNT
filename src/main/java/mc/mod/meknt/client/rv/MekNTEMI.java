@@ -53,28 +53,28 @@ public class MekNTEMI implements EmiPlugin {
         reg.addWorkstation(NUC_XFORM_CAT, EmiStack.of(MekNTBlock.NUKE.get()));
 
         for (var i : rmgr.getAllRecipesFor(NucXform.TYPE)) {
-            reg.addRecipe(new NucXformEMIRecipe(i.value(), NUC_XFORM_CAT));
+            reg.addRecipe(new NucXformEMIRecipe(i.value(), NUC_XFORM_CAT, i.id()));
         }
 
         reg.addCategory(COMPRESS_CAT);
         reg.addWorkstation(COMPRESS_CAT, EmiStack.of(MekNTBlock.COMPRESSOR.get()));
 
         for (var i : rmgr.getAllRecipesFor(Compress.TYPE)) {
-            reg.addRecipe(new CompressEMIRecipe(i.value(), COMPRESS_CAT));
+            reg.addRecipe(new CompressEMIRecipe(i.value(), COMPRESS_CAT, i.id()));
         }
 
         reg.addCategory(COMBUSTION_CAT);
         reg.addWorkstation(COMBUSTION_CAT, EmiStack.of(MekNTBlock.COMBUSTION_CHAMBER.get()));
 
         for (var i : rmgr.getAllRecipesFor(Combustion.TYPE)) {
-            reg.addRecipe(new CombustionEMIRecipe(i.value(), COMBUSTION_CAT));
+            reg.addRecipe(new CombustionEMIRecipe(i.value(), COMBUSTION_CAT, i.id()));
         }
 
         reg.addCategory(ELECTROLYSIS_CAT);
         reg.addWorkstation(ELECTROLYSIS_CAT, EmiStack.of(MekNTBlock.GAS_ELECTROLYZER.get()));
 
         for (var i : rmgr.getAllRecipesFor(Electrolysis.TYPE)) {
-            reg.addRecipe(new ElectrolysisEMIRecipe(i.value(), ELECTROLYSIS_CAT));
+            reg.addRecipe(new ElectrolysisEMIRecipe(i.value(), ELECTROLYSIS_CAT, i.id()));
         }
 
         reg.addCategory(FUSION_CAT);
@@ -82,14 +82,14 @@ public class MekNTEMI implements EmiPlugin {
         reg.addWorkstation(FUSION_CAT, EmiStack.of(MekNTBlock.MCF_CORE.get()));
 
         for (var i : rmgr.getAllRecipesFor(Fusion.TYPE)) {
-            reg.addRecipe(new FusionEMIRecipe(i.value(), FUSION_CAT));
+            reg.addRecipe(new FusionEMIRecipe(i.value(), FUSION_CAT, i.id()));
         }
 
         reg.addCategory(CENTRIFUGAL_CAT);
         reg.addWorkstation(CENTRIFUGAL_CAT, EmiStack.of(MekNTBlock.CENTRIFUGE.get()));
 
         for (var i : rmgr.getAllRecipesFor(Centrifugal.TYPE)) {
-            reg.addRecipe(new CentrifugalEMIRecipe(i.value(), CENTRIFUGAL_CAT));
+            reg.addRecipe(new CentrifugalEMIRecipe(i.value(), CENTRIFUGAL_CAT, i.id()));
         }
     }
 }

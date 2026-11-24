@@ -13,11 +13,12 @@ import mekanism.client.recipe_viewer.emi.recipe.MekanismEmiRecipe;
 import mekanism.common.tile.component.config.DataType;
 import mekanism.common.util.MekanismUtils;
 import mekanism.common.util.UnitDisplayUtils.TemperatureUnit;
+import net.minecraft.resources.ResourceLocation;
 
 public class FusionEMIRecipe extends MekanismEmiRecipe<Fusion> {
 
-    public FusionEMIRecipe(Fusion recipe, FusionCategory category) {
-        super(category, MekNT.res("fusion"), recipe, -3, -12, 170, 80);
+    public FusionEMIRecipe(Fusion recipe, FusionCategory category, ResourceLocation id) {
+        super(category, id, recipe, -3, -12, 170, 80);
         addInputDefinition(recipe.in());
         addChemicalOutputDefinition(List.of(recipe.out()));
     }
