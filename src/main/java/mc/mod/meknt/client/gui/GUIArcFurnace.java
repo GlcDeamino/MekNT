@@ -2,15 +2,14 @@ package mc.mod.meknt.client.gui;
 
 import mekanism.client.gui.GuiMekanismTile;
 import mekanism.common.inventory.container.tile.MekanismTileContainer;
-import mekanism.common.inventory.warning.IWarningTracker;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import org.jetbrains.annotations.NotNull;
-
+import mc.mod.meknt.client.gui.abc.GUISlotProgress;
 import mc.mod.meknt.tile.ArcFurnace;
 
 public class GUIArcFurnace extends GuiMekanismTile<ArcFurnace, MekanismTileContainer<ArcFurnace>> {
+
+    private GUISlotProgress[] progresses = new GUISlotProgress[27];
 
     public GUIArcFurnace(MekanismTileContainer<ArcFurnace> container, Inventory inv, Component title) {
         super(container, inv, title);
@@ -25,18 +24,17 @@ public class GUIArcFurnace extends GuiMekanismTile<ArcFurnace, MekanismTileConta
     @Override
     protected void addGuiElements() {
         super.addGuiElements();
-    }
-
-    @Override
-    protected void drawForegroundText(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY) {
+        for (int x = 0; x < 9; ++x)
+        for (int y = 0; y < 3; ++y) {
+            addRenderableWidget(progresses[x + 9 * y] = new GUISlotProgress(this, x * 18 + 8, y * 18 + 17, ArcFurnace.PROGRESS_MAX));
+        }
     }
 
     @Override
     public void containerTick() {
         super.containerTick();
-    }
-
-    @Override
-    protected void addWarningTab(IWarningTracker warningTracker) {
+        for (int i = 0; i < 27; ++i) {
+            progresses[i].setProgress(tile.progresses[i]);
+        }
     }
 }

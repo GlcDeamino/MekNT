@@ -42,8 +42,6 @@ import mc.mod.meknt.tile.rbmk.RBMKPort;
 import mekanism.api.Upgrade;
 import mekanism.api.math.MathUtils;
 import mekanism.common.block.attribute.Attribute;
-import mekanism.common.block.attribute.AttributeHasBounding.HandleBoundingBlock;
-import mekanism.common.block.attribute.AttributeHasBounding.TriBooleanFunction;
 import mekanism.common.block.attribute.AttributeStateFacing;
 import mekanism.common.block.attribute.AttributeStateFacing.FacePlacementType;
 import mekanism.common.block.attribute.Attributes;
@@ -59,9 +57,6 @@ import mekanism.common.util.ChemicalUtil;
 import mekanism.generators.common.content.blocktype.Generator;
 import mekanism.generators.common.content.blocktype.Generator.GeneratorBuilder;
 import mekanism.generators.common.registries.GeneratorsSounds;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /**
@@ -266,13 +261,7 @@ public class NTBlockDef {
                         .withEnergyConfig(Supply.const_long(640000l))
                         .withSupportedUpgrades(new Upgrade[] { Upgrade.SPEED, Upgrade.ENERGY })
                         .withCustomShape(NTShapeDef.ARC_FURNACE)
-                        .withBounding(new HandleBoundingBlock() {
-                                @Override
-                                public <DATA> boolean handle(Level level, BlockPos pos, BlockState state, DATA data,
-                                                TriBooleanFunction<Level, BlockPos, DATA> predicate) {
-                                        return true;
-                                }
-                        })
+                        .with(new Attribute[] {NTBoundingDef.B323} )
                         .withComputerSupport("arcFurnace")
                         .replace(new Attribute[] { Attributes.ACTIVE })
                         .build();

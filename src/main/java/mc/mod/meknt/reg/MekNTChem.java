@@ -29,7 +29,9 @@ public class MekNTChem {
     public static final DeferredChemical<Chemical> SC_CO2 = REG.register(NTChemDef.SC_CO2);
     public static final DeferredChemical<Chemical> SH_SC_CO2 = REG.register(NTChemDef.SH_SC_CO2);
     public static final DeferredChemical<Chemical> HE = REG.register(NTChemDef.HE);
-    public static final DeferredChemical<Chemical> E_DEGENERATE = REG.register(NTChemDef.E_DEGENERATE);
+
+    public static final DeferredChemical<Chemical> ENRICHED_UF6 = REG.register(NTChemDef.ENRICHED_UF6);
+    public static final DeferredChemical<Chemical> DEPLETED_UF6 = REG.register(NTChemDef.DEPLETED_UF6);
 
     // 聚变核素
     public static final DeferredChemical<Chemical> HE3 = REG.register(NTChemDef.HE3);
@@ -73,6 +75,10 @@ public class MekNTChem {
     public static final DeferredChemical<Chemical> HE3_HE3_MIX = REG.register(NTChemDef.HE3_HE3_MIX);
 
     public static final DeferredChemical<Chemical> D_LI7_MIX = REG.register(NTChemDef.D_LI7_MIX);
+
+    // 简并物质
+    public static final DeferredChemical<Chemical> E_DEGENERATE = REG.register(NTChemDef.E_DEGENERATE);
+    public static final DeferredChemical<Chemical> N_DEGENERATE = REG.register(NTChemDef.N_DEGENERATE);
 
     static {
         for (NTResDef res : NTResDef.values()) {

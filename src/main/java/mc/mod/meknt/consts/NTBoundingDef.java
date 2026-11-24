@@ -15,4 +15,21 @@ public class NTBoundingDef {
                                         return predicate.accept(level, pos.above(), data);
                                 }
                         });
+
+    public static final AttributeHasBounding B323 = new AttributeHasBounding(new HandleBoundingBlock() {
+                                @Override
+                                public <DATA> boolean handle(Level level, BlockPos pos, BlockState state, DATA data,
+                                                TriBooleanFunction<Level, BlockPos, DATA> predicate) {
+                                        boolean accept = false;
+                                        for (int dx = -1; dx <= 1; ++dx){
+                                            for (int dy = 0; dy <= 1; ++dy) {
+                                                for (int dz = -1; dz <= 1; ++dz) {
+                                                        if (dx == 0 && dy == 0 && dz == 0) continue;
+                                                        accept |= predicate.accept(level, pos.offset(dx, dy, dz), data);
+                                                }
+                                            }
+                                        }
+                                        return accept;
+                                }
+                        });
 }

@@ -13,18 +13,16 @@ public class NTShapeDef {
     public static final VoxelShape[] PULSE_LASER = new VoxelShape[6];
     public static final VoxelShape[] MCF_CONNECTOR = new VoxelShape[4];
     public static final VoxelShape[] BLOCK = new VoxelShape[] { box(0, 0, 0, 16, 16, 16) };
-    public static final VoxelShape[] ARC_FURNACE = new VoxelShape[] { box(0, 0, 0, 16, 16, 16) };
+    public static final VoxelShape[] ARC_FURNACE = new VoxelShape[4];
     public static final VoxelShape[] MCF_CORE = new VoxelShape[4];
     public static final VoxelShape[] CENTRIFUGE = new VoxelShape[4];
 
     static {
         VoxelShapeUtils.setShape(VoxelShapeUtils.combine(
-                box(4, 0, 4, 12, 16, 12)
-            ), PULSE_LASER, true, true);
+                box(4, 0, 4, 12, 16, 12)), PULSE_LASER, true, true);
 
         VoxelShapeUtils.setShape(VoxelShapeUtils.combine(
-                box(1, 1, 0, 15, 15, 16)
-            ), MCF_CONNECTOR, false, true);
+                box(1, 1, 0, 15, 15, 16)), MCF_CONNECTOR, false, true);
 
         VoxelShapeUtils.setShape(VoxelShapeUtils.combine(
                 box(-16, 0, -16, 32, 10, 32),
@@ -73,8 +71,7 @@ public class NTShapeDef {
                 box(-2, 10, -2, 18, 12, 18),
                 box(-2, 36, -2, 18, 38, 18),
                 box(17, 10, -15, 31, 20, -13),
-                box(18, 11, -15.06, 30, 19, -15.06)
-            ), MCF_CORE, false, true);
+                box(18, 11, -15.06, 30, 19, -15.06)), MCF_CORE, false, true);
 
         VoxelShapeUtils.setShape(VoxelShapeUtils.combine(
                 box(0, 0, 0, 16, 2, 4),
@@ -116,7 +113,67 @@ public class NTShapeDef {
                 box(6, 18, 7, 7, 25, 8),
                 box(6, 17, 7, 9, 18, 8),
                 box(8, 15, 7, 9, 17, 8),
-                box(4, 16, 4, 12, 27, 12)
-        ), CENTRIFUGE, false, true);
+                box(4, 16, 4, 12, 27, 12)), CENTRIFUGE, false, true);
+
+        VoxelShapeUtils.setShape(VoxelShapeUtils.combine(box(16, 17, -9, 30, 27, -7),
+                box(1, 17, -9, 15, 27, -7),
+                box(-14, 17, -9, 0, 27, -7),
+                box(17, 19, -7, 29, 25, -6),
+                box(2, 19, -7, 14, 25, -6),
+                box(-13, 19, -7, -1, 25, -6),
+                box(4, 21, -7, 12, 23, -5),
+                box(15, 21, -7, 18, 23, -5),
+                box(-2, 21, -7, 1, 23, -5),
+                box(3, 11.34985, -16, 13, 12.34985, -11),
+                box(4, 10.34985, -15, 12, 11.34985, -11),
+                box(5, 10, -13.25, 11, 12, -9),
+                box(-8, 3, -9, 24, 14, 3),
+                box(0, 14, -5.01, 16, 24, -0.01),
+                box(0, 16, 7, 16, 22, 19),
+                box(0, 27, 8, 16, 32, 20),
+                box(-8, 9, 4, 24, 14, 19),
+                box(-8, 14, 4, 24, 19, 19),
+                box(-8, 3, 3, 24, 8, 18),
+                box(-8, 3, 18, 24, 8, 20),
+                box(-8, 3, 18, 24, 8, 18),
+                box(-16, 3, 19.9, -6, 32, 31.9),
+                box(2, 3, 19.9, 14, 32, 31.9),
+                box(-6, 3, 19.9, 2, 32, 31.9),
+                box(14, 3, 19.9, 22, 32, 31.9),
+                box(22, 3, 19.9, 32, 32, 31.9),
+                box(-9, 5, -6, -8, 10, 0),
+                box(-13, 5, -8, -8, 10, -6),
+                box(-13, 5, 0, -8, 10, 2),
+                box(24, 5, -6, 25, 10, 0),
+                box(24, 5, 0, 29, 10, 2),
+                box(24, 5, -8, 29, 10, -6),
+                box(23, 5, 5, 31, 11, 11),
+                box(-15, 5, 5, -7, 11, 11),
+                box(-14, 2, -7, -10, 11, 1),
+                box(-14, 2, 22, -10, 30, 30),
+                box(26, 2, 22, 30, 30, 30),
+                box(26, 2, -7, 30, 11, 1),
+                box(-15, 0, -8, -8, 2, 2),
+                box(-15, 0, 21, -8, 2, 31),
+                box(24, 0, 21, 31, 2, 31),
+                box(24, 0, -8, 31, 2, 2),
+                box(-9, 4, 4, -8, 12, 12),
+                box(-16, 4, 4, -15, 12, 12),
+                box(24, 4, 4, 25, 12, 12),
+                box(31, 4, 4, 32, 12, 12),
+                box(4, 20, 32, 12, 28, 32),
+                box(20, 20, 32, 28, 28, 32),
+                box(-12, 20, 32, -4, 28, 32),
+                box(17, 16.5, -9.005, 18, 17.5, -8.005),
+                box(2, 16.5, -9.005, 3, 17.5, -8.005),
+                box(-13, 16.5, -9.005, -12, 17.5, -8.005),
+                box(-16, 4, 4, -16, 12, 12),
+                box(32, 4, 4, 32, 12, 12),
+                box(4, 20, 32, 12, 28, 32),
+                box(20, 20, 32, 28, 28, 32),
+                box(-12, 20, 32, -4, 28, 32),
+                box(4, 19, 15, 6, 27, 17),
+                box(7, 19, 9, 9, 27, 11),
+                box(10, 19, 15, 12, 27, 17)), ARC_FURNACE, false, true);
     }
 }

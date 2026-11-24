@@ -8,6 +8,7 @@ import mekanism.common.capabilities.holder.chemical.ChemicalTankHelper;
 import mekanism.common.capabilities.holder.chemical.IChemicalTankHolder;
 import mekanism.common.capabilities.holder.slot.IInventorySlotHolder;
 import mekanism.common.capabilities.holder.slot.InventorySlotHelper;
+import mekanism.common.inventory.container.sync.dynamic.ContainerSync;
 import mekanism.common.inventory.slot.InputInventorySlot;
 import mekanism.common.inventory.slot.OutputInventorySlot;
 import mekanism.common.tile.base.TileEntityMekanism;
@@ -20,12 +21,23 @@ public class ArcFurnace extends TileEntityMekanism implements IBoundingBlock, IH
 
     private boolean clientRendering = false;
 
-    InputInventorySlot[] ins;
-    OutputInventorySlot[] outs;
-    EChemTank extra;
+    @ContainerSync 
+    public InputInventorySlot[] ins;
+    @ContainerSync 
+    public OutputInventorySlot[] outs;
+    @ContainerSync 
+    public int[] progresses;
+    @ContainerSync 
+    public EChemTank extra;
+    
+    public static final int PROGRESS_MAX = 100;
 
     public ArcFurnace(BlockPos pos, BlockState state) {
         super(MekNTBlock.ARC_FURNACE, pos, state);
+        progresses = new int[27];
+        for (int i = 0; i < progresses.length; ++i) {
+            progresses[i] = 0;
+        }
     }
 
     @Override 
@@ -59,5 +71,11 @@ public class ArcFurnace extends TileEntityMekanism implements IBoundingBlock, IH
     @Override
     public void toggleClientRendering() {
         this.clientRendering = !clientRendering;
+    }
+
+    @Override 
+    public boolean onUpdateServer() {
+        if (progresses == null) progresses = new int[27];
+        return super.onUpdateServer();
     }
 }

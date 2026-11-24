@@ -49,6 +49,8 @@
   "chemical.meknt.co2": "二氧化碳",
   "chemical.meknt.sc_co2": "超临界二氧化碳",
   "chemical.meknt.sh_sc_co2": "过热超临界二氧化碳",
+  "chemical.meknt.enriched_uf6": "富集六氟化铀",
+  "chemical.meknt.depleted_uf6": "贫化六氟化铀",
   "chemical.meknt.he": "氦",
   "chemical.meknt.he3": "氦-3",
   "chemical.meknt.ne20": "氖-20",
