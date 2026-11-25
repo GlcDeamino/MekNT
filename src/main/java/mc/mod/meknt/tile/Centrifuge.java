@@ -46,6 +46,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 
+// TODO: 该方块接管 IsotopicCentrifuge 后，MekMM 的离心工厂会同时受影响，具体处理方法需要协商
 public class Centrifuge extends Processor<Centrifuge> implements IBoundingBlock {
     public BasicChemicalTank in;
     public BasicChemicalTank left;

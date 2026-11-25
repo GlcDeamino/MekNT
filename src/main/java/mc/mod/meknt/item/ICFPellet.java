@@ -22,6 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
+// TODO: 移除 ICF 明显无法达到温度的配方的对应靶丸
 public class ICFPellet extends Item implements ICustomCreativeTabContents {
 
     public ICFPellet(Properties prop) {

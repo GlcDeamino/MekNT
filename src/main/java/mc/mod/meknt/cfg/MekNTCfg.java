@@ -12,6 +12,7 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.IConfigSpec;
 import net.neoforged.fml.event.config.ModConfigEvent;
 
+// TODO: 需修改为不再占用 Mekanism 配置文件夹
 public class MekNTCfg {
     private static final Map<IConfigSpec, IMekanismConfig> CFG = new HashMap<>();
 

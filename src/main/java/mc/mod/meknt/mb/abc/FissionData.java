@@ -67,7 +67,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.fluids.FluidStack;
 
-
+// TODO: 简化并将燃料 IO 配方化，并针对不同堆型差异化
 public abstract class FissionData<Casing extends FissionCasing<?>> extends MultiblockData implements IValveHandler {
 
     private static final double INVERSE_INSULATION_COEFFICIENT = 10000;

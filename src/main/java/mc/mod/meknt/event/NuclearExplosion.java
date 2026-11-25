@@ -28,6 +28,7 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
+// TODO: 视觉效果待添加
 public class NuclearExplosion {
 
     private static final Set<NuclearExplosion> ACTIVE =

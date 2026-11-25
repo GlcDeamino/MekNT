@@ -29,6 +29,7 @@ import mekanism.common.tile.interfaces.IHasVisualization;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
+// TODO: 完善绑定方块的 IO
 public class ArcFurnace extends TileEntityMekanism implements IBoundingBlock, IHasVisualization {
 
     private boolean clientRendering = false;
