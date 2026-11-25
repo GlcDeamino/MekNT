@@ -5,6 +5,8 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 import mc.mod.meknt.MekNT;
+import mc.mod.meknt.MekNTLang;
+import mc.mod.meknt.block.DiepiLeadBlock;
 import mc.mod.meknt.block.MCFBoundingBlock;
 import mc.mod.meknt.block.MCFCoreBlock;
 import mc.mod.meknt.block.NukeBlock;
@@ -351,6 +353,9 @@ public final class MekNTBlock {
                         .registerDetails("irradiation_assembly", () -> new BlockTileModel<>(
                                         NTBlockDef.IRRADIATION_ASSEMBLY,
                                         (properties) -> properties.mapColor(MapColor.METAL).noOcclusion()));
+
+        public static final BlockRegistryObject<DiepiLeadBlock, ItemBlockTooltip<DiepiLeadBlock>> DEPLETED_URANIUM_BLOCK = REG
+                        .registerDetails("depleted_uranium", () -> new DiepiLeadBlock(BlockBehaviour.Properties.of(), MekNTLang.DESC_DEPLETED_URANIUM));
 
         static {
                 OreType.values();

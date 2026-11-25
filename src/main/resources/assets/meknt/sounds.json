@@ -14,5 +14,12 @@
                 "name": "meknt:nuclear_explosion"
             }
         ]
+    },
+    "note.diepi_lead": {
+        "sounds": [
+            {
+                "name": "meknt:diepi_lead"
+            }
+        ]
     }
 }

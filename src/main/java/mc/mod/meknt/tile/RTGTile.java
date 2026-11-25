@@ -152,7 +152,7 @@ public class RTGTile extends Generator {
 
     public double getGenerationRate() {
         try {
-            return Math.max(0, radTank.getChemicalInTank(0).getRadioactivity());
+            return Math.max(0, radTank.getChemicalInTank(0).getRadioactivity()) / 10;
         } catch (Exception e) {
             return 0;
         }

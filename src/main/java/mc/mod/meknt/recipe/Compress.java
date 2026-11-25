@@ -67,7 +67,7 @@ public class Compress extends MekanismRecipe<SingleChemicalRecipeInput> implemen
 
     @Override
     public boolean isIncomplete() {
-        return true;
+        return false;
     }
 
     @Override

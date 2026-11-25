@@ -2,11 +2,16 @@ package mc.mod.meknt.util;
 
 import mekanism.api.chemical.ChemicalStack;
 import mekanism.api.recipes.ingredients.ChemicalStackIngredient;
+import mekanism.api.recipes.ingredients.ItemStackIngredient;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
 
 public class util {
+
+    public static ItemStackIngredient copy(ItemStackIngredient i) {
+        return ItemStackIngredient.of(i.ingredient());
+    }
 
     public static ChemicalStackIngredient copy(ChemicalStackIngredient i) {
         return new ChemicalStackIngredient(i.ingredient(), i.amount());

@@ -63,7 +63,7 @@ public class Fusion extends MekanismRecipe<SingleChemicalRecipeInput> implements
 
     @Override
     public boolean isIncomplete() {
-        return true;
+        return false;
     }
 
     @Override

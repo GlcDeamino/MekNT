@@ -30,6 +30,13 @@ public class NTAttachDef {
         return new LightConfigInfo(sideConfig, true);
     });
 
+    public static final LightConfigInfo SISO = (LightConfigInfo) Util.make(() -> {
+        Map<RelativeSide, DataType> sideConfig = new EnumMap(RelativeSide.class);
+        sideConfig.put(RelativeSide.LEFT, DataType.INPUT);
+        sideConfig.put(RelativeSide.FRONT, DataType.OUTPUT);
+        return new LightConfigInfo(sideConfig, true);
+    });
+
     public static final LightConfigInfo TWO_OUTPUT_AND_IN_NO_TOP = without(TWO_OUTPUT_AND_IN,
             RelativeSide.TOP);
 
@@ -45,6 +52,13 @@ public class NTAttachDef {
         Map<TransmissionType, LightConfigInfo> configInfo = new EnumMap(TransmissionType.class);
         configInfo.put(TransmissionType.ITEM, AttachedSideConfig.LightConfigInfo.TWO_OUTPUT_ITEM);
         configInfo.put(TransmissionType.CHEMICAL, TWO_OUTPUT_AND_IN_NO_TOP);
+        configInfo.put(TransmissionType.ENERGY, AttachedSideConfig.LightConfigInfo.INPUT_ONLY);
+        return new AttachedSideConfig(configInfo);
+    });
+
+    public static final AttachedSideConfig COMPRESSOR = (AttachedSideConfig) Util.make(() -> {
+        Map<TransmissionType, LightConfigInfo> configInfo = new EnumMap(TransmissionType.class);
+        configInfo.put(TransmissionType.CHEMICAL, SISO);
         configInfo.put(TransmissionType.ENERGY, AttachedSideConfig.LightConfigInfo.INPUT_ONLY);
         return new AttachedSideConfig(configInfo);
     });

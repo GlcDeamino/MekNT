@@ -12,4 +12,7 @@ public class MekNTSound {
 
     public static final SoundEventRegistryObject<SoundEvent> RTG = REG.register("tile.generator.rtg");
     public static final SoundEventRegistryObject<SoundEvent> NUCLEAR_EXPLOSION = REG.register("event.nuclear_explosion");
+
+    // 意义不明
+    public static final SoundEventRegistryObject<SoundEvent> DIEPI_LEAD = REG.register("note.diepi_lead");
 }

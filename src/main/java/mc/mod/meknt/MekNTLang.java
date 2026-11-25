@@ -81,7 +81,8 @@ public enum MekNTLang implements ILangEntry {
     MCF("mcf", "mcf"),
     MCF_COIL_TEMP("mcf", "coil_temperature"), 
     FUSION_IGNITION_TEMP("fusion", "ignition_temp"), 
-    OVERLOAD("misc", "overload");
+    OVERLOAD("misc", "overload"), 
+    DESC_DEPLETED_URANIUM("desc", "depleted_uranium");
 
     private final String key;
 

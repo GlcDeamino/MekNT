@@ -71,7 +71,7 @@ public class Combustion extends MekanismRecipe<BiChemicalRecipeInput> implements
 
     @Override
     public boolean isIncomplete() {
-        return true;
+        return false;
     }
 
     @Override

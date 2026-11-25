@@ -73,7 +73,7 @@ public class Centrifugal extends MekanismRecipe<SingleChemicalRecipeInput> imple
 
     @Override
     public boolean isIncomplete() {
-        return true;
+        return false;
     }
 
     @Override

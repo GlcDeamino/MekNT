@@ -73,7 +73,7 @@ public class Electrolysis extends MekanismRecipe<SingleChemicalRecipeInput> impl
 
     @Override
     public boolean isIncomplete() {
-        return true;
+        return false;
     }
 
     @Override

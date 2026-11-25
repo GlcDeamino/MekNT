@@ -1,8 +1,7 @@
-package mc.mod.meknt.client.gui.abc;
+package mc.mod.meknt.client.gui.widgets;
 
 import org.jetbrains.annotations.NotNull;
 
-import mc.mod.meknt.MekNT;
 import mekanism.client.gui.IGuiWrapper;
 import mekanism.client.gui.element.GuiElement;
 import net.minecraft.client.gui.GuiGraphics;
@@ -25,7 +24,6 @@ public class GUISlotProgress extends GuiElement {
     @Override 
     public void renderForeground(@NotNull GuiGraphics graph, int mouseX, int mouseY) {
         super.renderForeground(graph, mouseX, mouseY);
-        MekNT.LOGGER.debug("{}", (int)(((double) p / (double) max) * height));
         graph.fill(relativeX, relativeY, relativeX + width, relativeY + (int)(((double) p / (double) max) * height), 0x88ffffff);
     }
 

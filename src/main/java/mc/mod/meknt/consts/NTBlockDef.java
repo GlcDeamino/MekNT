@@ -271,6 +271,7 @@ public class NTBlockDef {
                         .withGui(() -> MekNTContainer.COMPRESSOR, MekNTLang.COMPRESSOR)
                         .withEnergyConfig(Supply.const_long(640000l))
                         .withSupportedUpgrades(new Upgrade[] { Upgrade.SPEED, Upgrade.ENERGY, NTUpgradeDef.OVERLOAD })
+                        .withSideConfig(TransmissionType.CHEMICAL)
                         .withCustomShape(NTShapeDef.BLOCK)
                         .withComputerSupport("compressor")
                         .replace(new Attribute[] { Attributes.ACTIVE })

@@ -3,6 +3,8 @@ package mc.mod.meknt.reg;
 import java.util.function.Supplier;
 
 import mc.mod.meknt.MekNT;
+import mc.mod.meknt.recipe.ArcfProcess;
+import mc.mod.meknt.recipe.ArcfProcessSer;
 import mc.mod.meknt.recipe.Centrifugal;
 import mc.mod.meknt.recipe.CentrifugalSer;
 import mc.mod.meknt.recipe.Combustion;
@@ -76,4 +78,5 @@ public class MekNTRecipe {
     public static final RecipeHolder<Electrolysis, ElectrolysisSer> ELECTROLYSIS = REG.reg("electrolysis", () -> Electrolysis.TYPE, () -> ElectrolysisSer.SER);
     public static final RecipeHolder<Fusion, FusionSer> FUSION = REG.reg("fusion", () -> Fusion.TYPE, () -> FusionSer.SER);
     public static final RecipeHolder<Centrifugal, CentrifugalSer> CENTRIFUGAL = REG.reg("centrifugal", () -> Centrifugal.TYPE, () -> CentrifugalSer.SER);
+    public static final RecipeHolder<ArcfProcess, ArcfProcessSer> ARCF_PROCESS = REG.reg("arcf_process", () -> ArcfProcess.TYPE, () -> ArcfProcessSer.SER);
 }
