@@ -14,7 +14,7 @@ import mc.mod.meknt.MekNT;
 import net.minecraft.core.BlockPos;
 
 @EventBusSubscriber(modid = MekNT.MODID)
-public class PsychoNoteEvent {
+public class NTNoteEvent {
 	@SuppressWarnings("null")
 	@SubscribeEvent
 	public static void onNoteBlockPlay(NoteBlockEvent.Play event) {

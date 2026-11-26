@@ -35,6 +35,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 
+
+// TODO: 支持侧面端口并校验方块朝向
 public class MCFVali implements IStructureValidator<MCFData> {
     private final VoxelCuboid minBounds = new VoxelCuboid(15, 5, 15);
     private final VoxelCuboid maxBounds = new VoxelCuboid(65, 21, 65);
