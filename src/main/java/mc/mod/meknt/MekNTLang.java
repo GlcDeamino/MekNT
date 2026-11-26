@@ -9,6 +9,9 @@ import net.minecraft.Util;
 @NothingNullByDefault
 public enum MekNTLang implements ILangEntry {
     MEKNT("meknt", "meknt"),
+    INDEV_L1("meknt", "indevl1"),
+    INDEV_L2("meknt", "indevl2"),
+    INDEV_L3("meknt", "indevl3"),
     ACTIVATION_INPUT("mb", "activation_input"),
     ACTIVATION_OUTPUT("mb", "activation_output"),
     NEUTRON_FLUX("mb", "neutron_flux"),
@@ -82,7 +85,8 @@ public enum MekNTLang implements ILangEntry {
     MCF_COIL_TEMP("mcf", "coil_temperature"), 
     FUSION_IGNITION_TEMP("fusion", "ignition_temp"), 
     OVERLOAD("misc", "overload"), 
-    DESC_DEPLETED_URANIUM("desc", "depleted_uranium");
+    DESC_DEPLETED_URANIUM("desc", "depleted_uranium"), 
+    HOLIDAY_SIGNATURE("meknt", "holiday_signature");
 
     private final String key;
 

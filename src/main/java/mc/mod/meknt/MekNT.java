@@ -10,6 +10,7 @@ import mc.mod.meknt.builder.PWRBuilder;
 import mc.mod.meknt.builder.RBMKBuilder;
 import mc.mod.meknt.cfg.MekNTCfg;
 import mc.mod.meknt.event.NuclearExplosion;
+import mc.mod.meknt.holiday.HolidayManager;
 import mc.mod.meknt.mb.icf.ICFCache;
 import mc.mod.meknt.mb.icf.ICFData;
 import mc.mod.meknt.mb.icf.ICFVali;
@@ -114,6 +115,10 @@ public class MekNT implements IModModule {
         return ver;
     }
 
+    public static final boolean INDEV = MekNTCompInfo.INDEV;
+
+    public static final String VERSION = MekNTCompInfo.VERSION;
+
     @SuppressWarnings("null")
     @Nonnull
     public static ResourceLocation res(@Nonnull String p) {
@@ -122,6 +127,7 @@ public class MekNT implements IModModule {
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
+        HolidayManager.init();
         event.enqueueWork(() -> {
             BuildCommand.register("msr", MekNTLang.MSR, new MSRBuilder());
             BuildCommand.register("pwr", MekNTLang.PWR, new PWRBuilder());

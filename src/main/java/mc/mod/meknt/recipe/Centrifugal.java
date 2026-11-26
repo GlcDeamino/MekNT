@@ -21,7 +21,7 @@ public class Centrifugal extends MekanismRecipe<SingleChemicalRecipeInput> imple
     private final ChemicalStackIngredient m_in;
     private final ChemicalStack m_left;
     private final ChemicalStack m_right;
-    public final boolean overload;
+    public final boolean overload; // 规则为分离同位素需要，其他情况不需要
 
     public ChemicalStackIngredient in() {
         return util.copy(m_in);

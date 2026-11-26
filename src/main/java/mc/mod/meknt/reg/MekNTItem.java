@@ -39,6 +39,9 @@ public class MekNTItem {
                       new ChemRecipePred<>(MekNTRecipe.FUSION.TYPE.get(), r -> r.in())
                     ).build(), MekanismGeneratorsConfig.generators);
 
+    public static final ItemRegistryObject<Item> DEPLETED_URANIUM_INGOT = REG.register("depleted_uranium_ingot");
+    public static final ItemRegistryObject<Item> DEPLETED_URANIUM_NUGGET = REG.register("depleted_uranium_nugget");
+
     static {
         for (ResourceType type : ResourceType.values()) {
             for (NTResDef res : NTResDef.values()) {

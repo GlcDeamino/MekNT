@@ -6,6 +6,7 @@
 #include <filesystem>
 #include <string>
 #include <string_view>
+#include "block_essentials.hpp"
 
 
 constexpr std::string_view LOOT_TABLE = R"({{
@@ -81,7 +82,7 @@ inline void gen(const fs::path& src, const fs::path& tgt, std::string_view fmt) 
 }
 
 
-int main() {
+int block_essentials::exec() {
     const fs::path src = fs::path("src/main/resources/assets/meknt/blockstates");
 
     if (!fs::exists(src)) {
