@@ -20,6 +20,7 @@ import mc.mod.meknt.base.Supply;
 import mc.mod.meknt.consts.NTResDef;
 import mc.mod.meknt.consts.NTUpgradeDef;
 import mc.mod.meknt.item.ICFPellet;
+import mc.mod.meknt.item.Jinkela;
 
 @SuppressWarnings("null")
 public class MekNTItem {
@@ -41,6 +42,7 @@ public class MekNTItem {
 
     public static final ItemRegistryObject<Item> DEPLETED_URANIUM_INGOT = REG.register("depleted_uranium_ingot");
     public static final ItemRegistryObject<Item> DEPLETED_URANIUM_NUGGET = REG.register("depleted_uranium_nugget");
+    public static final ItemRegistryObject<Jinkela> JINKELA = REG.registerItem("jinkela", Jinkela::new);
 
     static {
         for (ResourceType type : ResourceType.values()) {
