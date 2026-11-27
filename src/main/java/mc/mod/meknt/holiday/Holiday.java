@@ -38,7 +38,7 @@ public abstract class Holiday {
             for (Component line : message.lines()) {
                 player.sendSystemMessage(line);
             }
-            player.sendSystemMessage(MekanismLang.HOLIDAY_BORDER.translate(message.themedLines(), EnumColor.DARK_BLUE, "[=======]"));
+            player.sendSystemMessage(MekanismLang.HOLIDAY_BORDER.translate(message.themedLines(), EnumColor.DARK_BLUE, "[=============]"));
         }
         hasNotified = true;
     }

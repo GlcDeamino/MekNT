@@ -86,7 +86,8 @@ public enum MekNTLang implements ILangEntry {
     FUSION_IGNITION_TEMP("fusion", "ignition_temp"), 
     OVERLOAD("misc", "overload"), 
     DESC_DEPLETED_URANIUM("desc", "depleted_uranium"), 
-    HOLIDAY_SIGNATURE("meknt", "holiday_signature");
+    HOLIDAY_SIGNATURE("meknt", "holiday_signature"),
+    ARC_FURNACE("arc_furnace", "arc_furnace");
 
     private final String key;
 

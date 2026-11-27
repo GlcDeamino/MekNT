@@ -184,7 +184,7 @@ public class NTBlockDef {
                         .externalMultiblock()
                         .withComputerSupport("icfFocusMatrix")
                         .build();
-        
+
         public static final BlockTypeTile<MCFCasing> MCF_CASING = BlockTileBuilder
                         .createBlock(() -> MekNTTile.MCF_CASING, MekNTLang.DESC_MCF_CASING)
                         .withGui(() -> MekNTContainer.MCF, MekNTLang.MCF)
@@ -198,25 +198,28 @@ public class NTBlockDef {
                         .withGui(() -> MekNTContainer.MCF, MekNTLang.MCF)
                         .withSound(GeneratorsSounds.FUSION_REACTOR)
                         .externalMultiblock()
-                        .with(new Attribute[] {Attributes.ACTIVE, new AttributeStateFacing(BlockStateProperties.HORIZONTAL_FACING, FacePlacementType.PLAYER_LOCATION)})
+                        .with(new Attribute[] { Attributes.ACTIVE,
+                                        new AttributeStateFacing(BlockStateProperties.HORIZONTAL_FACING,
+                                                        FacePlacementType.PLAYER_LOCATION) })
                         .with(new AttrHasMCFBounding())
                         .withCustomShape(NTShapeDef.MCF_CORE)
                         .withComputerSupport("mcfCore")
                         .build();
 
         public static final BlockTypeTile<MCFBounding> MCF_BOUNDING = BlockTileBuilder
-                .createBlock(() -> MekNTTile.MCF_BOUNDING, MekNTLang.DESC_TECHNICAL_BLOCK)
-                .withGui(() -> MekNTContainer.MCF, MekNTLang.MCF)
-                .withSound(GeneratorsSounds.FUSION_REACTOR)
-                .externalMultiblock()
-                .build();
+                        .createBlock(() -> MekNTTile.MCF_BOUNDING, MekNTLang.DESC_TECHNICAL_BLOCK)
+                        .withGui(() -> MekNTContainer.MCF, MekNTLang.MCF)
+                        .withSound(GeneratorsSounds.FUSION_REACTOR)
+                        .externalMultiblock()
+                        .build();
 
         public static final BlockTypeTile<MCFConnector> MCF_CONNECTOR = BlockTileBuilder
                         .createBlock(() -> MekNTTile.MCF_CONNECTOR, MekNTLang.DESC_MCF_CONNECTOR)
                         .withGui(() -> MekNTContainer.MCF, MekNTLang.MCF)
                         .withSound(GeneratorsSounds.FUSION_REACTOR)
                         .externalMultiblock()
-                        .with(new Attribute[] {new AttributeStateFacing(BlockStateProperties.HORIZONTAL_FACING, FacePlacementType.SELECTED_FACE)})
+                        .with(new Attribute[] { new AttributeStateFacing(BlockStateProperties.HORIZONTAL_FACING,
+                                        FacePlacementType.SELECTED_FACE) })
                         .withComputerSupport("mcfConnector")
                         .withCustomShape(NTShapeDef.MCF_CONNECTOR)
                         .build();
@@ -226,7 +229,8 @@ public class NTBlockDef {
                         .withGui(() -> MekNTContainer.MCF, MekNTLang.MCF)
                         .withSound(GeneratorsSounds.FUSION_REACTOR)
                         .externalMultiblock()
-                        .with(new Attribute[] {new AttributeStateFacing(BlockStateProperties.HORIZONTAL_FACING, FacePlacementType.PLAYER_LOCATION)})
+                        .with(new Attribute[] { new AttributeStateFacing(BlockStateProperties.HORIZONTAL_FACING,
+                                        FacePlacementType.PLAYER_LOCATION) })
                         .withComputerSupport("mcfStellartorCoil")
                         .build();
 
@@ -251,17 +255,20 @@ public class NTBlockDef {
                         .createBlock(() -> MekNTTile.PULSE_LASER, MekNTLang.DESCRIPTION_PULSE_LASER)
                         .withEnergyConfig(Supply.const_long(640000l))
                         .withSound(MekanismSounds.LASER)
-                        .with(new Attribute[]{Attributes.ACTIVE, new AttributeStateFacing(BlockStateProperties.FACING, FacePlacementType.SELECTED_FACE), Attributes.SECURITY})
+                        .with(new Attribute[] { Attributes.ACTIVE,
+                                        new AttributeStateFacing(BlockStateProperties.FACING,
+                                                        FacePlacementType.SELECTED_FACE),
+                                        Attributes.SECURITY })
                         .withCustomShape(NTShapeDef.PULSE_LASER)
                         .withComputerSupport("laser").build();
 
         public static final Machine<ArcFurnace> ARC_FURNACE = MachineBuilder
                         .createMachine(() -> MekNTTile.ARC_FURNACE, MekNTLang.DESC_ARC_FURNACE)
-                        .withGui(() -> MekNTContainer.ARC_FURNACE)
+                        .withGui(() -> MekNTContainer.ARC_FURNACE, MekNTLang.ARC_FURNACE)
                         .withEnergyConfig(Supply.const_long(640000l))
                         .withSupportedUpgrades(new Upgrade[] { Upgrade.SPEED, Upgrade.ENERGY })
                         .withCustomShape(NTShapeDef.ARC_FURNACE)
-                        .with(new Attribute[] {NTBoundingDef.B323} )
+                        .with(new Attribute[] { NTBoundingDef.B323 })
                         .withComputerSupport("arcFurnace")
                         .replace(new Attribute[] { Attributes.ACTIVE })
                         .build();
@@ -290,7 +297,8 @@ public class NTBlockDef {
         public static final Machine<GasElectrolyzer> GAS_ELECTROLYZER = MachineBuilder
                         .createMachine(() -> MekNTTile.GAS_ELECTROLYZER, MekNTLang.DESC_GAS_ELECTROLYZER)
                         .withGui(() -> MekNTContainer.GAS_ELECTROLYZER, MekNTLang.GAS_ELECTROLYZER)
-                        .withEnergyConfig(() -> MathUtils.multiplyClamped(2, ChemicalUtil.hydrogenEnergyDensity()), MekanismConfig.storage.electrolyticSeparator)
+                        .withEnergyConfig(() -> MathUtils.multiplyClamped(2, ChemicalUtil.hydrogenEnergyDensity()),
+                                        MekanismConfig.storage.electrolyticSeparator)
                         .withSupportedUpgrades(new Upgrade[] { Upgrade.SPEED, Upgrade.ENERGY })
                         .withSideConfig(TransmissionType.CHEMICAL, TransmissionType.ITEM, TransmissionType.ENERGY)
                         .withCustomShape(NTShapeDef.BLOCK)
@@ -302,7 +310,8 @@ public class NTBlockDef {
         public static final Machine<Centrifuge> CENTRIFUGE = MachineBuilder
                         .createMachine(() -> MekNTTile.CENTRIFUGE, MekNTLang.CENTRIFUGE)
                         .withGui(() -> MekNTContainer.CENTRIFUGE, MekNTLang.CENTRIFUGE)
-                        .withEnergyConfig(() -> MathUtils.multiplyClamped(2, ChemicalUtil.hydrogenEnergyDensity()), MekanismConfig.storage.electrolyticSeparator)
+                        .withEnergyConfig(() -> MathUtils.multiplyClamped(2, ChemicalUtil.hydrogenEnergyDensity()),
+                                        MekanismConfig.storage.electrolyticSeparator)
                         .withSupportedUpgrades(new Upgrade[] { Upgrade.SPEED, Upgrade.ENERGY, NTUpgradeDef.OVERLOAD })
                         .withSideConfig(TransmissionType.CHEMICAL, TransmissionType.ITEM, TransmissionType.ENERGY)
                         .withCustomShape(NTShapeDef.CENTRIFUGE)
@@ -313,8 +322,8 @@ public class NTBlockDef {
                         .build();
 
         public static final BlockTypeTile<IrradiationAssembly> IRRADIATION_ASSEMBLY = BlockTileBuilder
-          .createBlock(() -> MekNTTile.IRRADIATION_ASSEMBLY, MekNTLang.DESC_IRRADIATION_ASSEMBLY)
-          .internalMultiblock()
-          .withCustomShape(NTShapeDef.BLOCK)
-          .build();
+                        .createBlock(() -> MekNTTile.IRRADIATION_ASSEMBLY, MekNTLang.DESC_IRRADIATION_ASSEMBLY)
+                        .internalMultiblock()
+                        .withCustomShape(NTShapeDef.BLOCK)
+                        .build();
 }

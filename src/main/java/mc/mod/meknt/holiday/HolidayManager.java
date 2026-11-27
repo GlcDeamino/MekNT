@@ -50,7 +50,6 @@ public final class HolidayManager {
               TimeUnit.DAYS.toMillis(1),
               TimeUnit.MILLISECONDS);
         updateToday();
-        //Figure out what sounds we need to wrap because they might be filterable
         for (Holiday holiday : holidays) {
             if (holiday instanceof IFilterableSoundHoliday filterableSoundHoliday) {
                 for (Holder<SoundEvent> soundEvent : filterableSoundHoliday.getFilterableSounds().keySet()) {
@@ -79,12 +78,8 @@ public final class HolidayManager {
         }
     }
 
-    /**
-     * @apiNote Only call on the client side
-     */
     public static void notify(Player player) {
         if (!holidaysNotified) {
-            //Mark as notified even if messages are configured to off, so that we don't have to try notifying for the rest of the day
             holidaysNotified = true;
             for (Holiday holiday : holidays) {
                 if (holiday.isToday() && !holiday.hasNotified()) {

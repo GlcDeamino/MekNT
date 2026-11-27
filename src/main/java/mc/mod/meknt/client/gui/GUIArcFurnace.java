@@ -5,8 +5,11 @@ import mekanism.client.gui.element.bar.GuiChemicalBar;
 import mekanism.client.gui.element.bar.GuiVerticalPowerBar;
 import mekanism.client.gui.element.tab.GuiEnergyTab;
 import mekanism.common.inventory.container.tile.MekanismTileContainer;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+
+import org.jetbrains.annotations.NotNull;
 
 import mc.mod.meknt.client.gui.widgets.GUISlotProgress;
 import mc.mod.meknt.tile.ArcFurnace;
@@ -17,7 +20,7 @@ public class GUIArcFurnace extends GuiMekanismTile<ArcFurnace, MekanismTileConta
 
     public GUIArcFurnace(MekanismTileContainer<ArcFurnace> container, Inventory inv, Component title) {
         super(container, inv, title);
-        imageWidth = 195;
+        imageWidth = 185;
         imageHeight += 89;
         inventoryLabelX = 6;
         inventoryLabelY = imageHeight - 92;
@@ -43,5 +46,11 @@ public class GUIArcFurnace extends GuiMekanismTile<ArcFurnace, MekanismTileConta
         for (int i = 0; i < 27; ++i) {
             progresses[i].setProgress(tile.progresses[i]);
         }
+    }
+
+    @Override
+    protected void drawForegroundText(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY) {
+        renderTitleText(guiGraphics);
+        super.drawForegroundText(guiGraphics, mouseX, mouseY);
     }
 }
