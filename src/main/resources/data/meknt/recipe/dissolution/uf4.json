@@ -6,11 +6,11 @@
   },
   "item_input": {
     "count": 1,
-    "tag": "c:ingots/ag"
+    "item": "meknt:uf4"
   },
   "output": {
     "amount": 1000,
-    "id": "meknt:thf4"
+    "id": "mekanism:uranium_hexafluoride"
   },
   "per_tick_usage": false
 }

@@ -40,6 +40,9 @@ public class MekNTItem {
                       new ChemRecipePred<>(MekNTRecipe.FUSION.TYPE.get(), r -> r.in())
                     ).build(), MekanismGeneratorsConfig.generators);
 
+    public static final ItemRegistryObject<Item> UO2 = REG.register("uo2");
+    public static final ItemRegistryObject<Item> UF4 = REG.register("uf4");
+
     public static final ItemRegistryObject<Item> DEPLETED_URANIUM_INGOT = REG.register("depleted_uranium_ingot");
     public static final ItemRegistryObject<Item> DEPLETED_URANIUM_NUGGET = REG.register("depleted_uranium_nugget");
     public static final ItemRegistryObject<Jinkela> JINKELA = REG.registerItem("jinkela", Jinkela::new);
