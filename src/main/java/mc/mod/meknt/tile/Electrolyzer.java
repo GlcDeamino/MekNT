@@ -5,8 +5,10 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
-import mc.mod.meknt.base.IChemTank;
-import mc.mod.meknt.base.OChemTank;
+import mc.mod.meknt.base.InChemTank;
+import mc.mod.meknt.base.InFluidTank;
+import mc.mod.meknt.base.OutChemTank;
+import mc.mod.meknt.base.OutFluidTank;
 import mc.mod.meknt.base.Supply;
 import mc.mod.meknt.recipe.Electrolysis;
 import mc.mod.meknt.reg.MekNTBlock;
@@ -20,8 +22,11 @@ import mekanism.api.chemical.BasicChemicalTank;
 import mekanism.api.chemical.IChemicalHandler;
 import mekanism.api.recipes.cache.CachedRecipe;
 import mekanism.api.recipes.cache.CachedRecipe.OperationTracker.RecipeError;
+import mekanism.common.capabilities.fluid.BasicFluidTank;
 import mekanism.common.capabilities.holder.chemical.ChemicalTankHelper;
 import mekanism.common.capabilities.holder.chemical.IChemicalTankHolder;
+import mekanism.common.capabilities.holder.fluid.FluidTankHelper;
+import mekanism.common.capabilities.holder.fluid.IFluidTankHolder;
 import mekanism.common.capabilities.holder.slot.IInventorySlotHolder;
 import mekanism.common.capabilities.holder.slot.InventorySlotHelper;
 import mekanism.common.integration.computer.SpecialComputerMethodWrapper.ComputerIInventorySlotWrapper;
@@ -32,21 +37,24 @@ import mekanism.common.inventory.slot.EnergyInventorySlot;
 import mekanism.common.inventory.slot.chemical.ChemicalInventorySlot;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.tile.TileEntityChemicalTank;
-import mekanism.common.tile.TileEntityChemicalTank.GasMode;
 import mekanism.common.tile.component.TileComponentEjector;
 import mekanism.common.tile.component.config.ConfigInfo;
 import mekanism.common.tile.component.config.DataType;
 import mekanism.common.tile.component.config.slot.ChemicalSlotInfo;
+import mekanism.common.tile.component.config.slot.FluidSlotInfo;
 import mekanism.common.tile.component.config.slot.InventorySlotInfo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
+import net.neoforged.neoforge.fluids.FluidStack;
 
-public class GasElectrolyzer extends Processor<GasElectrolyzer> {
-    public BasicChemicalTank in;
+public class Electrolyzer extends Processor<Electrolyzer> {
+    public BasicChemicalTank inChem;
+    public BasicFluidTank inFluid;
     public BasicChemicalTank left;
     public BasicChemicalTank right;
+    public BasicFluidTank fluidOut;
 
     private long recipeBaseEnergy = 32000L;
     private long clientEnergyUsed = 0L;
@@ -56,8 +64,7 @@ public class GasElectrolyzer extends Processor<GasElectrolyzer> {
             RecipeError.NOT_ENOUGH_ENERGY,
             RecipeError.NOT_ENOUGH_ENERGY_REDUCED_RATE,
             RecipeError.NOT_ENOUGH_INPUT,
-            RecipeError.INPUT_DOESNT_PRODUCE_OUTPUT
-    );
+            RecipeError.INPUT_DOESNT_PRODUCE_OUTPUT);
 
     @SyntheticComputerMethod(getter = "getLeftOutputDumpingMode")
     public TileEntityChemicalTank.GasMode dumpLeft;
@@ -69,45 +76,53 @@ public class GasElectrolyzer extends Processor<GasElectrolyzer> {
 
     @WrappingComputerMethod(wrapper = ComputerIInventorySlotWrapper.class, methodNames = "getInputItem", docPlaceholder = "input item slot")
     ChemicalInventorySlot chemicalSlot;
-    @WrappingComputerMethod(wrapper = ComputerIInventorySlotWrapper.class, methodNames = "getLeftOutputItem", docPlaceholder = "left output item slot")
+    @WrappingComputerMethod(wrapper = ComputerIInventorySlotWrapper.class, methodNames = "getLeftOutputItem", docPlaceholder = "left output item")
     ChemicalInventorySlot leftOutputSlot;
-    @WrappingComputerMethod(wrapper = ComputerIInventorySlotWrapper.class, methodNames = "getRightOutputItem", docPlaceholder = "right output item slot")
+    @WrappingComputerMethod(wrapper = ComputerIInventorySlotWrapper.class, methodNames = "getRightOutputItem", docPlaceholder = "right output item")
     ChemicalInventorySlot rightOutputSlot;
     @WrappingComputerMethod(wrapper = ComputerIInventorySlotWrapper.class, methodNames = "getEnergyItem", docPlaceholder = "energy slot")
     EnergyInventorySlot energySlot;
 
-    public GasElectrolyzer(BlockPos pos, BlockState state) {
-        super(MekNTBlock.GAS_ELECTROLYZER, pos, state, TRACKED_ERROR_TYPES);
-        this.dumpLeft = GasMode.IDLE;
-        this.dumpRight = GasMode.IDLE;
+    public Electrolyzer(BlockPos pos, BlockState state) {
+        super(MekNTBlock.ELECTROLYZER, pos, state, TRACKED_ERROR_TYPES);
+        this.dumpLeft = TileEntityChemicalTank.GasMode.IDLE;
+        this.dumpRight = TileEntityChemicalTank.GasMode.IDLE;
 
         ConfigInfo itemConfig = configComponent.getConfig(TransmissionType.ITEM);
         if (itemConfig != null) {
             itemConfig.addSlotInfo(DataType.INPUT, new InventorySlotInfo(true, true, chemicalSlot));
             itemConfig.addSlotInfo(DataType.OUTPUT_1, new InventorySlotInfo(true, true, leftOutputSlot));
             itemConfig.addSlotInfo(DataType.OUTPUT_2, new InventorySlotInfo(true, true, rightOutputSlot));
-            itemConfig.addSlotInfo(DataType.INPUT_OUTPUT, new InventorySlotInfo(true, true, chemicalSlot, leftOutputSlot, rightOutputSlot));
+            itemConfig.addSlotInfo(DataType.INPUT_OUTPUT,
+                    new InventorySlotInfo(true, true, chemicalSlot, leftOutputSlot, rightOutputSlot));
             itemConfig.addSlotInfo(DataType.ENERGY, new InventorySlotInfo(true, true, energySlot));
         }
 
-        // 化学侧配置：交给config管理，支持侧面UI切换
         ConfigInfo gasConfig = configComponent.getConfig(TransmissionType.CHEMICAL);
         if (gasConfig != null) {
-            gasConfig.addSlotInfo(DataType.INPUT, new ChemicalSlotInfo(true, false, in));
+            gasConfig.addSlotInfo(DataType.INPUT, new ChemicalSlotInfo(true, false, inChem));
             gasConfig.addSlotInfo(DataType.OUTPUT_1, new ChemicalSlotInfo(false, true, left));
             gasConfig.addSlotInfo(DataType.OUTPUT_2, new ChemicalSlotInfo(false, true, right));
         }
-        // 新机放置默认正面为INPUT，对标原版电解分离器
-        configComponent.setupInputConfig(TransmissionType.CHEMICAL, in);
-        configComponent.setupInputConfig(TransmissionType.ENERGY, energyContainer);
+        configComponent.setupInputConfig(TransmissionType.CHEMICAL, inChem);
+
+        ConfigInfo fluidConfig = configComponent.getConfig(TransmissionType.FLUID);
+        if (fluidConfig != null) {
+            fluidConfig.addSlotInfo(DataType.INPUT, new FluidSlotInfo(true, false, inFluid));
+            fluidConfig.addSlotInfo(DataType.OUTPUT_1, new FluidSlotInfo(false, true, fluidOut));
+        }
+        configComponent.setupInputConfig(TransmissionType.FLUID, inFluid);
 
         ejectorComponent = new TileComponentEjector(this);
-        ejectorComponent.setOutputData(configComponent, TransmissionType.ITEM, TransmissionType.CHEMICAL)
+        ejectorComponent.setOutputData(configComponent,
+                TransmissionType.ITEM,
+                TransmissionType.CHEMICAL,
+                TransmissionType.FLUID)
                 .setCanTankEject(tank -> {
                     if (tank == left) {
-                        return dumpLeft != GasMode.DUMPING;
+                        return dumpLeft != TileEntityChemicalTank.GasMode.DUMPING;
                     } else if (tank == right) {
-                        return dumpRight != GasMode.DUMPING;
+                        return dumpRight != TileEntityChemicalTank.GasMode.DUMPING;
                     }
                     return true;
                 });
@@ -116,19 +131,30 @@ public class GasElectrolyzer extends Processor<GasElectrolyzer> {
     @Override
     public IChemicalTankHolder getInitialChemicalTanks(IContentsListener l) {
         ChemicalTankHelper b = ChemicalTankHelper.forSideWithConfig(this);
-        b.addTank(in = new IChemTank<>(Supply.const_long(2400L), l, MekNTRecipe.ELECTROLYSIS.type(), r -> r.in()));
-        b.addTank(left = new OChemTank(Supply.const_long(2400L), l));
-        b.addTank(right = new OChemTank(Supply.const_long(2400L), l));
+        b.addTank(inChem = new InChemTank<>(Supply.const_long(2400L), l, MekNTRecipe.ELECTROLYSIS.type(),
+                r -> r.in_chem()));
+        b.addTank(left = new OutChemTank(Supply.const_long(2400L), l));
+        b.addTank(right = new OutChemTank(Supply.const_long(2400L), l));
+        return b.build();
+    }
+
+    @Override
+    public IFluidTankHolder getInitialFluidTanks(IContentsListener l) {
+        FluidTankHelper b = FluidTankHelper.forSideWithConfig(this);
+        b.addTank(inFluid = new InFluidTank<>(Supply.const_int(2400), l, MekNTRecipe.ELECTROLYSIS.type(),
+                r -> r.in_fluid()));
+        b.addTank(fluidOut = new OutFluidTank(Supply.const_int(2400), l));
         return b.build();
     }
 
     @Override
     protected IInventorySlotHolder getInitialInventory(IContentsListener listener) {
         InventorySlotHelper builder = InventorySlotHelper.forSideWithConfig(this);
-        builder.addSlot(chemicalSlot = ChemicalInventorySlot.fill(in, listener, 26, 35));
+        builder.addSlot(chemicalSlot = ChemicalInventorySlot.fill(inChem, listener, 26, 35));
         builder.addSlot(leftOutputSlot = ChemicalInventorySlot.drain(left, listener, 59, 52));
         builder.addSlot(rightOutputSlot = ChemicalInventorySlot.drain(right, listener, 101, 52));
-        builder.addSlot(energySlot = EnergyInventorySlot.fillOrConvert(energyContainer, this::getLevel, listener, 143, 35));
+        builder.addSlot(
+                energySlot = EnergyInventorySlot.fillOrConvert(energyContainer, this::getLevel, listener, 143, 35));
         chemicalSlot.setSlotType(ContainerSlotType.INPUT);
         leftOutputSlot.setSlotType(ContainerSlotType.OUTPUT);
         rightOutputSlot.setSlotType(ContainerSlotType.OUTPUT);
@@ -137,21 +163,40 @@ public class GasElectrolyzer extends Processor<GasElectrolyzer> {
 
     @Override
     protected RelativeSide[] getEnergySides() {
-        return new RelativeSide[]{RelativeSide.BACK};
+        return new RelativeSide[] { RelativeSide.BACK, RelativeSide.BOTTOM, RelativeSide.LEFT, RelativeSide.RIGHT,
+                RelativeSide.TOP, RelativeSide.FRONT };
     }
 
     @SuppressWarnings("null")
     @Nullable
     public Electrolysis getRecipe() {
+        var chemStack = inChem.getStack();
+        var fluidStack = inFluid.getFluid();
+
         for (var r : level.getRecipeManager().getAllRecipesFor(MekNTRecipe.ELECTROLYSIS.type())) {
             var recipe = r.value();
-            if (recipe.in_chem().equals(in.getStack().getChemical())) {
-                return recipe;
+            if (!recipe.validInput())
+                continue;
+
+            // 化学输入匹配
+            if (recipe.in_chem() != null) {
+                var req = recipe.in_chem();
+                if (req.test(chemStack)) {
+                    return recipe;
+                }
+            }
+            // 流体输入匹配
+            if (recipe.in_fluid() != null) {
+                var req = recipe.in_fluid();
+                if (req.test(fluidStack)) {
+                    return recipe;
+                }
             }
         }
         return null;
     }
 
+    @SuppressWarnings("null")
     @Override
     public boolean canFunction() {
         if (!super.canFunction())
@@ -162,23 +207,57 @@ public class GasElectrolyzer extends Processor<GasElectrolyzer> {
         if (getEnergyContainer().getEnergy() < r.energy)
             return false;
 
-        if (r.in_amount() > in.getStored())
-            return false;
-        if (r.left_amount() > left.getNeeded())
-            return false;
-        if (!(left.isEmpty() || r.left().getChemical() == left.getStack().getChemical()))
-            return false;
-        if (r.right_amount() > right.getNeeded())
-            return false;
-        return right.isEmpty() || r.right().getChemical() == right.getStack().getChemical();
+        if (r.in_chem() != null) {
+            if (r.in_chem_amount() > inChem.getStored())
+                return false;
+        } else if (r.in_fluid() != null) {
+            if (r.in_fluid_amount() > inFluid.getFluidAmount())
+                return false;
+        }
+
+        if (r.left() != null) {
+            if (r.left().getAmount() > left.getNeeded())
+                return false;
+            if (!left.isEmpty() && left.getStack().getChemical() != r.left().getChemical())
+                return false;
+        }
+        if (r.right() != null) {
+            if (r.right().getAmount() > right.getNeeded())
+                return false;
+            if (!right.isEmpty() && right.getStack().getChemical() != r.right().getChemical())
+                return false;
+        }
+        if (r.out_fluid() != null) {
+            var need = r.out_fluid();
+            int free = fluidOut.getCapacity() - fluidOut.getFluidAmount();
+            if (need.getAmount() > free)
+                return false;
+            if (!fluidOut.isEmpty() && !FluidStack.isSameFluid(fluidOut.getFluid(), need))
+                return false;
+        }
+        return true;
     }
 
     private boolean function(Electrolysis recipe) {
         if (!canFunction())
             return false;
-        in.extract(recipe.in_amount(), Action.EXECUTE, AutomationType.INTERNAL);
-        left.insert(recipe.left(), Action.EXECUTE, AutomationType.INTERNAL);
-        right.insert(recipe.right(), Action.EXECUTE, AutomationType.INTERNAL);
+
+        if (recipe.in_chem() != null) {
+            inChem.extract(recipe.in_chem_amount(), Action.EXECUTE, AutomationType.INTERNAL);
+        } else if (recipe.in_fluid() != null) {
+            inFluid.extract(recipe.in_fluid_amount(), Action.EXECUTE, AutomationType.INTERNAL);
+        }
+
+        if (recipe.left() != null) {
+            left.insert(recipe.left(), Action.EXECUTE, AutomationType.INTERNAL);
+        }
+        if (recipe.right() != null) {
+            right.insert(recipe.right(), Action.EXECUTE, AutomationType.INTERNAL);
+        }
+        if (recipe.out_fluid() != null) {
+            fluidOut.insert(recipe.out_fluid(), Action.EXECUTE, AutomationType.INTERNAL);
+        }
+
         getEnergyContainer().extract(recipe.energy, Action.EXECUTE, AutomationType.INTERNAL);
         return true;
     }
@@ -207,20 +286,6 @@ public class GasElectrolyzer extends Processor<GasElectrolyzer> {
         clientEnergyUsed = totalEnergyThisTick;
         setActive(func);
 
-        // 【重要】Mek原版是ejectorComponent自动推送，推荐直接用ejector，而不是自己写ChemicalUtil.emit
-        // 如果你想保留自己emit，这里给你修正方向版本：
-        /*
-        if (!left.isEmpty()) {
-            push_l = List.of(Capabilities.CHEMICAL.createCache((ServerLevel) level,
-                    worldPosition.relative(getLeftSide()), getLeftSide().getOpposite()));
-        }
-        ChemicalUtil.emit(push_l, left);
-        if (!right.isEmpty()) {
-            push_r = List.of(Capabilities.CHEMICAL.createCache((ServerLevel) level,
-                    worldPosition.relative(getRightSide()), getRightSide().getOpposite()));
-        }
-        ChemicalUtil.emit(push_r, right);
-        */
         return super.onUpdateServer();
     }
 
@@ -228,7 +293,6 @@ public class GasElectrolyzer extends Processor<GasElectrolyzer> {
     public void recalculateUpgrades(Upgrade upgrade) {
         super.recalculateUpgrades(upgrade);
         if (upgrade == Upgrade.SPEED) {
-            // 替换Math.pow，避免浮点精度bug
             baselineMaxOperations = 1 << upgradeComponent.getUpgrades(Upgrade.SPEED);
         }
     }

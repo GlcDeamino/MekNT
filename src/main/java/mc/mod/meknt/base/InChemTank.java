@@ -4,6 +4,8 @@ import java.util.function.BiPredicate;
 import java.util.function.Function;
 import java.util.function.LongSupplier;
 
+import javax.annotation.Nonnull;
+
 import org.jetbrains.annotations.NotNull;
 
 import mekanism.api.AutomationType;
@@ -18,9 +20,9 @@ import mekanism.common.capabilities.chemical.VariableCapacityChemicalTank;
 import net.minecraft.world.item.crafting.RecipeType;
 
 // template <ChemRecipeInput I, MekRecipe R>
-public class IChemTank<I extends ChemicalRecipeInput, R extends MekanismRecipe<I>> extends VariableCapacityChemicalTank {
+public class InChemTank<I extends ChemicalRecipeInput, R extends MekanismRecipe<I>> extends VariableCapacityChemicalTank {
 
-    public IChemTank(LongSupplier capacity, IContentsListener l, RecipeType<R> r, Function<R, ChemicalStackIngredient> f) {
+    public InChemTank(LongSupplier capacity, IContentsListener l, @Nonnull RecipeType<R> r, @Nonnull Function<R, ChemicalStackIngredient> f) {
         super(
             capacity,
             new BiPredicate<ChemicalStack, @NotNull AutomationType>(){

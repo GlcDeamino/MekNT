@@ -1,6 +1,6 @@
 {
     "type": "meknt:electrolysis",
-    "in": {
+    "input_chemical": {
         "amount": 2,
         "chemical": "mekanism:hydrofluoric_acid"
     },
@@ -12,5 +12,5 @@
         "amount": 1,
         "id": "meknt:f2"
     },
-    "energy": 1
+    "energy": 1000
 }

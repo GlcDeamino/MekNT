@@ -5,7 +5,7 @@ import mc.mod.meknt.tile.ArcFurnace;
 import mc.mod.meknt.tile.Centrifuge;
 import mc.mod.meknt.tile.CombustionChamber;
 import mc.mod.meknt.tile.Compressor;
-import mc.mod.meknt.tile.GasElectrolyzer;
+import mc.mod.meknt.tile.Electrolyzer;
 import mc.mod.meknt.tile.IrradiationAssembly;
 import mc.mod.meknt.tile.PulseLaser;
 import mc.mod.meknt.tile.RTGTile;
@@ -208,8 +208,8 @@ public class MekNTTile {
                   .withSimple(Capabilities.CONFIG_CARD)
                   .without(new BlockCapability[]{Capabilities.ITEM.block()}).build();
 
-      public static final TileEntityTypeRegistryObject<GasElectrolyzer> GAS_ELECTROLYZER = REG
-                  .mekBuilder(MekNTBlock.GAS_ELECTROLYZER, GasElectrolyzer::new)
+      public static final TileEntityTypeRegistryObject<Electrolyzer> ELECTROLYZER = REG
+                  .mekBuilder(MekNTBlock.ELECTROLYZER, Electrolyzer::new)
                   .clientTicker(TileEntityMekanism::tickClient)
                   .serverTicker(TileEntityMekanism::tickServer)
                   .withSimple(Capabilities.CONFIG_CARD)

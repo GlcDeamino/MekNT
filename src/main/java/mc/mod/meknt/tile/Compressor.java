@@ -6,8 +6,8 @@ import java.util.function.LongSupplier;
 
 import javax.annotation.Nullable;
 
-import mc.mod.meknt.base.IChemTank;
-import mc.mod.meknt.base.OChemTank;
+import mc.mod.meknt.base.InChemTank;
+import mc.mod.meknt.base.OutChemTank;
 import mc.mod.meknt.base.Supply;
 import mc.mod.meknt.consts.NTUpgradeDef;
 import mc.mod.meknt.recipe.Compress;
@@ -47,11 +47,12 @@ public class Compressor extends Processor<Compressor> {
         super(MekNTBlock.COMPRESSOR, pos, state, TRACKED_ERROR_TYPES);
     }
 
+    @SuppressWarnings("null")
     @Override
     public IChemicalTankHolder getInitialChemicalTanks(IContentsListener l) {
         ChemicalTankHelper b = ChemicalTankHelper.forSide(facingSupplier);
-        b.addTank(in = new IChemTank<SingleChemicalRecipeInput, Compress>(Supply.const_long(32000l), l, MekNTRecipe.COMPRESS.type(), r -> r.in()), RelativeSide.LEFT);
-        b.addTank(out = new OChemTank(Supply.const_long(3200l), l), RelativeSide.RIGHT);
+        b.addTank(in = new InChemTank<SingleChemicalRecipeInput, Compress>(Supply.const_long(32000l), l, MekNTRecipe.COMPRESS.type(), r -> r.in()), RelativeSide.LEFT);
+        b.addTank(out = new OutChemTank(Supply.const_long(3200l), l), RelativeSide.RIGHT);
         return b.build();
     }
 

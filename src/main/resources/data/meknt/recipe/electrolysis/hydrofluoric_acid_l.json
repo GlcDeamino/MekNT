@@ -1,15 +1,16 @@
 {
-    "type": "mekanism:separating",
-    "input": {
+    "type": "meknt:electrolysis",
+    "input_fluid": {
         "amount": 2,
         "tag": "c:hydrofluoric_acid"
     },
-    "left_chemical_output": {
+    "left": {
         "amount": 1,
         "id": "mekanism:hydrogen"
     },
-    "right_chemical_output": {
+    "right": {
         "amount": 1,
         "id": "meknt:f2"
-    }
+    },
+    "energy": 1000
 }

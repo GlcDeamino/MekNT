@@ -1,5 +1,5 @@
 {
-    "parent": "meknt:block/gas_electrolyzer",
+    "parent": "meknt:block/electrolyzer",
     "display": {
         "thirdperson": {
             "rotation": [

@@ -1,0 +1,16 @@
+{
+    "type": "meknt:electrolysis",
+    "input_fluid": {
+        "amount": 2,
+        "tag": "c:heavy_water"
+    },
+    "left": {
+        "amount": 2,
+        "id": "mekanismgenerators:deuterium"
+    },
+    "right": {
+        "amount": 1,
+        "id": "mekanism:oxygen"
+    },
+    "energy": 200
+}

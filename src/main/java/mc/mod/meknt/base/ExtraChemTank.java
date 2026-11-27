@@ -13,9 +13,9 @@ import mekanism.api.chemical.attribute.ChemicalAttributeValidator;
 import mekanism.api.functions.ConstantPredicates;
 import mekanism.common.capabilities.chemical.VariableCapacityChemicalTank;
 
-public class EChemTank extends VariableCapacityChemicalTank {
+public class ExtraChemTank extends VariableCapacityChemicalTank {
 
-    public EChemTank(LongSupplier capacity, IContentsListener l, Chemical... allows) {
+    public ExtraChemTank(LongSupplier capacity, IContentsListener l, Chemical... allows) {
         super(
             capacity,
             new BiPredicate<ChemicalStack, @NotNull AutomationType>(){

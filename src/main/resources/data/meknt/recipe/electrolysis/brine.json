@@ -1,0 +1,20 @@
+{
+    "type": "meknt:electrolysis",
+    "input_fluid": {
+        "amount": 1,
+        "tag": "c:brine"
+    },
+    "left": {
+        "amount": 1,
+        "id": "mekanism:hydrogen"
+    },
+    "right": {
+        "amount": 1,
+        "id": "mekanism:chlorine"
+    },
+    "output_fluid": {
+        "amount": 1,
+        "id": "meknt:naoh_solution"
+    },
+    "energy": 100
+}

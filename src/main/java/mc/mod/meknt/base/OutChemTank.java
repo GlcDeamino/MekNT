@@ -12,9 +12,9 @@ import mekanism.api.chemical.attribute.ChemicalAttributeValidator;
 import mekanism.api.functions.ConstantPredicates;
 import mekanism.common.capabilities.chemical.VariableCapacityChemicalTank;
 
-public class OChemTank extends VariableCapacityChemicalTank {
+public class OutChemTank extends VariableCapacityChemicalTank {
 
-    public OChemTank(LongSupplier capacity, IContentsListener l) {
+    public OutChemTank(LongSupplier capacity, IContentsListener l) {
         super(
             capacity,
             ConstantPredicates.alwaysTrueBi(),

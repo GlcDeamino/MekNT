@@ -11,7 +11,7 @@ import mc.mod.meknt.tile.ArcFurnace;
 import mc.mod.meknt.tile.Centrifuge;
 import mc.mod.meknt.tile.CombustionChamber;
 import mc.mod.meknt.tile.Compressor;
-import mc.mod.meknt.tile.GasElectrolyzer;
+import mc.mod.meknt.tile.Electrolyzer;
 import mc.mod.meknt.tile.IrradiationAssembly;
 import mc.mod.meknt.tile.PulseLaser;
 import mc.mod.meknt.tile.RTGTile;
@@ -88,7 +88,6 @@ public class NTBlockDef {
                         .with(new Attribute[] { new AttrFissionPortMode() })
                         .build();
 
-        @SuppressWarnings("null")
         public static final BlockTypeTile<MSRLogicAdapter> MSR_LOGIC_ADAPTER = BlockTileBuilder
                         .createBlock(() -> MekNTTile.MSR_LOGIC_ADAPTER, MekNTLang.DESC_MSR_LOGIC_ADAPTER)
                         .withGui(() -> MekNTContainer.MSR_LOGIC_ADAPTER, MekNTLang.MSR_LOGIC_ADAPTER)
@@ -115,7 +114,6 @@ public class NTBlockDef {
                         .with(new Attribute[] { new AttrFissionPortMode() })
                         .build();
 
-        @SuppressWarnings("null")
         public static final BlockTypeTile<PWRLogicAdapter> PWR_LOGIC_ADAPTER = BlockTileBuilder
                         .createBlock(() -> MekNTTile.PWR_LOGIC_ADAPTER, MekNTLang.DESC_PWR_LOGIC_ADAPTER)
                         .withGui(() -> MekNTContainer.PWR_LOGIC_ADAPTER, MekNTLang.PWR_LOGIC_ADAPTER)
@@ -142,7 +140,6 @@ public class NTBlockDef {
                         .with(new Attribute[] { new AttrFissionPortMode() })
                         .build();
 
-        @SuppressWarnings("null")
         public static final BlockTypeTile<RBMKLogicAdapter> RBMK_LOGIC_ADAPTER = BlockTileBuilder
                         .createBlock(() -> MekNTTile.RBMK_LOGIC_ADAPTER, MekNTLang.DESC_RBMK_LOGIC_ADAPTER)
                         .withGui(() -> MekNTContainer.RBMK_LOGIC_ADAPTER, MekNTLang.RBMK_LOGIC_ADAPTER)
@@ -294,13 +291,13 @@ public class NTBlockDef {
                         .replace(new Attribute[] { Attributes.ACTIVE })
                         .build();
 
-        public static final Machine<GasElectrolyzer> GAS_ELECTROLYZER = MachineBuilder
-                        .createMachine(() -> MekNTTile.GAS_ELECTROLYZER, MekNTLang.DESC_GAS_ELECTROLYZER)
-                        .withGui(() -> MekNTContainer.GAS_ELECTROLYZER, MekNTLang.GAS_ELECTROLYZER)
+        public static final Machine<Electrolyzer> ELECTROLYZER = MachineBuilder
+                        .createMachine(() -> MekNTTile.ELECTROLYZER, MekNTLang.DESC_ELECTROLYZER)
+                        .withGui(() -> MekNTContainer.ELECTROLYZER, MekNTLang.ELECTROLYZER)
                         .withEnergyConfig(() -> MathUtils.multiplyClamped(2, ChemicalUtil.hydrogenEnergyDensity()),
                                         MekanismConfig.storage.electrolyticSeparator)
                         .withSupportedUpgrades(new Upgrade[] { Upgrade.SPEED, Upgrade.ENERGY })
-                        .withSideConfig(TransmissionType.CHEMICAL, TransmissionType.ITEM, TransmissionType.ENERGY)
+                        .withSideConfig(TransmissionType.CHEMICAL, TransmissionType.ITEM, TransmissionType.FLUID)
                         .withCustomShape(NTShapeDef.BLOCK)
                         .withComputerSupport("gasElectrolyzer")
                         .withSound(MekanismSounds.ELECTROLYTIC_SEPARATOR)

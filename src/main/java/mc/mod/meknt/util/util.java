@@ -5,6 +5,7 @@ import mekanism.api.recipes.ingredients.ChemicalStackIngredient;
 import mekanism.api.recipes.ingredients.ItemStackIngredient;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 
 public class util {
@@ -18,6 +19,10 @@ public class util {
     }
 
     public static ChemicalStack copy(ChemicalStack s) {
+        return s.copy();
+    }
+
+    public static FluidStack copy(FluidStack s) {
         return s.copy();
     }
 

@@ -6,7 +6,7 @@ import mc.mod.meknt.client.gui.GUIArcFurnace;
 import mc.mod.meknt.client.gui.GUICentrifuge;
 import mc.mod.meknt.client.gui.GUICombustionChamber;
 import mc.mod.meknt.client.gui.GUICompressor;
-import mc.mod.meknt.client.gui.GUIGasElectrolyzer;
+import mc.mod.meknt.client.gui.GUIElectrolyzer;
 import mc.mod.meknt.client.gui.GUIRTG;
 import mc.mod.meknt.client.gui.icf.GUIICF;
 import mc.mod.meknt.client.gui.mcf.GUIMCF;
@@ -74,7 +74,7 @@ public class MekNTClient {
         ClientRegistrationUtil.registerScreen(event, MekNTContainer.ARC_FURNACE, GUIArcFurnace::new);
         ClientRegistrationUtil.registerScreen(event, MekNTContainer.COMPRESSOR, GUICompressor::new);
         ClientRegistrationUtil.registerScreen(event, MekNTContainer.COMBUSTION_CHAMBER, GUICombustionChamber::new);
-        ClientRegistrationUtil.registerScreen(event, MekNTContainer.GAS_ELECTROLYZER, GUIGasElectrolyzer::new);
+        ClientRegistrationUtil.registerScreen(event, MekNTContainer.ELECTROLYZER, GUIElectrolyzer::new);
         ClientRegistrationUtil.registerScreen(event, MekNTContainer.CENTRIFUGE, GUICentrifuge::new);
     }
 

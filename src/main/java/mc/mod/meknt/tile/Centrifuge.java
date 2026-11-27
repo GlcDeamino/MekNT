@@ -5,8 +5,8 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
-import mc.mod.meknt.base.IChemTank;
-import mc.mod.meknt.base.OChemTank;
+import mc.mod.meknt.base.InChemTank;
+import mc.mod.meknt.base.OutChemTank;
 import mc.mod.meknt.base.Supply;
 import mc.mod.meknt.consts.NTUpgradeDef;
 import mc.mod.meknt.recipe.Centrifugal;
@@ -120,9 +120,9 @@ public class Centrifuge extends Processor<Centrifuge> implements IBoundingBlock 
     @Override
     public IChemicalTankHolder getInitialChemicalTanks(IContentsListener l) {
         ChemicalTankHelper b = ChemicalTankHelper.forSideWithConfig(this);
-        b.addTank(in = new IChemTank<>(Supply.const_long(2400L), l, MekNTRecipe.CENTRIFUGAL.type(), r -> r.in()));
-        b.addTank(left = new OChemTank(Supply.const_long(2400L), l));
-        b.addTank(right = new OChemTank(Supply.const_long(2400L), l));
+        b.addTank(in = new InChemTank<>(Supply.const_long(2400L), l, MekNTRecipe.CENTRIFUGAL.type(), r -> r.in()));
+        b.addTank(left = new OutChemTank(Supply.const_long(2400L), l));
+        b.addTank(right = new OutChemTank(Supply.const_long(2400L), l));
         return b.build();
     }
 

@@ -71,7 +71,7 @@ public class MekNTEMI implements EmiPlugin {
         }
 
         reg.addCategory(ELECTROLYSIS_CAT);
-        reg.addWorkstation(ELECTROLYSIS_CAT, EmiStack.of(MekNTBlock.GAS_ELECTROLYZER.get()));
+        reg.addWorkstation(ELECTROLYSIS_CAT, EmiStack.of(MekNTBlock.ELECTROLYZER.get()));
 
         for (var i : rmgr.getAllRecipesFor(Electrolysis.TYPE)) {
             reg.addRecipe(new ElectrolysisEMIRecipe(i.value(), ELECTROLYSIS_CAT, i.id()));

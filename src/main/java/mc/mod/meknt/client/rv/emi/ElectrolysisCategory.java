@@ -10,7 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 public class ElectrolysisCategory extends EmiRecipeCategory {
     public static final ResourceLocation ID = MekNT.res("electrolysis");
     public static final EmiRenderable ICON =
-        EmiStack.of(MekNTBlock.GAS_ELECTROLYZER.get());
+        EmiStack.of(MekNTBlock.ELECTROLYZER.get());
 
     public ElectrolysisCategory() {
         super(ID, ICON);

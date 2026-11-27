@@ -1,0 +1,16 @@
+{
+    "type": "meknt:electrolysis",
+    "input_fluid": {
+        "amount": 1,
+        "fluid": "minecraft:water"
+    },
+    "left": {
+        "amount": 2,
+        "id": "mekanism:hydrogen"
+    },
+    "right": {
+        "amount": 1,
+        "id": "mekanism:oxygen"
+    },
+    "energy": 200
+}

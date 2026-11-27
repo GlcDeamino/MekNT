@@ -6,8 +6,8 @@ import java.util.function.Predicate;
 
 import javax.annotation.Nullable;
 
-import mc.mod.meknt.base.IChemTank;
-import mc.mod.meknt.base.OChemTank;
+import mc.mod.meknt.base.InChemTank;
+import mc.mod.meknt.base.OutChemTank;
 import mc.mod.meknt.base.Supply;
 import mc.mod.meknt.mb.abc.FusionData;
 import mc.mod.meknt.recipe.Fusion;
@@ -63,7 +63,7 @@ public class MCFData extends FusionData<MCFCasing, MCFPortMode> {
 
     public MCFData(FusionCasing<?> tile) {
         super(tile);
-        inTank = new IChemTank<>(Supply.const_long(32000), this, MekNTRecipe.FUSION.type(), fusion -> fusion.in());
+        inTank = new InChemTank<>(Supply.const_long(32000), this, MekNTRecipe.FUSION.type(), fusion -> fusion.in());
         inLiquidHe = VariableCapacityFluidTank.create(this, Supply.const_int(32000), new Predicate<FluidStack>() {
 
             @Override
@@ -75,7 +75,7 @@ public class MCFData extends FusionData<MCFCasing, MCFPortMode> {
 
         inCoil = VariableCapacityEnergyContainer.input(Supply.const_long(320000), this);
 
-        outLiquidHe = new OChemTank(Supply.const_long(32000), this);
+        outLiquidHe = new OutChemTank(Supply.const_long(32000), this);
         chemicalTanks.add(inTank);
         fluidTanks.add(inLiquidHe);
         chemicalTanks.add(outLiquidHe);

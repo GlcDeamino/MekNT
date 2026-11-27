@@ -35,7 +35,6 @@ public class MekNTFluid {
         public final DeferredRegister<Block> BLOCKS;
         public final DeferredRegister<Item> ITEMS;
 
-        @SuppressWarnings("null")
         public FluidRegistryGroup(String modId) {
             TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, modId);
             FLUIDS = DeferredRegister.create(Registries.FLUID, modId);
@@ -51,7 +50,7 @@ public class MekNTFluid {
                 DeferredHolder<Item, BucketItem> bucket
         ){}
 
-        @SuppressWarnings({ "unchecked", "null" })
+        @SuppressWarnings({ "unchecked" })
         public FluidReg register(String name, int tint, UnaryOperator<Properties> typeProps) {
             DeferredHolder<FluidType, FluidType>[] typeWrap = new DeferredHolder[1];
             DeferredHolder<Fluid, BaseFlowingFluid.Source>[] srcWrap = new DeferredHolder[1];
@@ -103,7 +102,6 @@ public class MekNTFluid {
             return new FluidReg(typeWrap[0], srcWrap[0], flowWrap[0], blockWrap[0], bucketWrap[0]);
         }
 
-        @SuppressWarnings("null")
         public void register(IEventBus bus) {
             TYPES.register(bus);
             FLUIDS.register(bus);
@@ -142,11 +140,19 @@ public class MekNTFluid {
         }
     }
 
-    @SuppressWarnings("null")
     public static final FluidRegistryGroup.FluidReg HE_L = REG.register("he_l", 0xffff8080, props -> props
             .descriptionId("fluid.meknt.he_l")
             .temperature(4)
             .density(0)
+            .viscosity(0)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)
+    );
+
+    public static final FluidRegistryGroup.FluidReg NAOH_SOLUTION = REG.register("naoh_solution", 0xffc0c0c0, props -> props
+            .descriptionId("fluid.meknt.naoh_solution")
+            .temperature(300)
+            .density(1)
             .viscosity(0)
             .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
             .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)

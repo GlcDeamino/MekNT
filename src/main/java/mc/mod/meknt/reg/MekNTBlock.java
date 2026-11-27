@@ -19,7 +19,7 @@ import mc.mod.meknt.tile.ArcFurnace;
 import mc.mod.meknt.tile.Centrifuge;
 import mc.mod.meknt.tile.CombustionChamber;
 import mc.mod.meknt.tile.Compressor;
-import mc.mod.meknt.tile.GasElectrolyzer;
+import mc.mod.meknt.tile.Electrolyzer;
 import mc.mod.meknt.tile.IrradiationAssembly;
 import mc.mod.meknt.tile.PulseLaser;
 import mc.mod.meknt.tile.RTGTile;
@@ -289,10 +289,10 @@ public final class MekNTBlock {
                                                         .build()));
 
         @SuppressWarnings("null")
-        public static final BlockRegistryObject<BlockTileModel<GasElectrolyzer, Machine<GasElectrolyzer>>, ItemBlockTooltip<BlockTileModel<GasElectrolyzer, Machine<GasElectrolyzer>>>> GAS_ELECTROLYZER = REG.MEK
+        public static final BlockRegistryObject<BlockTileModel<Electrolyzer, Machine<Electrolyzer>>, ItemBlockTooltip<BlockTileModel<Electrolyzer, Machine<Electrolyzer>>>> ELECTROLYZER = REG.MEK
                         .register(
-                                        "gas_electrolyzer",
-                                        () -> new BlockTileModel<>(NTBlockDef.GAS_ELECTROLYZER,
+                                        "electrolyzer",
+                                        () -> new BlockTileModel<>(NTBlockDef.ELECTROLYZER,
                                                         properties -> properties.mapColor(
                                                                         BlockResourceInfo.STEEL.getMapColor())),
                                         (block, properties) -> new ItemBlockTooltip<>(block, true, properties

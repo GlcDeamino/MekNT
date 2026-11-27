@@ -8,8 +8,8 @@ import javax.annotation.Nullable;
 
 import org.jetbrains.annotations.NotNull;
 
-import mc.mod.meknt.base.IChemTank;
-import mc.mod.meknt.base.OChemTank;
+import mc.mod.meknt.base.InChemTank;
+import mc.mod.meknt.base.OutChemTank;
 import mc.mod.meknt.base.Supply;
 import mc.mod.meknt.recipe.Combustion;
 import mc.mod.meknt.reg.MekNTBlock;
@@ -60,12 +60,13 @@ public class CombustionChamber extends TileEntityMekanism {
         return builder.build();
     }
 
+    @SuppressWarnings("null")
     @Override
     public IChemicalTankHolder getInitialChemicalTanks(IContentsListener l) {
         ChemicalTankHelper b = ChemicalTankHelper.forSide(facingSupplier);
-        b.addTank(fuel = new IChemTank<>(Supply.const_long(32000l), l, MekNTRecipe.COMBUSTION.type(), r -> r.fuel()), RelativeSide.LEFT);
-        b.addTank(oxidizer = new IChemTank<>(Supply.const_long(32000l), l, MekNTRecipe.COMBUSTION.type(), r -> r.oxidizer()), RelativeSide.RIGHT);
-        b.addTank(out = new OChemTank(Supply.const_long(3200l), l), RelativeSide.FRONT);
+        b.addTank(fuel = new InChemTank<>(Supply.const_long(32000l), l, MekNTRecipe.COMBUSTION.type(), r -> r.fuel()), RelativeSide.LEFT);
+        b.addTank(oxidizer = new InChemTank<>(Supply.const_long(32000l), l, MekNTRecipe.COMBUSTION.type(), r -> r.oxidizer()), RelativeSide.RIGHT);
+        b.addTank(out = new OutChemTank(Supply.const_long(3200l), l), RelativeSide.FRONT);
         return b.build();
     }
 

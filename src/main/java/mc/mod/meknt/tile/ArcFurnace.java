@@ -6,7 +6,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import mc.mod.meknt.MekNT;
-import mc.mod.meknt.base.EChemTank;
+import mc.mod.meknt.base.ExtraChemTank;
 import mc.mod.meknt.base.Supply;
 import mc.mod.meknt.recipe.ArcfProcess;
 import mc.mod.meknt.recipe.ArcfRecipeAutoLoader;
@@ -55,7 +55,7 @@ public class ArcFurnace extends TileEntityMekanism implements IBoundingBlock, IH
     @ContainerSync
     public boolean[] has_recipes;
     @ContainerSync
-    public EChemTank extra;
+    public ExtraChemTank extra;
     @ContainerSync
     public MachineEnergyContainer<ArcFurnace> energy;
 
@@ -142,7 +142,7 @@ public class ArcFurnace extends TileEntityMekanism implements IBoundingBlock, IH
     @Override
     public IChemicalTankHolder getInitialChemicalTanks(IContentsListener l) {
         ChemicalTankHelper b = ChemicalTankHelper.forSide(facingSupplier);
-        b.addTank(extra = new EChemTank(Supply.const_long(32000), l, MekanismChemicals.CARBON.get()),
+        b.addTank(extra = new ExtraChemTank(Supply.const_long(32000), l, MekanismChemicals.CARBON.get()),
                 new RelativeSide[] { RelativeSide.BACK });
         return b.build();
     }

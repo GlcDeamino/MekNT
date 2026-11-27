@@ -10,8 +10,8 @@ import javax.annotation.Nullable;
 import org.jetbrains.annotations.NotNull;
 
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
-import mc.mod.meknt.base.IChemTank;
-import mc.mod.meknt.base.OChemTank;
+import mc.mod.meknt.base.InChemTank;
+import mc.mod.meknt.base.OutChemTank;
 import mc.mod.meknt.base.Supply;
 import mc.mod.meknt.recipe.Fusion;
 import mc.mod.meknt.reg.MekNTRecipe;
@@ -115,9 +115,9 @@ public abstract class FusionData<Casing extends FusionCasing<?>, PortMode> exten
         chemicalTanks.add(outTank = VariableCapacityChemicalTank.output(this, this::getFuelCapacity,
               (Predicate<ChemicalStack>) chem -> FUEL_OUT.contains(chem.getChemical()), createSaveAndComparator()));
         
-        chemicalTanks.add(inActivation = new IChemTank<>(Supply.const_long(32000), this, MekanismRecipeType.ACTIVATING.get(), r -> r.getInput()));
+        chemicalTanks.add(inActivation = new InChemTank<>(Supply.const_long(32000), this, MekanismRecipeType.ACTIVATING.get(), r -> r.getInput()));
 
-        chemicalTanks.add(outActivation = new OChemTank(Supply.const_long(32000), this));
+        chemicalTanks.add(outActivation = new OutChemTank(Supply.const_long(32000), this));
 
         energyContainers.add(energy = VariableCapacityEnergyContainer.output(MekanismGeneratorsConfig.generators.fusionEnergyCapacity, this));
     }
