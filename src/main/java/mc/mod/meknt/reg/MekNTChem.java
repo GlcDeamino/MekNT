@@ -18,7 +18,7 @@ public class MekNTChem {
     public static final ChemicalDeferredRegister REG = new ChemicalDeferredRegister(MekNT.MODID);
     public static final Map<NTResDef, SlurryRegistryObject<Chemical, Chemical>> RES = new LinkedHashMap<>();
 
-    public static final DeferredChemical<Chemical> INVALID = REG.register("invalid_chemical", MekNT.res("invalid"), 0xff00ff);
+    public static final DeferredChemical<Chemical> INVALID = REG.register("invalid", MekNT.res("invalid"), 0xff00ff);
 
     // Common
     public static final DeferredChemical<Chemical> F2 = REG.register(NTChemDef.F2);
@@ -34,6 +34,9 @@ public class MekNTChem {
 
     public static final DeferredChemical<Chemical> ENRICHED_UF6 = REG.register(NTChemDef.ENRICHED_UF6);
     public static final DeferredChemical<Chemical> DEPLETED_UF6 = REG.register(NTChemDef.DEPLETED_UF6);
+
+    public static final DeferredChemical<Chemical> NA2BEF4_NA3ALF6_SOLUTION = REG.register(NTChemDef.NA2BEF4_NA3ALF6_SOLUTION);
+    public static final DeferredChemical<Chemical> NA2BEF4_SOLUTION = REG.register(NTChemDef.NA2BEF4_SOLUTION);
 
     // 聚变核素
     public static final DeferredChemical<Chemical> HE3 = REG.register(NTChemDef.HE3);

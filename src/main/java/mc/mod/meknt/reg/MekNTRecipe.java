@@ -19,6 +19,8 @@ import mc.mod.meknt.recipe.Electrolysis;
 import mc.mod.meknt.recipe.ElectrolysisSer;
 import mc.mod.meknt.recipe.Fusion;
 import mc.mod.meknt.recipe.FusionSer;
+import mc.mod.meknt.recipe.Melting;
+import mc.mod.meknt.recipe.MeltingSer;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -82,4 +84,5 @@ public class MekNTRecipe {
     public static final RecipeHolder<Centrifugal, CentrifugalSer> CENTRIFUGAL = REG.reg("centrifugal", () -> Centrifugal.TYPE, () -> CentrifugalSer.SER);
     public static final RecipeHolder<ArcfProcess, ArcfProcessSer> ARCF_PROCESS = REG.reg("arcf_process", () -> ArcfProcess.TYPE, () -> ArcfProcessSer.SER);
     public static final RecipeHolder<VaporDeposition, VaporDepositionSer> VAPOR_DEPOSITION = REG.reg("vapor_deposition", () -> VaporDeposition.TYPE, () -> VaporDepositionSer.SER);
+    public static final RecipeHolder<Melting, MeltingSer> MELTING = REG.reg("melting", () -> Melting.TYPE, () -> MeltingSer.SER);
 }

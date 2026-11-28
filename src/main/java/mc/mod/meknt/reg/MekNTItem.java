@@ -51,6 +51,10 @@ public class MekNTItem {
     public static final ItemRegistryObject<Item> DEPLETED_URANIUM_INGOT = REG.register("depleted_uranium_ingot");
     public static final ItemRegistryObject<Item> DEPLETED_URANIUM_NUGGET = REG.register("depleted_uranium_nugget");
     public static final ItemRegistryObject<Jinkela> JINKELA = REG.registerItem("jinkela", Jinkela::new);
+    public static final ItemRegistryObject<Item> BERYLIUM_DUST = REG.register("berylite_dust");
+    public static final ItemRegistryObject<Item> SIO2_DUST = REG.register("sio2");
+    public static final ItemRegistryObject<Item> NA3ALF6_DUST = REG.register("na3alf6");
+    public static final ItemRegistryObject<Item> BEF2 = REG.register("bef2");
 
     static {
         for (ResourceType type : ResourceType.values()) {

@@ -6,6 +6,7 @@ import java.util.function.Supplier;
 
 import mc.mod.meknt.MekNT;
 import mc.mod.meknt.MekNTLang;
+import mc.mod.meknt.block.DescBlock;
 import mc.mod.meknt.block.DiepiLeadBlock;
 import mc.mod.meknt.block.MCFBoundingBlock;
 import mc.mod.meknt.block.MCFCoreBlock;
@@ -66,6 +67,7 @@ import mekanism.common.tile.TileEntityChemicalTank.GasMode;
 import mekanism.common.tile.machine.TileEntityElectrolyticSeparator;
 import mekanism.common.tile.machine.TileEntityIsotopicCentrifuge;
 import mekanism.generators.common.content.blocktype.Generator;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -375,6 +377,8 @@ public final class MekNTBlock {
         public static final BlockRegistryObject<DiepiLeadBlock, ItemBlockTooltip<DiepiLeadBlock>> DEPLETED_URANIUM_BLOCK = REG
                         .registerDetails("depleted_uranium", () -> new DiepiLeadBlock(BlockBehaviour.Properties.of(),
                                         MekNTLang.DESC_DEPLETED_URANIUM));
+
+        public static final BlockRegistryObject<DescBlock, ItemBlockTooltip<DescBlock>> BERYLITE_BLOCK = REG.registerDetails("berylite_block", () -> new DescBlock(BlockBehaviour.Properties.of().sound(SoundType.AMETHYST), MekNTLang.DESC_BERYLIUM_BLOCK));
 
         static {
                 OreType.values();

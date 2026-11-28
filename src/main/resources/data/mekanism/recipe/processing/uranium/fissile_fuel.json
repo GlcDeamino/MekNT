@@ -2,10 +2,10 @@
   "type": "mekanism:centrifuging",
   "input": {
     "amount": 1,
-    "chemical": "meknt:invalid_chemical"
+    "chemical": "meknt:invalid"
   },
   "output": {
     "amount": 1,
-    "id": "meknt:invalid_chemical"
+    "id": "meknt:invalid"
   }
 }

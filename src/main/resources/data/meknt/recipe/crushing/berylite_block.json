@@ -1,0 +1,11 @@
+{
+    "type": "mekanism:crushing",
+    "input": {
+        "count": 1,
+        "item": "meknt:berylite_block"
+    },
+    "output": {
+        "count": 9,
+        "id": "meknt:berylite_dust"
+    }
+}

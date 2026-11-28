@@ -18,6 +18,9 @@ public enum NTChemDef implements IChemicalConstant {
     ENRICHED_UF6("enriched_uf6", 0xFFB8D890, 15, 300f, 5090f),
     DEPLETED_UF6("depleted_uf6", 0xFF556B44, 15, 300f, 5090f),
 
+    NA2BEF4_NA3ALF6_SOLUTION("na2bef4_na3alf6_solution", 0xff00ff30, 0, 300f, 2000f),
+    NA2BEF4_SOLUTION("na2bef4_solution", 0xff00ff60, 0, 300f, 2470f),
+
     // 聚变核素
     HE3("he3", 0xff80ccff, 0, 300f, 134f),
     NE20("ne20", 0xffb0e8ff, 0, 300f, 900f),

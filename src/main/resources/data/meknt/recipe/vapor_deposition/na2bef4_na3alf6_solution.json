@@ -1,0 +1,15 @@
+{
+    "type": "meknt:vapor_deposition",
+    "in1": {
+        "chemical": "meknt:na2bef4_na3alf6_solution",
+        "amount": 1000
+    },
+    "out_solid": {
+        "id": "meknt:na3alf6",
+        "count": 1
+    },
+    "out_chem": {
+        "id": "meknt:na2bef4_solution",
+        "amount": 1000
+    }
+}

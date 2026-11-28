@@ -3,7 +3,7 @@
     "category": "misc",
     "key": {
         "#": {
-            "item": "mekanism:energy_tablet"
+            "item": "meknt:depleted_uranium_ingot"
         },
         "H": {
             "item": "mekanismgenerators:heat_generator"

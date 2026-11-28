@@ -3,7 +3,6 @@ package mc.mod.meknt.tile;
 import java.util.List;
 import javax.annotation.Nullable;
 
-import mc.mod.meknt.MekNT;
 import mc.mod.meknt.base.InChemTank;
 import mc.mod.meknt.base.OutChemTank;
 import mc.mod.meknt.base.Supply;

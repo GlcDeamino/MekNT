@@ -2,10 +2,10 @@
   "type": "mekanism:enriching",
   "input": {
     "count": 1,
-    "id": "minecraft:barrier"
+    "item": "minecraft:barrier"
   },
   "output": {
-    "count": 2,
+    "count": 1,
     "id": "minecraft:barrier"
   }
 }
