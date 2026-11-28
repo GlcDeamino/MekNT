@@ -45,8 +45,26 @@ public class NTAttachDef {
         return new LightConfigInfo(sideConfig, true);
     });
 
+    public static final LightConfigInfo OUT_ONLY = (LightConfigInfo) Util.make(() -> {
+        Map<RelativeSide, DataType> sideConfig = new EnumMap(RelativeSide.class);
+        sideConfig.put(RelativeSide.LEFT, DataType.OUTPUT);
+        sideConfig.put(RelativeSide.RIGHT, DataType.OUTPUT);
+        sideConfig.put(RelativeSide.TOP, DataType.OUTPUT);
+        sideConfig.put(RelativeSide.BOTTOM, DataType.OUTPUT);
+        sideConfig.put(RelativeSide.FRONT, DataType.OUTPUT);
+        sideConfig.put(RelativeSide.BACK, DataType.OUTPUT);
+        return new LightConfigInfo(sideConfig, true);
+    });
+
     public static final LightConfigInfo TWO_OUTPUT_AND_IN_NO_TOP = without(TWO_OUTPUT_AND_IN,
             RelativeSide.TOP);
+
+    public static final AttachedSideConfig MELTER = (AttachedSideConfig) Util.make(() -> {
+        Map<TransmissionType, LightConfigInfo> configInfo = new EnumMap(TransmissionType.class);
+        configInfo.put(TransmissionType.ITEM, AttachedSideConfig.LightConfigInfo.INPUT_ONLY);
+        configInfo.put(TransmissionType.FLUID, OUT_ONLY);
+        return new AttachedSideConfig(configInfo);
+    });
 
     public static final AttachedSideConfig ELECTROLYZER = (AttachedSideConfig) Util.make(() -> {
         Map<TransmissionType, LightConfigInfo> configInfo = new EnumMap(TransmissionType.class);

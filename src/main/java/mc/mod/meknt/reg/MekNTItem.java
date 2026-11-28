@@ -55,6 +55,7 @@ public class MekNTItem {
     public static final ItemRegistryObject<Item> SIO2_DUST = REG.register("sio2");
     public static final ItemRegistryObject<Item> NA3ALF6_DUST = REG.register("na3alf6");
     public static final ItemRegistryObject<Item> BEF2 = REG.register("bef2");
+    public static final ItemRegistryObject<Item> SUPERCONDUCTIVE_ALLOY = REG.register("superconductive_alloy");
 
     static {
         for (ResourceType type : ResourceType.values()) {

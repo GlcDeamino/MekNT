@@ -1,0 +1,7 @@
+{
+  "parent": "meknt:block/melter",
+  "textures": {
+    "front": "meknt:block/melter/front_active",
+    "down": "meknt:block/melter/bottom_active"
+  }
+}

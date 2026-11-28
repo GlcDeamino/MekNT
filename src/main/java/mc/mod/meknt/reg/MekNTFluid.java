@@ -1,6 +1,7 @@
 package mc.mod.meknt.reg;
 
 import mc.mod.meknt.MekNT;
+import mc.mod.meknt.reg.MekNTFluid.FluidRegistryGroup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
@@ -51,7 +52,7 @@ public class MekNTFluid {
         ){}
 
         @SuppressWarnings({ "unchecked" })
-        public FluidReg register(String name, int tint, UnaryOperator<Properties> typeProps) {
+        public FluidReg molten(String name, int tint, UnaryOperator<Properties> typeProps) {
             DeferredHolder<FluidType, FluidType>[] typeWrap = new DeferredHolder[1];
             DeferredHolder<Fluid, BaseFlowingFluid.Source>[] srcWrap = new DeferredHolder[1];
             DeferredHolder<Fluid, BaseFlowingFluid.Flowing>[] flowWrap = new DeferredHolder[1];
@@ -98,7 +99,59 @@ public class MekNTFluid {
                     new BucketItem(srcWrap[0].get(), new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET))
             );
 
-            FluidClientExtHolder.registerFluid(name, typeWrap[0], tint);
+            FluidClientExtHolder.registerMolten(name, typeWrap[0], tint);
+            return new FluidReg(typeWrap[0], srcWrap[0], flowWrap[0], blockWrap[0], bucketWrap[0]);
+        }
+
+        @SuppressWarnings({ "unchecked" })
+        public FluidReg liquid(String name, int tint, UnaryOperator<Properties> typeProps) {
+            DeferredHolder<FluidType, FluidType>[] typeWrap = new DeferredHolder[1];
+            DeferredHolder<Fluid, BaseFlowingFluid.Source>[] srcWrap = new DeferredHolder[1];
+            DeferredHolder<Fluid, BaseFlowingFluid.Flowing>[] flowWrap = new DeferredHolder[1];
+            DeferredHolder<Block, LiquidBlock>[] blockWrap = new DeferredHolder[1];
+            DeferredHolder<Item, BucketItem>[] bucketWrap = new DeferredHolder[1];
+
+            typeWrap[0] = TYPES.register(name, () -> new FluidType(typeProps.apply(Properties.create())));
+
+            srcWrap[0] = FLUIDS.register(name, () -> {
+                BaseFlowingFluid.Properties p = new BaseFlowingFluid.Properties(
+                        typeWrap[0]::get,
+                        srcWrap[0]::get,
+                        flowWrap[0]::get
+                )
+                        .block(blockWrap[0]::get)
+                        .bucket(bucketWrap[0]::get);
+                return new BaseFlowingFluid.Source(p);
+            });
+
+            flowWrap[0] = FLUIDS.register("flowing_" + name, () -> {
+                BaseFlowingFluid.Properties p = new BaseFlowingFluid.Properties(
+                        typeWrap[0]::get,
+                        srcWrap[0]::get,
+                        flowWrap[0]::get
+                )
+                        .block(blockWrap[0]::get)
+                        .bucket(bucketWrap[0]::get);
+                return new BaseFlowingFluid.Flowing(p);
+            });
+
+            blockWrap[0] = BLOCKS.register(name, () ->
+                    new LiquidBlock((BaseFlowingFluid) srcWrap[0].get(),
+                            BlockBehaviour.Properties.of()
+                                    .noCollission()
+                                    .strength(100.0F)
+                                    .noLootTable()
+                                    .replaceable()
+                                    .pushReaction(PushReaction.DESTROY)
+                                    .liquid()
+                    )
+            );
+
+            bucketWrap[0] = ITEMS.register(name + "_bucket", () ->
+                    new BucketItem(srcWrap[0].get(), new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET))
+            );
+
+            FluidClientExtHolder.registerLiquid(name, typeWrap[0], tint);
             return new FluidReg(typeWrap[0], srcWrap[0], flowWrap[0], blockWrap[0], bucketWrap[0]);
         }
 
@@ -114,16 +167,21 @@ public class MekNTFluid {
 
     @EventBusSubscriber
     public static class FluidClientExtHolder {
-        private static java.util.List<ExtEntry> entries = new java.util.ArrayList<>();
+        private static java.util.List<ExtEntry> liquids = new java.util.ArrayList<>();
+        private static java.util.List<ExtEntry> moltens = new java.util.ArrayList<>();
         private record ExtEntry(String name, DeferredHolder<FluidType, FluidType> type, int tint) {}
 
-        public static void registerFluid(String name, DeferredHolder<FluidType, FluidType> type, int tint) {
-            entries.add(new ExtEntry(name, type, tint));
+        public static void registerLiquid(String name, DeferredHolder<FluidType, FluidType> type, int tint) {
+            liquids.add(new ExtEntry(name, type, tint));
+        }
+
+        public static void registerMolten(String name, DeferredHolder<FluidType, FluidType> type, int tint) {
+            moltens.add(new ExtEntry(name, type, tint));
         }
 
         @SubscribeEvent
         public static void onRegisterClientExt(RegisterClientExtensionsEvent event) {
-            for (var entry : entries) {
+            for (var entry : liquids) {
                 var typeHolder = entry.type();
                 event.registerFluidType(new IClientFluidTypeExtensions() {
                     private static final ResourceLocation STILL = MekNT.res("block/liquid");
@@ -137,12 +195,26 @@ public class MekNTFluid {
                     public int getTintColor() { return entry.tint; }
                 }, typeHolder.get());
             }
+            for (var entry : moltens) {
+                var typeHolder = entry.type();
+                event.registerFluidType(new IClientFluidTypeExtensions() {
+                    private static final ResourceLocation STILL = MekNT.res("block/molten");
+                    private static final ResourceLocation FLOW = MekNT.res("block/molten_flow");
+
+                    @Override
+                    public ResourceLocation getStillTexture() { return STILL; }
+                    @Override
+                    public ResourceLocation getFlowingTexture() { return FLOW; }
+                    @Override
+                    public int getTintColor() { return entry.tint; }
+                }, typeHolder.get());
+            }
         }
     }
 
-    public static final FluidRegistryGroup.FluidReg INVALID = REG.register("invalid", 0, props -> props.descriptionId("fluid.meknt.invalid"));
+    public static final FluidRegistryGroup.FluidReg INVALID = REG.liquid("invalid", 0, props -> props.descriptionId("fluid.meknt.invalid"));
 
-    public static final FluidRegistryGroup.FluidReg HE_L = REG.register("he_l", 0xffff8080, props -> props
+    public static final FluidRegistryGroup.FluidReg HE_L = REG.liquid("he_l", 0xffff8080, props -> props
             .descriptionId("fluid.meknt.he_l")
             .temperature(4)
             .density(0)
@@ -151,10 +223,37 @@ public class MekNTFluid {
             .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)
     );
 
-    public static final FluidRegistryGroup.FluidReg NAOH_SOLUTION = REG.register("naoh_solution", 0xffc0c0c0, props -> props
+    public static final FluidRegistryGroup.FluidReg NAOH_SOLUTION = REG.liquid("naoh_solution", 0xffc0c0c0, props -> props
             .descriptionId("fluid.meknt.naoh_solution")
             .temperature(300)
             .density(1)
+            .viscosity(0)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)
+    );
+
+    public static final FluidRegistryGroup.FluidReg BEF2 = REG.molten("bef2", 0xffeeeeee, props -> props
+            .descriptionId("fluid.meknt.bef2")
+            .temperature(1500)
+            .density(5)
+            .viscosity(0)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)
+    );
+
+    public static final FluidRegistryGroup.FluidReg LIF = REG.molten("lif", 0xffeeaa00, props -> props
+            .descriptionId("fluid.meknt.lif")
+            .temperature(1500)
+            .density(5)
+            .viscosity(0)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)
+    );
+
+    public static final FluidRegistryGroup.FluidReg FLIBE = REG.molten("flibe", 0xffeecc88, props -> props
+            .descriptionId("fluid.meknt.flibe")
+            .temperature(1500)
+            .density(5)
             .viscosity(0)
             .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
             .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)

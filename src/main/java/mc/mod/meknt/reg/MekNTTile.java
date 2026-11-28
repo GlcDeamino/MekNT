@@ -8,6 +8,7 @@ import mc.mod.meknt.tile.CombustionChamber;
 import mc.mod.meknt.tile.Compressor;
 import mc.mod.meknt.tile.Electrolyzer;
 import mc.mod.meknt.tile.IrradiationAssembly;
+import mc.mod.meknt.tile.Melter;
 import mc.mod.meknt.tile.PulseLaser;
 import mc.mod.meknt.tile.RTGTile;
 import mc.mod.meknt.tile.icf.ICFCasing;
@@ -225,6 +226,13 @@ public class MekNTTile {
 
       public static final TileEntityTypeRegistryObject<Centrifuge> CENTRIFUGE = REG
                   .mekBuilder(MekNTBlock.CENTRIFUGE, Centrifuge::new)
+                  .clientTicker(TileEntityMekanism::tickClient)
+                  .serverTicker(TileEntityMekanism::tickServer)
+                  .withSimple(Capabilities.CONFIG_CARD)
+                  .without(new BlockCapability[]{Capabilities.ITEM.block()}).build();
+      
+      public static final TileEntityTypeRegistryObject<Melter> MELTER = REG
+                  .mekBuilder(MekNTBlock.MELTER, Melter::new)
                   .clientTicker(TileEntityMekanism::tickClient)
                   .serverTicker(TileEntityMekanism::tickServer)
                   .withSimple(Capabilities.CONFIG_CARD)

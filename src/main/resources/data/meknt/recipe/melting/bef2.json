@@ -1,0 +1,11 @@
+{
+    "type": "meknt:melting",
+    "in": {
+        "item": "meknt:bef2",
+        "count": 1
+    },
+    "out": {
+        "id": "meknt:bef2",
+        "amount": 1000
+    }
+}

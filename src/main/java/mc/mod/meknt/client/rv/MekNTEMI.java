@@ -16,6 +16,8 @@ import mc.mod.meknt.client.rv.emi.ElectrolysisEMIRecipe;
 import mc.mod.meknt.client.rv.emi.FusionCategory;
 import mc.mod.meknt.client.rv.emi.FusionEMIRecipe;
 import mc.mod.meknt.client.rv.emi.MSREMIRecipe;
+import mc.mod.meknt.client.rv.emi.MeltingCategory;
+import mc.mod.meknt.client.rv.emi.MeltingEMIRecipe;
 import mc.mod.meknt.client.rv.emi.NucXformCategory;
 import mc.mod.meknt.client.rv.emi.NucXformEMIRecipe;
 import mc.mod.meknt.client.rv.emi.VaporDepositionCategory;
@@ -25,6 +27,7 @@ import mc.mod.meknt.recipe.Centrifugal;
 import mc.mod.meknt.recipe.Combustion;
 import mc.mod.meknt.recipe.Electrolysis;
 import mc.mod.meknt.recipe.Fusion;
+import mc.mod.meknt.recipe.Melting;
 import mc.mod.meknt.recipe.NucXform;
 import mc.mod.meknt.recipe.VaporDeposition;
 import mc.mod.meknt.reg.MekNTBlock;
@@ -40,6 +43,7 @@ public class MekNTEMI implements EmiPlugin {
     public static final FusionCategory FUSION_CAT = new FusionCategory();
     public static final CentrifugalCategory CENTRIFUGAL_CAT = new CentrifugalCategory();
     public static final VaporDepositionCategory VAPOR_DEPOSITION_CAT = new VaporDepositionCategory();
+    public static final MeltingCategory MELTING_CAT = new MeltingCategory();
 
     @Override
     public void register(EmiRegistry reg) {
@@ -101,6 +105,13 @@ public class MekNTEMI implements EmiPlugin {
 
         for (var i : rmgr.getAllRecipesFor(VaporDeposition.TYPE)) {
             reg.addRecipe(new VaporDepositionEMIRecipe(i.value(), VAPOR_DEPOSITION_CAT, i.id()));
+        }
+
+        reg.addCategory(MELTING_CAT);
+        reg.addWorkstation(MELTING_CAT, EmiStack.of(MekNTBlock.MELTER.get()));
+
+        for (var i : rmgr.getAllRecipesFor(Melting.TYPE)) {
+            reg.addRecipe(new MeltingEMIRecipe(i.value(), MELTING_CAT, i.id()));
         }
     }
 }

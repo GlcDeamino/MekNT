@@ -23,6 +23,7 @@ import mc.mod.meknt.tile.CombustionChamber;
 import mc.mod.meknt.tile.Compressor;
 import mc.mod.meknt.tile.Electrolyzer;
 import mc.mod.meknt.tile.IrradiationAssembly;
+import mc.mod.meknt.tile.Melter;
 import mc.mod.meknt.tile.PulseLaser;
 import mc.mod.meknt.tile.RTGTile;
 import mc.mod.meknt.tile.icf.ICFCasing;
@@ -45,6 +46,7 @@ import mc.mod.meknt.tile.rbmk.RBMKLogicAdapter;
 import mc.mod.meknt.tile.rbmk.RBMKPort;
 import mekanism.common.attachments.component.AttachedEjector;
 import mekanism.common.attachments.containers.ContainerType;
+import mekanism.common.attachments.containers.fluid.FluidTanksBuilder;
 import mekanism.common.attachments.containers.chemical.ChemicalTanksBuilder;
 import mekanism.common.attachments.containers.item.ItemSlotsBuilder;
 import mekanism.common.block.BlockOre;
@@ -67,7 +69,6 @@ import mekanism.common.tile.TileEntityChemicalTank.GasMode;
 import mekanism.common.tile.machine.TileEntityElectrolyticSeparator;
 import mekanism.common.tile.machine.TileEntityIsotopicCentrifuge;
 import mekanism.generators.common.content.blocktype.Generator;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -335,6 +336,29 @@ public final class MekNTBlock {
                                                                         .addChemicalFillSlot(0)
                                                                         .addChemicalDrainSlot(1)
                                                                         .addChemicalDrainSlot(2)
+                                                                        .addEnergy()
+                                                                        .build()));
+
+        public static final BlockRegistryObject<BlockTileModel<Melter, Machine<Melter>>, ItemBlockTooltip<BlockTileModel<Melter, Machine<Melter>>>> MELTER = REG.MEK
+                        .register(
+                                        "melter",
+                                        () -> new BlockTileModel<>(NTBlockDef.MELTER,
+                                                        properties -> properties.mapColor(
+                                                                        BlockResourceInfo.STEEL.getMapColor())),
+                                        (block, properties) -> new ItemBlockTooltip<>(block, true, properties
+                                                        .component(MekanismDataComponents.EJECTOR,
+                                                                        AttachedEjector.DEFAULT)
+                                                        .component(MekanismDataComponents.SIDE_CONFIG,
+                                                                        NTAttachDef.MELTER)))
+                        .forItemHolder(holder -> holder
+                                        .addAttachmentOnlyContainers(ContainerType.FLUID, () -> FluidTanksBuilder
+                                                                .builder()
+                                                                .addBasic(24000)
+                                                                .build()
+                                                        )
+                                        .addAttachmentOnlyContainers(ContainerType.ITEM,
+                                                        () -> ItemSlotsBuilder.builder()
+                                                                        
                                                                         .addEnergy()
                                                                         .build()));
 

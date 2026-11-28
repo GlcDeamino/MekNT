@@ -27,6 +27,14 @@ public class Melting extends MekanismRecipe<SingleRecipeInput> {
         return util.copy(m_out);
     }
 
+    public int in_amount() {
+        return in().ingredient().count();
+    }
+
+    public int out_amount() {
+        return out().getAmount();
+    }
+
     public Melting(ItemStackIngredient in, FluidStack out) {
         m_in = in;
         m_out = out;

@@ -7,6 +7,7 @@ import mc.mod.meknt.tile.Centrifuge;
 import mc.mod.meknt.tile.CombustionChamber;
 import mc.mod.meknt.tile.Compressor;
 import mc.mod.meknt.tile.Electrolyzer;
+import mc.mod.meknt.tile.Melter;
 import mc.mod.meknt.tile.RTGTile;
 import mc.mod.meknt.tile.icf.ICFCasing;
 import mc.mod.meknt.tile.mcf.MCFCasing;
@@ -75,4 +76,6 @@ public class MekNTContainer {
             .custom("electrolyzer", Electrolyzer.class).build();
     public static final ContainerTypeRegistryObject<MekanismTileContainer<Centrifuge>> CENTRIFUGE = REG
             .custom("centrifuge", Centrifuge.class).build();
+    public static final ContainerTypeRegistryObject<MekanismTileContainer<Melter>> MELTER = REG
+            .custom("melter", Melter.class).build();
 }

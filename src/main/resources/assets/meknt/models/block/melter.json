@@ -1,0 +1,12 @@
+{
+  "parent": "mekanism:block/machine",
+  "textures": {
+    "sides": "meknt:block/melter/side",
+    "front": "meknt:block/melter/front",
+    "west": "meknt:block/melter/side",
+    "east": "meknt:block/melter/side",
+    "south": "meknt:block/melter/back",
+    "up": "meknt:block/melter/top",
+    "down": "meknt:block/melter/bottom"
+  }
+}

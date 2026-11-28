@@ -14,6 +14,7 @@ import mc.mod.meknt.tile.CombustionChamber;
 import mc.mod.meknt.tile.Compressor;
 import mc.mod.meknt.tile.Electrolyzer;
 import mc.mod.meknt.tile.IrradiationAssembly;
+import mc.mod.meknt.tile.Melter;
 import mc.mod.meknt.tile.PulseLaser;
 import mc.mod.meknt.tile.RTGTile;
 import mc.mod.meknt.tile.msr.MSRCasing;
@@ -319,14 +320,25 @@ public class NTBlockDef {
         public static final Machine<Centrifuge> CENTRIFUGE = MachineBuilder
                         .createMachine(() -> MekNTTile.CENTRIFUGE, MekNTLang.CENTRIFUGE)
                         .withGui(() -> MekNTContainer.CENTRIFUGE, MekNTLang.CENTRIFUGE)
-                        .withEnergyConfig(() -> MathUtils.multiplyClamped(2, ChemicalUtil.hydrogenEnergyDensity()),
-                                        MekanismConfig.storage.electrolyticSeparator)
+                        .withEnergyConfig(() -> MekanismConfig.storage.isotopicCentrifuge.getAsLong())
                         .withSupportedUpgrades(new Upgrade[] { Upgrade.SPEED, Upgrade.ENERGY, NTUpgradeDef.OVERLOAD })
                         .withSideConfig(TransmissionType.CHEMICAL, TransmissionType.ITEM, TransmissionType.ENERGY)
                         .withCustomShape(NTShapeDef.CENTRIFUGE)
                         .withComputerSupport("centrifuge")
                         .with(new Attribute[] { NTBoundingDef.B121 })
                         .withSound(MekanismSounds.ISOTOPIC_CENTRIFUGE)
+                        .replace(new Attribute[] { Attributes.ACTIVE })
+                        .build();
+
+        public static final Machine<Melter> MELTER = MachineBuilder
+                        .createMachine(() -> MekNTTile.MELTER, MekNTLang.MELTER)
+                        .withGui(() -> MekNTContainer.MELTER, MekNTLang.MELTER)
+                        .withEnergyConfig(() -> MekanismConfig.storage.energizedSmelter.getAsLong())
+                        .withSupportedUpgrades(new Upgrade[] { Upgrade.SPEED, Upgrade.ENERGY })
+                        .withSideConfig(TransmissionType.FLUID, TransmissionType.ITEM)
+                        .withCustomShape(NTShapeDef.BLOCK)
+                        .withComputerSupport("melter")
+                        .withSound(MekanismSounds.ENERGIZED_SMELTER)
                         .replace(new Attribute[] { Attributes.ACTIVE })
                         .build();
 

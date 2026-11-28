@@ -89,7 +89,8 @@ public enum MekNTLang implements ILangEntry {
     OVERLOAD("misc", "overload"), 
     DESC_DEPLETED_URANIUM("desc", "depleted_uranium"), 
     HOLIDAY_SIGNATURE("meknt", "holiday_signature"),
-    ARC_FURNACE("arc_furnace", "arc_furnace"), 
+    ARC_FURNACE("block", "arc_furnace"), 
+    MELTER("block", "melter"),
     DESC_BERYLIUM_BLOCK("desc", "berylium_block");
 
     private final String key;

@@ -8,6 +8,7 @@ import mc.mod.meknt.client.gui.GUICentrifuge;
 import mc.mod.meknt.client.gui.GUICombustionChamber;
 import mc.mod.meknt.client.gui.GUICompressor;
 import mc.mod.meknt.client.gui.GUIElectrolyzer;
+import mc.mod.meknt.client.gui.GUIMelter;
 import mc.mod.meknt.client.gui.GUIRTG;
 import mc.mod.meknt.client.gui.icf.GUIICF;
 import mc.mod.meknt.client.gui.mcf.GUIMCF;
@@ -78,6 +79,7 @@ public class MekNTClient {
         ClientRegistrationUtil.registerScreen(event, MekNTContainer.ELECTROLYZER, GUIElectrolyzer::new);
         ClientRegistrationUtil.registerScreen(event, MekNTContainer.CENTRIFUGE, GUICentrifuge::new);
         ClientRegistrationUtil.registerScreen(event, MekNTContainer.CVD_CHAMBER, GUICVDChamber::new);
+        ClientRegistrationUtil.registerScreen(event, MekNTContainer.MELTER, GUIMelter::new);
     }
 
     @SuppressWarnings("null")
