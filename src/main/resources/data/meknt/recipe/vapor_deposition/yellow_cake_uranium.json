@@ -1,0 +1,19 @@
+{
+    "type": "meknt:vapor_deposition",
+    "in1": {
+        "amount": 2000,
+        "chemical": "mekanism:hydrogen"
+    },
+    "in3": {
+        "count": 1,
+        "item": "mekanism:yellow_cake_uranium"
+    },
+    "out_solid": {
+        "count": 3,
+        "id": "meknt:uo2"
+    },
+    "out_chem": {
+        "amount": 2000,
+        "id": "mekanism:water_vapor"
+    }
+}

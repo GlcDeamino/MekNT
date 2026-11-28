@@ -13,6 +13,8 @@ import mc.mod.meknt.recipe.Compress;
 import mc.mod.meknt.recipe.CompressSer;
 import mc.mod.meknt.recipe.NucXform;
 import mc.mod.meknt.recipe.NucXformSer;
+import mc.mod.meknt.recipe.VaporDeposition;
+import mc.mod.meknt.recipe.VaporDepositionSer;
 import mc.mod.meknt.recipe.Electrolysis;
 import mc.mod.meknt.recipe.ElectrolysisSer;
 import mc.mod.meknt.recipe.Fusion;
@@ -79,4 +81,5 @@ public class MekNTRecipe {
     public static final RecipeHolder<Fusion, FusionSer> FUSION = REG.reg("fusion", () -> Fusion.TYPE, () -> FusionSer.SER);
     public static final RecipeHolder<Centrifugal, CentrifugalSer> CENTRIFUGAL = REG.reg("centrifugal", () -> Centrifugal.TYPE, () -> CentrifugalSer.SER);
     public static final RecipeHolder<ArcfProcess, ArcfProcessSer> ARCF_PROCESS = REG.reg("arcf_process", () -> ArcfProcess.TYPE, () -> ArcfProcessSer.SER);
+    public static final RecipeHolder<VaporDeposition, VaporDepositionSer> VAPOR_DEPOSITION = REG.reg("vapor_deposition", () -> VaporDeposition.TYPE, () -> VaporDepositionSer.SER);
 }

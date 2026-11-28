@@ -6,7 +6,7 @@ import mekanism.api.recipes.vanilla_input.FluidRecipeInput;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 
-public record ElectrolysisRecipeInput(
+public record ElectrolysisInput(
         ChemicalStack chemical,
         FluidStack fluid
 ) implements ChemicalRecipeInput, FluidRecipeInput {

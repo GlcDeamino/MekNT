@@ -16,6 +16,7 @@ import mc.mod.meknt.consts.NTResDef;
 import mc.mod.meknt.consts.NTResBlockDef;
 import mc.mod.meknt.consts.NTResInfoDef;
 import mc.mod.meknt.tile.ArcFurnace;
+import mc.mod.meknt.tile.CVDChamber;
 import mc.mod.meknt.tile.Centrifuge;
 import mc.mod.meknt.tile.CombustionChamber;
 import mc.mod.meknt.tile.Compressor;
@@ -288,6 +289,23 @@ public final class MekNTBlock {
                                                         .addEnergy()
                                                         .build()));
 
+        public static final BlockRegistryObject<BlockTileModel<CVDChamber, Machine<CVDChamber>>, ItemBlockTooltip<BlockTileModel<CVDChamber, Machine<CVDChamber>>>> CVD_CHAMBER = REG.MEK
+                        .register(
+                                        "cvd_chamber",
+                                        () -> new BlockTileModel<>(NTBlockDef.CVD_CHAMBER,
+                                                        properties -> properties.mapColor(
+                                                                        BlockResourceInfo.STEEL.getMapColor())),
+                                        (block, properties) -> new ItemBlockTooltip<>(block, true, properties
+                                                        .component(MekanismDataComponents.DUMP_MODE, GasMode.IDLE)
+                                                        .component(MekanismDataComponents.EJECTOR,
+                                                                        AttachedEjector.DEFAULT)
+                                                        .component(MekanismDataComponents.SIDE_CONFIG,
+                                                                        NTAttachDef.CVD_CHAMBER)))
+                        .forItemHolder(h -> h.addAttachmentOnlyContainers(ContainerType.ITEM,
+                                        () -> ItemSlotsBuilder.builder()
+                                                        .addEnergy()
+                                                        .build()));
+
         @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockTileModel<Electrolyzer, Machine<Electrolyzer>>, ItemBlockTooltip<BlockTileModel<Electrolyzer, Machine<Electrolyzer>>>> ELECTROLYZER = REG.MEK
                         .register(
@@ -302,7 +320,7 @@ public final class MekNTBlock {
                                                         .component(MekanismDataComponents.EJECTOR,
                                                                         AttachedEjector.DEFAULT)
                                                         .component(MekanismDataComponents.SIDE_CONFIG,
-                                                                        NTAttachDef.GAS_ELECTROLYZER)))
+                                                                        NTAttachDef.ELECTROLYZER)))
                         .forItemHolder(holder -> holder
                                         .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder
                                                         .builder()
@@ -355,7 +373,8 @@ public final class MekNTBlock {
                                         (properties) -> properties.mapColor(MapColor.METAL).noOcclusion()));
 
         public static final BlockRegistryObject<DiepiLeadBlock, ItemBlockTooltip<DiepiLeadBlock>> DEPLETED_URANIUM_BLOCK = REG
-                        .registerDetails("depleted_uranium", () -> new DiepiLeadBlock(BlockBehaviour.Properties.of(), MekNTLang.DESC_DEPLETED_URANIUM));
+                        .registerDetails("depleted_uranium", () -> new DiepiLeadBlock(BlockBehaviour.Properties.of(),
+                                        MekNTLang.DESC_DEPLETED_URANIUM));
 
         static {
                 OreType.values();

@@ -18,12 +18,15 @@ import mc.mod.meknt.client.rv.emi.FusionEMIRecipe;
 import mc.mod.meknt.client.rv.emi.MSREMIRecipe;
 import mc.mod.meknt.client.rv.emi.NucXformCategory;
 import mc.mod.meknt.client.rv.emi.NucXformEMIRecipe;
+import mc.mod.meknt.client.rv.emi.VaporDepositionCategory;
+import mc.mod.meknt.client.rv.emi.VaporDepositionEMIRecipe;
 import mc.mod.meknt.recipe.Compress;
 import mc.mod.meknt.recipe.Centrifugal;
 import mc.mod.meknt.recipe.Combustion;
 import mc.mod.meknt.recipe.Electrolysis;
 import mc.mod.meknt.recipe.Fusion;
 import mc.mod.meknt.recipe.NucXform;
+import mc.mod.meknt.recipe.VaporDeposition;
 import mc.mod.meknt.reg.MekNTBlock;
 import mekanism.client.recipe_viewer.emi.MekanismEmi;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
@@ -36,6 +39,7 @@ public class MekNTEMI implements EmiPlugin {
     public static final ElectrolysisCategory ELECTROLYSIS_CAT = new ElectrolysisCategory();
     public static final FusionCategory FUSION_CAT = new FusionCategory();
     public static final CentrifugalCategory CENTRIFUGAL_CAT = new CentrifugalCategory();
+    public static final VaporDepositionCategory VAPOR_DEPOSITION_CAT = new VaporDepositionCategory();
 
     @Override
     public void register(EmiRegistry reg) {
@@ -90,6 +94,13 @@ public class MekNTEMI implements EmiPlugin {
 
         for (var i : rmgr.getAllRecipesFor(Centrifugal.TYPE)) {
             reg.addRecipe(new CentrifugalEMIRecipe(i.value(), CENTRIFUGAL_CAT, i.id()));
+        }
+
+        reg.addCategory(VAPOR_DEPOSITION_CAT);
+        reg.addWorkstation(VAPOR_DEPOSITION_CAT, EmiStack.of(MekNTBlock.CVD_CHAMBER.get()));
+
+        for (var i : rmgr.getAllRecipesFor(VaporDeposition.TYPE)) {
+            reg.addRecipe(new VaporDepositionEMIRecipe(i.value(), VAPOR_DEPOSITION_CAT, i.id()));
         }
     }
 }

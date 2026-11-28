@@ -2,6 +2,7 @@ package mc.mod.meknt.reg;
 
 import mc.mod.meknt.MekNT;
 import mc.mod.meknt.tile.ArcFurnace;
+import mc.mod.meknt.tile.CVDChamber;
 import mc.mod.meknt.tile.Centrifuge;
 import mc.mod.meknt.tile.CombustionChamber;
 import mc.mod.meknt.tile.Compressor;
@@ -203,6 +204,13 @@ public class MekNTTile {
 
       public static final TileEntityTypeRegistryObject<CombustionChamber> COMBUSTION_CHAMBER = REG
                   .mekBuilder(MekNTBlock.COMBUSTION_CHAMBER, CombustionChamber::new)
+                  .clientTicker(TileEntityMekanism::tickClient)
+                  .serverTicker(TileEntityMekanism::tickServer)
+                  .withSimple(Capabilities.CONFIG_CARD)
+                  .without(new BlockCapability[]{Capabilities.ITEM.block()}).build();
+
+      public static final TileEntityTypeRegistryObject<CVDChamber> CVD_CHAMBER = REG
+                  .mekBuilder(MekNTBlock.CVD_CHAMBER, CVDChamber::new)
                   .clientTicker(TileEntityMekanism::tickClient)
                   .serverTicker(TileEntityMekanism::tickServer)
                   .withSimple(Capabilities.CONFIG_CARD)

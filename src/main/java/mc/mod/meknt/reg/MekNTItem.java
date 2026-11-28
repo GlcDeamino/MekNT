@@ -43,6 +43,11 @@ public class MekNTItem {
     public static final ItemRegistryObject<Item> UO2 = REG.register("uo2");
     public static final ItemRegistryObject<Item> UF4 = REG.register("uf4");
 
+    public static final ItemRegistryObject<Item> ENRICHED_UF4 = REG.register("enriched_uf4");
+    public static final ItemRegistryObject<Item> DEPLETED_UF4 = REG.register("depleted_uf4");
+    public static final ItemRegistryObject<Item> ENRICHED_UO2 = REG.register("enriched_uo2");
+    public static final ItemRegistryObject<Item> DEPLETED_UO2 = REG.register("depleted_uo2");
+
     public static final ItemRegistryObject<Item> DEPLETED_URANIUM_INGOT = REG.register("depleted_uranium_ingot");
     public static final ItemRegistryObject<Item> DEPLETED_URANIUM_NUGGET = REG.register("depleted_uranium_nugget");
     public static final ItemRegistryObject<Jinkela> JINKELA = REG.registerItem("jinkela", Jinkela::new);

@@ -16,7 +16,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.fluids.FluidStack;
 
-public class Electrolysis extends MekanismRecipe<ElectrolysisRecipeInput> implements Predicate<ElectrolysisRecipeInput> {
+public class Electrolysis extends MekanismRecipe<ElectrolysisInput> implements Predicate<ElectrolysisInput> {
     public static final RecipeType<Electrolysis> TYPE = RecipeType.simple(MekNT.res("electrolysis"));
 
     @Nullable
@@ -119,13 +119,13 @@ public class Electrolysis extends MekanismRecipe<ElectrolysisRecipeInput> implem
     }
 
     @Override
-    public boolean matches(@Nonnull ElectrolysisRecipeInput input, @Nonnull Level l) {
+    public boolean matches(@Nonnull ElectrolysisInput input, @Nonnull Level l) {
         return test(input);
     }
 
     @SuppressWarnings("null")
     @Override
-    public boolean test(@Nonnull ElectrolysisRecipeInput input) {
+    public boolean test(@Nonnull ElectrolysisInput input) {
         if (!validInput()) return false;
         if (m_inChem != null) {
             return !input.chemical().isEmpty() && m_inChem.test(input.chemical());

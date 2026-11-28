@@ -3,6 +3,7 @@ package mc.mod.meknt.reg;
 import mc.mod.meknt.MekNT;
 import mc.mod.meknt.client.er.NukeRenderer;
 import mc.mod.meknt.client.gui.GUIArcFurnace;
+import mc.mod.meknt.client.gui.GUICVDChamber;
 import mc.mod.meknt.client.gui.GUICentrifuge;
 import mc.mod.meknt.client.gui.GUICombustionChamber;
 import mc.mod.meknt.client.gui.GUICompressor;
@@ -76,6 +77,7 @@ public class MekNTClient {
         ClientRegistrationUtil.registerScreen(event, MekNTContainer.COMBUSTION_CHAMBER, GUICombustionChamber::new);
         ClientRegistrationUtil.registerScreen(event, MekNTContainer.ELECTROLYZER, GUIElectrolyzer::new);
         ClientRegistrationUtil.registerScreen(event, MekNTContainer.CENTRIFUGE, GUICentrifuge::new);
+        ClientRegistrationUtil.registerScreen(event, MekNTContainer.CVD_CHAMBER, GUICVDChamber::new);
     }
 
     @SuppressWarnings("null")

@@ -1,0 +1,12 @@
+{
+  "parent": "mekanism:block/machine",
+  "textures": {
+    "sides": "meknt:block/cvd_chamber/right",
+    "front": "meknt:block/cvd_chamber/front",
+    "west": "meknt:block/cvd_chamber/right",
+    "east": "meknt:block/cvd_chamber/left",
+    "south": "meknt:block/cvd_chamber/back",
+    "up": "meknt:block/cvd_chamber/top",
+    "down": "meknt:block/cvd_chamber/bottom"
+  }
+}

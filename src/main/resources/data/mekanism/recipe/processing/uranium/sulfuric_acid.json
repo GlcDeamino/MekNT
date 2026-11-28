@@ -1,0 +1,15 @@
+{
+  "type": "mekanism:chemical_infusing",
+  "left_input": {
+    "amount": 1,
+    "chemical": "meknt:invalid"
+  },
+  "output": {
+    "amount": 2,
+    "id": "meknt:invalid"
+  },
+  "right_input": {
+    "amount": 1,
+    "chemical": "meknt:invalid"
+  }
+}

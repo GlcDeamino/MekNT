@@ -140,6 +140,8 @@ public class MekNTFluid {
         }
     }
 
+    public static final FluidRegistryGroup.FluidReg INVALID = REG.register("invalid", 0, props -> props.descriptionId("fluid.meknt.invalid"));
+
     public static final FluidRegistryGroup.FluidReg HE_L = REG.register("he_l", 0xffff8080, props -> props
             .descriptionId("fluid.meknt.he_l")
             .temperature(4)

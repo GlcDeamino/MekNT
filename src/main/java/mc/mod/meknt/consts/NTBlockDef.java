@@ -8,6 +8,7 @@ import mc.mod.meknt.base.Supply;
 import mc.mod.meknt.reg.MekNTContainer;
 import mc.mod.meknt.reg.MekNTTile;
 import mc.mod.meknt.tile.ArcFurnace;
+import mc.mod.meknt.tile.CVDChamber;
 import mc.mod.meknt.tile.Centrifuge;
 import mc.mod.meknt.tile.CombustionChamber;
 import mc.mod.meknt.tile.Compressor;
@@ -288,6 +289,17 @@ public class NTBlockDef {
                         .withSupportedUpgrades(new Upgrade[] { Upgrade.SPEED })
                         .withCustomShape(NTShapeDef.BLOCK)
                         .withComputerSupport("combustionChamber")
+                        .replace(new Attribute[] { Attributes.ACTIVE })
+                        .build();
+
+        public static final Machine<CVDChamber> CVD_CHAMBER = MachineBuilder
+                        .createMachine(() -> MekNTTile.CVD_CHAMBER, MekNTLang.DESC_CVD_CHAMBER)
+                        .withGui(() -> MekNTContainer.CVD_CHAMBER, MekNTLang.CVD_CHAMBER)
+                        .withEnergyConfig(Supply.const_long(640000l))
+                        .withSupportedUpgrades(new Upgrade[] { Upgrade.SPEED })
+                        .withCustomShape(NTShapeDef.BLOCK)
+                        .withComputerSupport("combustionChamber")
+                        .withSideConfig(TransmissionType.CHEMICAL, TransmissionType.ITEM)
                         .replace(new Attribute[] { Attributes.ACTIVE })
                         .build();
 
