@@ -11,11 +11,10 @@ import mc.mod.meknt.block.DiepiLeadBlock;
 import mc.mod.meknt.block.MCFBoundingBlock;
 import mc.mod.meknt.block.MCFCoreBlock;
 import mc.mod.meknt.block.NukeBlock;
-import mc.mod.meknt.consts.NTAttachDef;
-import mc.mod.meknt.consts.NTBlockDef;
-import mc.mod.meknt.consts.NTResDef;
-import mc.mod.meknt.consts.NTResBlockDef;
-import mc.mod.meknt.consts.NTResInfoDef;
+import mc.mod.meknt.consts.MekNTAttach;
+import mc.mod.meknt.consts.MekNTRes;
+import mc.mod.meknt.consts.MekNTResBlock;
+import mc.mod.meknt.consts.MekNTResInfo;
 import mc.mod.meknt.tile.ArcFurnace;
 import mc.mod.meknt.tile.CVDChamber;
 import mc.mod.meknt.tile.Centrifuge;
@@ -24,6 +23,7 @@ import mc.mod.meknt.tile.Compressor;
 import mc.mod.meknt.tile.Electrolyzer;
 import mc.mod.meknt.tile.IrradiationAssembly;
 import mc.mod.meknt.tile.Melter;
+import mc.mod.meknt.tile.Mixer;
 import mc.mod.meknt.tile.PulseLaser;
 import mc.mod.meknt.tile.RTGTile;
 import mc.mod.meknt.tile.icf.ICFCasing;
@@ -113,7 +113,7 @@ public final class MekNTBlock {
         @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockTileModel<RTGTile, Generator<RTGTile>>, ItemBlockTooltip<BlockTileModel<RTGTile, Generator<RTGTile>>>> RTG = REG
                         .registerDetails("rtg",
-                                        () -> new BlockTileModel<>(NTBlockDef.RTG,
+                                        () -> new BlockTileModel<>(MekNTBlockType.RTG,
                                                         properties -> properties.mapColor(MapColor.METAL)))
                         .forItemHolder(holder -> holder.addAttachmentOnlyContainers(ContainerType.ITEM,
                                         () -> ItemSlotsBuilder.builder().addEnergy().build()));
@@ -122,81 +122,81 @@ public final class MekNTBlock {
         @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockBasicMultiblock<MSRCasing>, ItemBlockTooltip<BlockBasicMultiblock<MSRCasing>>> MSR_CASING = REG
                         .registerDetails(
-                                        "msr_casing", () -> new BlockBasicMultiblock<>(NTBlockDef.MSR_CASING,
+                                        "msr_casing", () -> new BlockBasicMultiblock<>(MekNTBlockType.MSR_CASING,
                                                         properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
 
         @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockBasicMultiblock<MSRPort>, ItemBlockTooltip<BlockBasicMultiblock<MSRPort>>> MSR_PORT = REG
                         .registerDetails(
-                                        "msr_port", () -> new BlockBasicMultiblock<>(NTBlockDef.MSR_PORT,
+                                        "msr_port", () -> new BlockBasicMultiblock<>(MekNTBlockType.MSR_PORT,
                                                         properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
 
         @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockBasicMultiblock<MSRLogicAdapter>, ItemBlockTooltip<BlockBasicMultiblock<MSRLogicAdapter>>> MSR_LOGIC_ADAPTER = REG
                         .registerDetails(
                                         "msr_logic_adapter",
-                                        () -> new BlockBasicMultiblock<>(NTBlockDef.MSR_LOGIC_ADAPTER,
+                                        () -> new BlockBasicMultiblock<>(MekNTBlockType.MSR_LOGIC_ADAPTER,
                                                         properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
 
         // PWR
         @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockBasicMultiblock<PWRCasing>, ItemBlockTooltip<BlockBasicMultiblock<PWRCasing>>> PWR_CASING = REG
                         .registerDetails(
-                                        "pwr_casing", () -> new BlockBasicMultiblock<>(NTBlockDef.PWR_CASING,
+                                        "pwr_casing", () -> new BlockBasicMultiblock<>(MekNTBlockType.PWR_CASING,
                                                         properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
 
         @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockBasicMultiblock<PWRPort>, ItemBlockTooltip<BlockBasicMultiblock<PWRPort>>> PWR_PORT = REG
                         .registerDetails(
-                                        "pwr_port", () -> new BlockBasicMultiblock<>(NTBlockDef.PWR_PORT,
+                                        "pwr_port", () -> new BlockBasicMultiblock<>(MekNTBlockType.PWR_PORT,
                                                         properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
 
         @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockBasicMultiblock<PWRLogicAdapter>, ItemBlockTooltip<BlockBasicMultiblock<PWRLogicAdapter>>> PWR_LOGIC_ADAPTER = REG
                         .registerDetails(
                                         "pwr_logic_adapter",
-                                        () -> new BlockBasicMultiblock<>(NTBlockDef.PWR_LOGIC_ADAPTER,
+                                        () -> new BlockBasicMultiblock<>(MekNTBlockType.PWR_LOGIC_ADAPTER,
                                                         properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
 
         // RBMK
         @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockBasicMultiblock<RBMKCasing>, ItemBlockTooltip<BlockBasicMultiblock<RBMKCasing>>> RBMK_CASING = REG
                         .registerDetails(
-                                        "rbmk_casing", () -> new BlockBasicMultiblock<>(NTBlockDef.RBMK_CASING,
+                                        "rbmk_casing", () -> new BlockBasicMultiblock<>(MekNTBlockType.RBMK_CASING,
                                                         properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
 
         @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockBasicMultiblock<RBMKPort>, ItemBlockTooltip<BlockBasicMultiblock<RBMKPort>>> RBMK_PORT = REG
                         .registerDetails(
-                                        "rbmk_port", () -> new BlockBasicMultiblock<>(NTBlockDef.RBMK_PORT,
+                                        "rbmk_port", () -> new BlockBasicMultiblock<>(MekNTBlockType.RBMK_PORT,
                                                         properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
 
         @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockBasicMultiblock<RBMKLogicAdapter>, ItemBlockTooltip<BlockBasicMultiblock<RBMKLogicAdapter>>> RBMK_LOGIC_ADAPTER = REG
                         .registerDetails(
                                         "rbmk_logic_adapter",
-                                        () -> new BlockBasicMultiblock<>(NTBlockDef.RBMK_LOGIC_ADAPTER,
+                                        () -> new BlockBasicMultiblock<>(MekNTBlockType.RBMK_LOGIC_ADAPTER,
                                                         properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
 
         @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockBasicMultiblock<ICFCasing>, ItemBlockTooltip<BlockBasicMultiblock<ICFCasing>>> ICF_CASING = REG
-                        .registerDetails("icf_casing", () -> new BlockBasicMultiblock<>(NTBlockDef.ICF_CASING,
+                        .registerDetails("icf_casing", () -> new BlockBasicMultiblock<>(MekNTBlockType.ICF_CASING,
                                         (prop) -> prop.mapColor(MapColor.METAL)));
 
         @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockBasicMultiblock<ICFCtrl>, ItemBlockTooltip<BlockBasicMultiblock<ICFCtrl>>> ICF_CTRL = REG
-                        .registerDetails("icf_ctrl", () -> new BlockBasicMultiblock<>(NTBlockDef.ICF_CTRL,
+                        .registerDetails("icf_ctrl", () -> new BlockBasicMultiblock<>(MekNTBlockType.ICF_CTRL,
                                         (prop) -> prop.mapColor(MapColor.METAL)));
 
         @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockBasicMultiblock<ICFPort>, ItemBlockTooltip<BlockBasicMultiblock<ICFPort>>> ICF_PORT = REG
-                        .registerDetails("icf_port", () -> new BlockBasicMultiblock<>(NTBlockDef.ICF_PORT,
+                        .registerDetails("icf_port", () -> new BlockBasicMultiblock<>(MekNTBlockType.ICF_PORT,
                                         (prop) -> prop.mapColor(MapColor.METAL)));
 
         @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockBasicMultiblock<ICFFocusMatrix>, ItemBlockTooltip<BlockBasicMultiblock<ICFFocusMatrix>>> ICF_FOCUS_MATRIX = REG
                         .registerDetails("icf_focus_matrix", () -> new BlockBasicMultiblock<>(
-                                        NTBlockDef.ICF_FOCUS_MATRIX,
+                                        MekNTBlockType.ICF_FOCUS_MATRIX,
                                         (prop) -> prop.mapColor(MapColor.NONE).noOcclusion()
                                                         .isSuffocating(BlockStateHelper.NEVER_PREDICATE)
                                                         .isViewBlocking(BlockStateHelper.NEVER_PREDICATE)
@@ -204,44 +204,44 @@ public final class MekNTBlock {
 
         @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockBasicMultiblock<MCFCasing>, ItemBlockTooltip<BlockBasicMultiblock<MCFCasing>>> MCF_CASING = REG
-                        .registerDetails("mcf_casing", () -> new BlockBasicMultiblock<>(NTBlockDef.MCF_CASING,
+                        .registerDetails("mcf_casing", () -> new BlockBasicMultiblock<>(MekNTBlockType.MCF_CASING,
                                         (prop) -> prop.mapColor(MapColor.METAL)));
 
         @SuppressWarnings("null")
         public static final BlockRegistryObject<MCFCoreBlock, ItemBlockTooltip<MCFCoreBlock>> MCF_CORE = REG
-                        .registerDetails("mcf_core", () -> new MCFCoreBlock(NTBlockDef.MCF_CORE,
+                        .registerDetails("mcf_core", () -> new MCFCoreBlock(MekNTBlockType.MCF_CORE,
                                         (prop) -> prop.mapColor(MapColor.METAL)));
 
         @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockBasicMultiblock<MCFConnector>, ItemBlockTooltip<BlockBasicMultiblock<MCFConnector>>> MCF_CONNECTOR = REG
-                        .registerDetails("mcf_connector", () -> new BlockBasicMultiblock<>(NTBlockDef.MCF_CONNECTOR,
+                        .registerDetails("mcf_connector", () -> new BlockBasicMultiblock<>(MekNTBlockType.MCF_CONNECTOR,
                                         (prop) -> prop.mapColor(MapColor.METAL).noOcclusion()));
 
         @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockBasicMultiblock<MCFStellartorCoil>, ItemBlockTooltip<BlockBasicMultiblock<MCFStellartorCoil>>> MCF_STELLARTOR_COIL = REG
                         .registerDetails("mcf_stellartor_coil",
-                                        () -> new BlockBasicMultiblock<>(NTBlockDef.MCF_STELLARTOR_COIL,
+                                        () -> new BlockBasicMultiblock<>(MekNTBlockType.MCF_STELLARTOR_COIL,
                                                         (prop) -> prop.mapColor(MapColor.METAL)));
 
         @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockBasicMultiblock<MCFTransformerCoil>, ItemBlockTooltip<BlockBasicMultiblock<MCFTransformerCoil>>> MCF_TRANSFORMER_COIL = REG
                         .registerDetails("mcf_transformer_coil",
-                                        () -> new BlockBasicMultiblock<>(NTBlockDef.MCF_TRANSFORMER_COIL,
+                                        () -> new BlockBasicMultiblock<>(MekNTBlockType.MCF_TRANSFORMER_COIL,
                                                         (prop) -> prop.mapColor(MapColor.METAL)));
 
         @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockBasicMultiblock<MCFPort>, ItemBlockTooltip<BlockBasicMultiblock<MCFPort>>> MCF_PORT = REG
-                        .registerDetails("mcf_port", () -> new BlockBasicMultiblock<>(NTBlockDef.MCF_PORT,
+                        .registerDetails("mcf_port", () -> new BlockBasicMultiblock<>(MekNTBlockType.MCF_PORT,
                                         (prop) -> prop.mapColor(MapColor.METAL)));
 
         @SuppressWarnings("null")
         public static final DeferredBlock<MCFBoundingBlock> MCF_BOUNDING = REG.VANILLA
-                        .register("mcf_bounding", () -> new MCFBoundingBlock(NTBlockDef.MCF_BOUNDING,
+                        .register("mcf_bounding", () -> new MCFBoundingBlock(MekNTBlockType.MCF_BOUNDING,
                                         (prop) -> prop.mapColor(MapColor.METAL)));
 
         @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockTileModel<PulseLaser, BlockTypeTile<PulseLaser>>, ItemBlockTooltip<BlockTileModel<PulseLaser, BlockTypeTile<PulseLaser>>>> PULSE_LASER = REG
-                        .registerDetails("pulse_laser", () -> new BlockTileModel<>(NTBlockDef.PULSE_LASER,
+                        .registerDetails("pulse_laser", () -> new BlockTileModel<>(MekNTBlockType.PULSE_LASER,
                                         prop -> prop.mapColor(BlockResourceInfo.STEEL.getMapColor()).noOcclusion()));
 
         @SuppressWarnings("null")
@@ -253,7 +253,7 @@ public final class MekNTBlock {
         public static final BlockRegistryObject<BlockTileModel<ArcFurnace, Machine<ArcFurnace>>, ItemBlockTooltip<BlockTileModel<ArcFurnace, Machine<ArcFurnace>>>> ARC_FURNACE = REG
                         .registerDetails(
                                         "arc_furnace",
-                                        () -> new BlockTileModel<>(NTBlockDef.ARC_FURNACE,
+                                        () -> new BlockTileModel<>(MekNTBlockType.ARC_FURNACE,
                                                         prop -> prop
                                                                         .mapColor(MapColor.METAL).noOcclusion()))
                         .forItemHolder(h -> h.addAttachmentOnlyContainers(ContainerType.ITEM,
@@ -267,7 +267,7 @@ public final class MekNTBlock {
         public static final BlockRegistryObject<BlockTileModel<Compressor, Machine<Compressor>>, ItemBlockTooltip<BlockTileModel<Compressor, Machine<Compressor>>>> COMPRESSOR = REG
                         .registerDetails(
                                         "compressor",
-                                        () -> new BlockTileModel<>(NTBlockDef.COMPRESSOR,
+                                        () -> new BlockTileModel<>(MekNTBlockType.COMPRESSOR,
                                                         prop -> prop.mapColor(MapColor.METAL).noOcclusion()))
                         .forItemHolder(h -> h.addAttachmentOnlyContainers(ContainerType.ITEM,
                                         () -> ItemSlotsBuilder.builder()
@@ -280,7 +280,7 @@ public final class MekNTBlock {
         public static final BlockRegistryObject<BlockTileModel<CombustionChamber, Machine<CombustionChamber>>, ItemBlockTooltip<BlockTileModel<CombustionChamber, Machine<CombustionChamber>>>> COMBUSTION_CHAMBER = REG
                         .registerDetails(
                                         "combustion_chamber",
-                                        () -> new BlockTileModel<>(NTBlockDef.COMBUSTION_CHAMBER,
+                                        () -> new BlockTileModel<>(MekNTBlockType.COMBUSTION_CHAMBER,
                                                         prop -> prop
                                                                         .mapColor(MapColor.METAL)
                                                                         .noOcclusion()))
@@ -296,7 +296,7 @@ public final class MekNTBlock {
         public static final BlockRegistryObject<BlockTileModel<CVDChamber, Machine<CVDChamber>>, ItemBlockTooltip<BlockTileModel<CVDChamber, Machine<CVDChamber>>>> CVD_CHAMBER = REG.MEK
                         .register(
                                         "cvd_chamber",
-                                        () -> new BlockTileModel<>(NTBlockDef.CVD_CHAMBER,
+                                        () -> new BlockTileModel<>(MekNTBlockType.CVD_CHAMBER,
                                                         properties -> properties.mapColor(
                                                                         BlockResourceInfo.STEEL.getMapColor())),
                                         (block, properties) -> new ItemBlockTooltip<>(block, true, properties
@@ -304,7 +304,7 @@ public final class MekNTBlock {
                                                         .component(MekanismDataComponents.EJECTOR,
                                                                         AttachedEjector.DEFAULT)
                                                         .component(MekanismDataComponents.SIDE_CONFIG,
-                                                                        NTAttachDef.CVD_CHAMBER)))
+                                                                        MekNTAttach.CVD_CHAMBER)))
                         .forItemHolder(h -> h.addAttachmentOnlyContainers(ContainerType.ITEM,
                                         () -> ItemSlotsBuilder.builder()
                                                         .addEnergy()
@@ -314,9 +314,9 @@ public final class MekNTBlock {
         public static final BlockRegistryObject<BlockTileModel<Electrolyzer, Machine<Electrolyzer>>, ItemBlockTooltip<BlockTileModel<Electrolyzer, Machine<Electrolyzer>>>> ELECTROLYZER = REG.MEK
                         .register(
                                         "electrolyzer",
-                                        () -> new BlockTileModel<>(NTBlockDef.ELECTROLYZER,
+                                        () -> new BlockTileModel<>(MekNTBlockType.ELECTROLYZER,
                                                         properties -> properties.mapColor(
-                                                                        BlockResourceInfo.STEEL.getMapColor())),
+                                                                        BlockResourceInfo.STEEL.getMapColor()).noOcclusion()),
                                         (block, properties) -> new ItemBlockTooltip<>(block, true, properties
                                                         .component(MekanismDataComponents.DUMP_MODE, GasMode.IDLE)
                                                         .component(MekanismDataComponents.SECONDARY_DUMP_MODE,
@@ -324,7 +324,7 @@ public final class MekNTBlock {
                                                         .component(MekanismDataComponents.EJECTOR,
                                                                         AttachedEjector.DEFAULT)
                                                         .component(MekanismDataComponents.SIDE_CONFIG,
-                                                                        NTAttachDef.ELECTROLYZER)))
+                                                                        MekNTAttach.ELECTROLYZER)))
                         .forItemHolder(holder -> holder
                                         .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder
                                                         .builder()
@@ -344,14 +344,14 @@ public final class MekNTBlock {
         public static final BlockRegistryObject<BlockTileModel<Melter, Machine<Melter>>, ItemBlockTooltip<BlockTileModel<Melter, Machine<Melter>>>> MELTER = REG.MEK
                         .register(
                                         "melter",
-                                        () -> new BlockTileModel<>(NTBlockDef.MELTER,
+                                        () -> new BlockTileModel<>(MekNTBlockType.MELTER,
                                                         properties -> properties.mapColor(
-                                                                        BlockResourceInfo.STEEL.getMapColor())),
+                                                                        BlockResourceInfo.STEEL.getMapColor()).noOcclusion()),
                                         (block, properties) -> new ItemBlockTooltip<>(block, true, properties
                                                         .component(MekanismDataComponents.EJECTOR,
                                                                         AttachedEjector.DEFAULT)
                                                         .component(MekanismDataComponents.SIDE_CONFIG,
-                                                                        NTAttachDef.MELTER)))
+                                                                        MekNTAttach.MELTER)))
                         .forItemHolder(holder -> holder
                                         .addAttachmentOnlyContainers(ContainerType.FLUID, () -> FluidTanksBuilder
                                                                 .builder()
@@ -365,12 +365,37 @@ public final class MekNTBlock {
                                                                         .build()));
 
         @SuppressWarnings("null")
+        public static final BlockRegistryObject<BlockTileModel<Mixer, Machine<Mixer>>, ItemBlockTooltip<BlockTileModel<Mixer, Machine<Mixer>>>> MIXER = REG.MEK
+                        .register(
+                                        "mixer",
+                                        () -> new BlockTileModel<>(MekNTBlockType.MIXER,
+                                                        properties -> properties.mapColor(
+                                                                        BlockResourceInfo.STEEL.getMapColor()).noOcclusion()),
+                                        (block, properties) -> new ItemBlockTooltip<>(block, true, properties
+                                                        .component(MekanismDataComponents.EJECTOR,
+                                                                        AttachedEjector.DEFAULT)
+                                                        .component(MekanismDataComponents.SIDE_CONFIG,
+                                                                        MekNTAttach.MIXER)))
+                        .forItemHolder(holder -> holder
+                                        .addAttachmentOnlyContainers(ContainerType.FLUID, () -> FluidTanksBuilder
+                                                                .builder()
+                                                                .addBasic(24000)
+                                                                .addBasic(24000)
+                                                                .addBasic(24000)
+                                                                .build()
+                                                        )
+                                        .addAttachmentOnlyContainers(ContainerType.ITEM,
+                                                        () -> ItemSlotsBuilder.builder()
+                                                                        .addEnergy()
+                                                                        .build()));
+
+        @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockTileModel<Centrifuge, Machine<Centrifuge>>, ItemBlockTooltip<BlockTileModel<Centrifuge, Machine<Centrifuge>>>> CENTRIFUGE = REG.MEK
                         .register(
                                         "centrifuge",
-                                        () -> new BlockTileModel<>(NTBlockDef.CENTRIFUGE,
+                                        () -> new BlockTileModel<>(MekNTBlockType.CENTRIFUGE,
                                                         properties -> properties.mapColor(
-                                                                        BlockResourceInfo.STEEL.getMapColor())),
+                                                                        BlockResourceInfo.STEEL.getMapColor()).noOcclusion()),
                                         (block, properties) -> new ItemBlockTooltip<>(block, true, properties
                                                         .component(MekanismDataComponents.DUMP_MODE, GasMode.IDLE)
                                                         .component(MekanismDataComponents.SECONDARY_DUMP_MODE,
@@ -378,7 +403,7 @@ public final class MekNTBlock {
                                                         .component(MekanismDataComponents.EJECTOR,
                                                                         AttachedEjector.DEFAULT)
                                                         .component(MekanismDataComponents.SIDE_CONFIG,
-                                                                        NTAttachDef.CENTRIFUGE)))
+                                                                        MekNTAttach.CENTRIFUGE)))
                         .forItemHolder(holder -> holder
                                         .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder
                                                         .builder()
@@ -397,7 +422,7 @@ public final class MekNTBlock {
         @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockTileModel<IrradiationAssembly, BlockTypeTile<IrradiationAssembly>>, ItemBlockTooltip<BlockTileModel<IrradiationAssembly, BlockTypeTile<IrradiationAssembly>>>> IRRADIATION_ASSEMBLY = REG
                         .registerDetails("irradiation_assembly", () -> new BlockTileModel<>(
-                                        NTBlockDef.IRRADIATION_ASSEMBLY,
+                                        MekNTBlockType.IRRADIATION_ASSEMBLY,
                                         (properties) -> properties.mapColor(MapColor.METAL).noOcclusion()));
 
         public static final BlockRegistryObject<DiepiLeadBlock, ItemBlockTooltip<DiepiLeadBlock>> DEPLETED_URANIUM_BLOCK = REG
@@ -410,7 +435,7 @@ public final class MekNTBlock {
         static {
                 OreType.values();
 
-                for (NTResDef res : NTResDef.values()) {
+                for (MekNTRes res : MekNTRes.values()) {
                         if (res.getResourceBlockInfo() != null)
                                 RES_BLOCKS.put(res, regResBlock(res.getResourceBlockInfo()));
                         if (res.getRawResourceBlockInfo() != null)
@@ -433,9 +458,9 @@ public final class MekNTBlock {
                 return new OreBlockType(stoneOre, deepslateOre);
         }
 
-        private static BlockRegistryObject<NTResBlockDef, ItemBlockMekanism<NTResBlockDef>> regResBlock(
-                        NTResInfoDef res) {
-                return REG.MEK.register("block_" + res.getRegistrySuffix(), () -> new NTResBlockDef(res),
+        private static BlockRegistryObject<MekNTResBlock, ItemBlockMekanism<MekNTResBlock>> regResBlock(
+                        MekNTResInfo res) {
+                return REG.MEK.register("block_" + res.getRegistrySuffix(), () -> new MekNTResBlock(res),
                                 (block, prop) -> {
                                         return new ItemBlockMekanism<>(block, prop);
                                 });

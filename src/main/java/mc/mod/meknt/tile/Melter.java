@@ -2,7 +2,7 @@ package mc.mod.meknt.tile;
 
 import java.util.List;
 
-import mc.mod.meknt.recipe.Melting;
+import mc.mod.meknt.recipe.type.Melting;
 import mc.mod.meknt.reg.MekNTBlock;
 import mc.mod.meknt.reg.MekNTRecipe;
 import mekanism.api.Action;
@@ -21,6 +21,11 @@ import mekanism.common.capabilities.holder.slot.InventorySlotHelper;
 import mekanism.common.config.MekanismConfig;
 import mekanism.common.inventory.container.sync.dynamic.ContainerSync;
 import mekanism.common.inventory.slot.InputInventorySlot;
+import mekanism.common.lib.transmitter.TransmissionType;
+import mekanism.common.tile.component.config.ConfigInfo;
+import mekanism.common.tile.component.config.DataType;
+import mekanism.common.tile.component.config.slot.FluidSlotInfo;
+import mekanism.common.tile.component.config.slot.InventorySlotInfo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
@@ -48,6 +53,16 @@ public class Melter extends Processor<Melter> {
 
     public Melter(BlockPos pos, BlockState state) {
         super(MekNTBlock.MELTER, pos, state, TRACKED_ERROR_TYPES);
+
+        ConfigInfo itemCfg = configComponent.getConfig(TransmissionType.ITEM);
+        if (itemCfg != null) {
+            itemCfg.addSlotInfo(DataType.INPUT, new InventorySlotInfo(true, false, m_in));
+        }
+
+        ConfigInfo fluidCfg = configComponent.getConfig(TransmissionType.FLUID);
+        if (fluidCfg != null) {
+            fluidCfg.addSlotInfo(DataType.OUTPUT, new FluidSlotInfo(false, true, m_out));
+        }
     }
 
     @Override 
@@ -104,7 +119,6 @@ public class Melter extends Processor<Melter> {
         return (long) Math.pow(0.5, upgradeComponent.getUpgrades(Upgrade.ENERGY)) * MekanismConfig.usage.energizedSmelter.getAsLong();
     }
 
-    @SuppressWarnings("null")
     protected void function() {
         if (canFunction()) {
             var r = recipe();

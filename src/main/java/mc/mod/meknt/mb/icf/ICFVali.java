@@ -3,8 +3,8 @@ package mc.mod.meknt.mb.icf;
 import java.util.EnumSet;
 
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
-import mc.mod.meknt.consts.NTBlockDef;
 import mc.mod.meknt.mb.abc.FusionFormSpec;
+import mc.mod.meknt.reg.MekNTBlockType;
 import mc.mod.meknt.tile.icf.ICFCtrl;
 import mekanism.common.MekanismLang;
 import mekanism.common.content.blocktype.BlockType;
@@ -96,12 +96,12 @@ public class ICFVali extends CuboidStructureValidator<ICFData> {
     @Override
     protected CasingType getCasingType(BlockState state) {
         Block block = state.getBlock();
-        if (BlockType.is(block, NTBlockDef.ICF_CASING)) {
+        if (BlockType.is(block, MekNTBlockType.ICF_CASING)) {
             return CasingType.FRAME;
-        } else if (BlockType.is(block, NTBlockDef.ICF_PORT)) {
+        } else if (BlockType.is(block, MekNTBlockType.ICF_PORT)) {
             return CasingType.VALVE;
-        } else if (BlockType.is(block, NTBlockDef.ICF_CTRL,
-                GeneratorsBlockTypes.FUSION_REACTOR_LOGIC_ADAPTER, NTBlockDef.ICF_FOCUS_MATRIX)) {
+        } else if (BlockType.is(block, MekNTBlockType.ICF_CTRL,
+                GeneratorsBlockTypes.FUSION_REACTOR_LOGIC_ADAPTER, MekNTBlockType.ICF_FOCUS_MATRIX)) {
             return CasingType.OTHER;
         }
         return CasingType.INVALID;

@@ -4,7 +4,7 @@ import java.util.List;
 
 import dev.emi.emi.api.widget.WidgetHolder;
 import mc.mod.meknt.MekNTLang;
-import mc.mod.meknt.recipe.Fusion;
+import mc.mod.meknt.recipe.type.Fusion;
 import mekanism.client.gui.element.gauge.GaugeType;
 import mekanism.client.gui.element.gauge.GuiChemicalGauge;
 import mekanism.client.gui.element.progress.ProgressType;

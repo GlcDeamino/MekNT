@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "meknt:block/mixer"
+    },
+    "facing=south": {
+      "model": "meknt:block/mixer",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "meknt:block/mixer",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "meknt:block/mixer",
+      "y": -90
+    }
+  }
+}

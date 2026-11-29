@@ -17,8 +17,8 @@ import com.google.common.collect.Table;
 import mc.mod.meknt.MekNT;
 import mc.mod.meknt.base.ChemRecipePred;
 import mc.mod.meknt.base.Supply;
-import mc.mod.meknt.consts.NTResDef;
-import mc.mod.meknt.consts.NTUpgradeDef;
+import mc.mod.meknt.consts.MekNTRes;
+import mc.mod.meknt.consts.MekNTUpgrade;
 import mc.mod.meknt.item.ICFPellet;
 import mc.mod.meknt.item.Jinkela;
 
@@ -27,12 +27,12 @@ public class MekNTItem {
     private MekNTItem() {}
 
     public static final ItemDeferredRegister REG = new ItemDeferredRegister(MekNT.MODID);
-    public static final Table<ResourceType, NTResDef, ItemRegistryObject<Item>> RES = HashBasedTable.create();
+    public static final Table<ResourceType, MekNTRes, ItemRegistryObject<Item>> RES = HashBasedTable.create();
 
     public static final ItemRegistryObject<Item> SUBCRITICAL_PU = REG.register("subcritical_pu");
     public static final ItemRegistryObject<Item> LENS_EXPLOSIVE = REG.register("lens_explosive");
     public static final ItemRegistryObject<Item> FISSION_CORE = REG.register("fission_core");
-    public static final ItemRegistryObject<ItemUpgrade> OVERLOAD_UPGRADE = regUpgrade(NTUpgradeDef.OVERLOAD);
+    public static final ItemRegistryObject<ItemUpgrade> OVERLOAD_UPGRADE = regUpgrade(MekNTUpgrade.OVERLOAD);
     
     public static final ItemRegistryObject<ICFPellet> ICF_PELLET = REG.registerItem("icf_pellet", ICFPellet::new)
         .addAttachedContainerCapabilities(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
@@ -59,7 +59,7 @@ public class MekNTItem {
 
     static {
         for (ResourceType type : ResourceType.values()) {
-            for (NTResDef res : NTResDef.values()) {
+            for (MekNTRes res : MekNTRes.values()) {
                 if (type.getRegistryPrefix() != "enriched") RES.put(type, res, regRes(type, res));
             }
         }

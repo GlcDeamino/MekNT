@@ -8,8 +8,8 @@ import javax.annotation.Nullable;
 import mc.mod.meknt.base.InChemTank;
 import mc.mod.meknt.base.OutChemTank;
 import mc.mod.meknt.base.Supply;
-import mc.mod.meknt.consts.NTUpgradeDef;
-import mc.mod.meknt.recipe.Centrifugal;
+import mc.mod.meknt.consts.MekNTUpgrade;
+import mc.mod.meknt.recipe.type.Centrifugal;
 import mc.mod.meknt.reg.MekNTBlock;
 import mc.mod.meknt.reg.MekNTRecipe;
 import mekanism.api.Action;
@@ -166,7 +166,7 @@ public class Centrifuge extends Processor<Centrifuge> implements IBoundingBlock 
             return false;
         if (getEnergyContainer().getEnergy() < ENERGY)
             return false;
-        if (r.overload && upgradeComponent.getUpgrades(NTUpgradeDef.OVERLOAD) < 1) 
+        if (r.overload && upgradeComponent.getUpgrades(MekNTUpgrade.OVERLOAD) < 1) 
             return false;
 
         if (r.in_amount() > in.getStored())

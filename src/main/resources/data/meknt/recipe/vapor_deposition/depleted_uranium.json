@@ -1,0 +1,11 @@
+{
+    "type": "meknt:vapor_deposition",
+    "in1": {
+        "amount": 1000,
+        "chemical": "meknt:depleted_uranium"
+    },
+    "out_solid": {
+        "count": 1,
+        "id": "meknt:depleted_uranium_ingot"
+    }
+}

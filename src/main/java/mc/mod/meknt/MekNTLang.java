@@ -91,6 +91,7 @@ public enum MekNTLang implements ILangEntry {
     HOLIDAY_SIGNATURE("meknt", "holiday_signature"),
     ARC_FURNACE("block", "arc_furnace"), 
     MELTER("block", "melter"),
+    MIXER("block", "mixer"),
     DESC_BERYLIUM_BLOCK("desc", "berylium_block");
 
     private final String key;

@@ -1,6 +1,6 @@
 package mc.mod.meknt.cfg;
 
-import mc.mod.meknt.consts.NTCfgLang;
+import mc.mod.meknt.consts.MekNTCfgLang;
 import mekanism.common.config.BaseMekanismConfig;
 import mekanism.common.config.value.CachedDoubleValue;
 import net.neoforged.fml.config.ModConfig.Type;
@@ -12,7 +12,7 @@ public class CommonCfg extends BaseMekanismConfig {
 
     public CommonCfg() {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
-        this.RTG_GEN_FACTOR = CachedDoubleValue.wrap(this, NTCfgLang.RTG_GEN_FACTOR
+        this.RTG_GEN_FACTOR = CachedDoubleValue.wrap(this, MekNTCfgLang.RTG_GEN_FACTOR
                 .applyToBuilder(builder).defineInRange("generation", 2.0, 0.0, 10.0));
         this.spec = builder.build();
     }

@@ -6,7 +6,7 @@ import java.util.function.Consumer;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import mc.mod.meknt.recipe.Fusion;
+import mc.mod.meknt.recipe.type.Fusion;
 import mc.mod.meknt.reg.MekNTRecipe;
 import mekanism.api.chemical.Chemical;
 import mekanism.api.chemical.ChemicalStack;

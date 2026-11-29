@@ -12,7 +12,7 @@ import java.util.Map.Entry;
 import javax.annotation.Nullable;
 
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
-import mc.mod.meknt.consts.NTBlockDef;
+import mc.mod.meknt.reg.MekNTBlockType;
 import mekanism.api.text.EnumColor;
 import mekanism.common.MekanismLang;
 import mekanism.common.content.blocktype.BlockType;
@@ -45,7 +45,7 @@ public abstract class FissionVali<Data extends FissionData<?>> extends CuboidStr
         if (super.validateInner(state, chunkMap, pos)) {
             return true;
         }
-        return BlockType.is(state.getBlock(), GeneratorsBlockTypes.FISSION_FUEL_ASSEMBLY, GeneratorsBlockTypes.CONTROL_ROD_ASSEMBLY, NTBlockDef.IRRADIATION_ASSEMBLY);
+        return BlockType.is(state.getBlock(), GeneratorsBlockTypes.FISSION_FUEL_ASSEMBLY, GeneratorsBlockTypes.CONTROL_ROD_ASSEMBLY, MekNTBlockType.IRRADIATION_ASSEMBLY);
     }
 
     @SuppressWarnings("null")
@@ -88,7 +88,7 @@ public abstract class FissionVali<Data extends FissionData<?>> extends CuboidStr
                 }
             } else {
                 BlockState state = world.getBlockState(coord);
-                if (state != null && BlockType.is(state.getBlock(), NTBlockDef.IRRADIATION_ASSEMBLY)) {
+                if (state != null && BlockType.is(state.getBlock(), MekNTBlockType.IRRADIATION_ASSEMBLY)) {
                     irradiationCoords.add(coord);
                 }
             }

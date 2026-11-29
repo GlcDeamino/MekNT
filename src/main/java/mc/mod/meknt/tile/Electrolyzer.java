@@ -10,7 +10,7 @@ import mc.mod.meknt.base.InFluidTank;
 import mc.mod.meknt.base.OutChemTank;
 import mc.mod.meknt.base.OutFluidTank;
 import mc.mod.meknt.base.Supply;
-import mc.mod.meknt.recipe.Electrolysis;
+import mc.mod.meknt.recipe.type.Electrolysis;
 import mc.mod.meknt.reg.MekNTBlock;
 import mc.mod.meknt.reg.MekNTRecipe;
 import mekanism.api.Action;

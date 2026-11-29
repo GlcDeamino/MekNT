@@ -3,7 +3,7 @@ package mc.mod.meknt.client.rv.emi;
 import java.util.List;
 
 import dev.emi.emi.api.widget.WidgetHolder;
-import mc.mod.meknt.recipe.Compress;
+import mc.mod.meknt.recipe.type.Compress;
 import mekanism.client.gui.element.gauge.GaugeType;
 import mekanism.client.gui.element.gauge.GuiChemicalGauge;
 import mekanism.client.gui.element.progress.ProgressType;

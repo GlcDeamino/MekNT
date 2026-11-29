@@ -1,0 +1,11 @@
+{
+    "type": "meknt:vapor_deposition",
+    "in1": {
+        "amount": 1000,
+        "chemical": "mekanism:plutonium"
+    },
+    "out_solid": {
+        "count": 1,
+        "id": "mekanism:pellet_plutonium"
+    }
+}

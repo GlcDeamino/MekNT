@@ -6,8 +6,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-import mc.mod.meknt.recipe.NucXform;
-import mc.mod.meknt.recipe.RadInput;
+import mc.mod.meknt.recipe.input.RadInput;
+import mc.mod.meknt.recipe.type.NucXform;
 import mc.mod.meknt.reg.MekNTSound;
 import mekanism.api.chemical.ChemicalStack;
 import mekanism.common.lib.radiation.RadiationManager;

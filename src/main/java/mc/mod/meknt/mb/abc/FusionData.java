@@ -13,7 +13,7 @@ import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import mc.mod.meknt.base.InChemTank;
 import mc.mod.meknt.base.OutChemTank;
 import mc.mod.meknt.base.Supply;
-import mc.mod.meknt.recipe.Fusion;
+import mc.mod.meknt.recipe.type.Fusion;
 import mc.mod.meknt.reg.MekNTRecipe;
 import mc.mod.meknt.tile.abc.FusionCasing;
 import mekanism.api.Action;

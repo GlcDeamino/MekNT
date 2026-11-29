@@ -9,7 +9,7 @@ import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
-import mc.mod.meknt.recipe.NucXform;
+import mc.mod.meknt.recipe.type.NucXform;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 

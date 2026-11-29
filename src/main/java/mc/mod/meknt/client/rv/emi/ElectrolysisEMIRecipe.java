@@ -4,7 +4,7 @@ import java.util.List;
 
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.widget.WidgetHolder;
-import mc.mod.meknt.recipe.Electrolysis;
+import mc.mod.meknt.recipe.type.Electrolysis;
 import mekanism.client.gui.element.gauge.GaugeType;
 import mekanism.client.gui.element.gauge.GuiChemicalGauge;
 import mekanism.client.gui.element.gauge.GuiFluidGauge;

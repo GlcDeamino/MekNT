@@ -15,8 +15,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.mojang.serialization.Codec;
 
-import mc.mod.meknt.consts.NTOreDef;
-import mc.mod.meknt.consts.NTResDef;
+import mc.mod.meknt.consts.MekNTOre;
+import mc.mod.meknt.consts.MekNTRes;
 import mekanism.common.resource.IResource;
 import mekanism.common.resource.ore.BaseOreConfig;
 import mekanism.common.resource.ore.OreAnchor;
@@ -44,18 +44,18 @@ public class MixinOreType {
 
     @Inject(method = "<clinit>", at = @At("TAIL"))
     private static void mekNT$addOreTypes(CallbackInfo ci) {
-        OreType th = mekNT$addVariant("MEKNT_THORIUM", NTResDef.THORIUM,
+        OreType th = mekNT$addVariant("MEKNT_THORIUM", MekNTRes.THORIUM,
                 new BaseOreConfig("small", 5, 0.0f, 3, HeightShape.TRAPEZOID,
                         OreAnchor.aboveBottom(0), OreAnchor.absolute(8)),
                 new BaseOreConfig("buried", 8, 0.75f, 8, HeightShape.TRAPEZOID,
                         OreAnchor.aboveBottom(-24), OreAnchor.aboveBottom(56), 16));
-        OreType ag = mekNT$addVariant("MEKNT_SILVER", NTResDef.SILVER,
+        OreType ag = mekNT$addVariant("MEKNT_SILVER", MekNTRes.SILVER,
                 new BaseOreConfig("small", 5, 0.0f, 3, HeightShape.TRAPEZOID,
                         OreAnchor.aboveBottom(0), OreAnchor.absolute(8)),
                 new BaseOreConfig("buried", 8, 0.75f, 8, HeightShape.TRAPEZOID,
                         OreAnchor.aboveBottom(-24), OreAnchor.aboveBottom(56), 16));
-        NTOreDef.THORIUM = th;
-        NTOreDef.SILVER = ag;
+        MekNTOre.THORIUM = th;
+        MekNTOre.SILVER = ag;
         CODEC = StringRepresentable.fromEnum(OreType::values);
     }
 

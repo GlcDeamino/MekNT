@@ -12,8 +12,8 @@ import javax.annotation.Nonnull;
 
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import mc.mod.meknt.MekNT;
-import mc.mod.meknt.consts.NTBlockDef;
 import mc.mod.meknt.mb.abc.FusionFormSpec;
+import mc.mod.meknt.reg.MekNTBlockType;
 import mekanism.common.content.blocktype.BlockType;
 import mekanism.common.lib.math.voxel.IShape;
 import mekanism.common.lib.math.voxel.VoxelCuboid;
@@ -46,13 +46,13 @@ public class MCFVali implements IStructureValidator<MCFData> {
     protected Level world;
     protected MultiblockManager<MCFData> manager;
 
-    protected final BlockType CORE = NTBlockDef.MCF_CORE;
-    protected final BlockType BOUNDING = NTBlockDef.MCF_BOUNDING;
-    protected final BlockType TRANSFORMER_COIL = NTBlockDef.MCF_TRANSFORMER_COIL;
-    protected final BlockType CONNECTOR = NTBlockDef.MCF_CONNECTOR;
-    protected final BlockType CASING = NTBlockDef.MCF_CASING;
-    protected final BlockType STELLARTOR_COIL = NTBlockDef.MCF_STELLARTOR_COIL;
-    protected final BlockType PORT = NTBlockDef.MCF_PORT;
+    protected final BlockType CORE = MekNTBlockType.MCF_CORE;
+    protected final BlockType BOUNDING = MekNTBlockType.MCF_BOUNDING;
+    protected final BlockType TRANSFORMER_COIL = MekNTBlockType.MCF_TRANSFORMER_COIL;
+    protected final BlockType CONNECTOR = MekNTBlockType.MCF_CONNECTOR;
+    protected final BlockType CASING = MekNTBlockType.MCF_CASING;
+    protected final BlockType STELLARTOR_COIL = MekNTBlockType.MCF_STELLARTOR_COIL;
+    protected final BlockType PORT = MekNTBlockType.MCF_PORT;
     protected final BlockType REACTOR_GLASS = GeneratorsBlockTypes.REACTOR_GLASS;
 
     private static final Direction[] ALL_DIRS = Direction.values();

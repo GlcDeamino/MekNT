@@ -1,0 +1,11 @@
+{
+  "type": "mekanism:activating",
+  "input": {
+    "amount": 1,
+    "chemical": "meknt:depleted_uranium"
+  },
+  "output": {
+    "amount": 1,
+    "id": "mekanism:plutonium"
+  }
+}

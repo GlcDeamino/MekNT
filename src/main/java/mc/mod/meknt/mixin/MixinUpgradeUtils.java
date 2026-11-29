@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import mekanism.api.Upgrade;
 import mekanism.common.util.UpgradeUtils;
 import mc.mod.meknt.reg.MekNTItem;
-import mc.mod.meknt.consts.NTUpgradeDef;
+import mc.mod.meknt.consts.MekNTUpgrade;
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.Item;
 
@@ -17,7 +17,7 @@ public abstract class MixinUpgradeUtils {
 
     @Inject(method = "getItem", at = @At(value = "HEAD"), cancellable = true)
     private static void mekNT$getItem(Upgrade upgrade, CallbackInfoReturnable<Holder<Item>> cir) {
-        if (upgrade == NTUpgradeDef.OVERLOAD) {
+        if (upgrade == MekNTUpgrade.OVERLOAD) {
             cir.setReturnValue(MekNTItem.OVERLOAD_UPGRADE);
         }
     }

@@ -9,6 +9,7 @@ import mc.mod.meknt.tile.Compressor;
 import mc.mod.meknt.tile.Electrolyzer;
 import mc.mod.meknt.tile.IrradiationAssembly;
 import mc.mod.meknt.tile.Melter;
+import mc.mod.meknt.tile.Mixer;
 import mc.mod.meknt.tile.PulseLaser;
 import mc.mod.meknt.tile.RTGTile;
 import mc.mod.meknt.tile.icf.ICFCasing;
@@ -233,6 +234,13 @@ public class MekNTTile {
       
       public static final TileEntityTypeRegistryObject<Melter> MELTER = REG
                   .mekBuilder(MekNTBlock.MELTER, Melter::new)
+                  .clientTicker(TileEntityMekanism::tickClient)
+                  .serverTicker(TileEntityMekanism::tickServer)
+                  .withSimple(Capabilities.CONFIG_CARD)
+                  .without(new BlockCapability[]{Capabilities.ITEM.block()}).build();
+
+      public static final TileEntityTypeRegistryObject<Mixer> MIXER = REG
+                  .mekBuilder(MekNTBlock.MIXER, Mixer::new)
                   .clientTicker(TileEntityMekanism::tickClient)
                   .serverTicker(TileEntityMekanism::tickServer)
                   .withSimple(Capabilities.CONFIG_CARD)

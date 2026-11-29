@@ -10,7 +10,7 @@ import mc.mod.meknt.base.InChemTank;
 import mc.mod.meknt.base.OutChemTank;
 import mc.mod.meknt.base.Supply;
 import mc.mod.meknt.mb.abc.FusionData;
-import mc.mod.meknt.recipe.Fusion;
+import mc.mod.meknt.recipe.type.Fusion;
 import mc.mod.meknt.reg.MekNTChem;
 import mc.mod.meknt.reg.MekNTFluid;
 import mc.mod.meknt.reg.MekNTRecipe;

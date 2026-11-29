@@ -8,7 +8,7 @@ import java.util.function.Predicate;
 import javax.annotation.Nullable;
 import mc.mod.meknt.item.ICFPellet;
 import mc.mod.meknt.mb.abc.FusionData;
-import mc.mod.meknt.recipe.Fusion;
+import mc.mod.meknt.recipe.type.Fusion;
 import mc.mod.meknt.tile.abc.FusionCasing;
 import mc.mod.meknt.tile.attr.AttrICFPortMode.ICFPortMode;
 import mc.mod.meknt.tile.icf.ICFCasing;

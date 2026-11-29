@@ -1,0 +1,15 @@
+{
+    "type": "meknt:mixing",
+    "in1": {
+        "fluid": "meknt:lif",
+        "amount": 2
+    },
+    "in2": {
+        "fluid": "meknt:bef2",
+        "amount": 1
+    },
+    "out": {
+        "id": "meknt:flibe",
+        "amount": 1
+    }
+}

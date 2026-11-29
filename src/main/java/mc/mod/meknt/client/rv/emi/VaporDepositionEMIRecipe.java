@@ -5,7 +5,7 @@ import java.util.List;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
-import mc.mod.meknt.recipe.VaporDeposition;
+import mc.mod.meknt.recipe.type.VaporDeposition;
 import mekanism.client.gui.element.gauge.GaugeType;
 import mekanism.client.gui.element.gauge.GuiChemicalGauge;
 import mekanism.client.gui.element.slot.SlotType;

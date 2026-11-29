@@ -21,7 +21,7 @@ import mekanism.api.Upgrade;
 import mekanism.api.text.EnumColor;
 import mekanism.api.text.ILangEntry;
 import mc.mod.meknt.MekNTLang;
-import mc.mod.meknt.consts.NTUpgradeDef;
+import mc.mod.meknt.consts.MekNTUpgrade;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ByIdMap;
@@ -65,12 +65,12 @@ public class MixinUpgrade {
             return;
         }
 
-        NTUpgradeDef.OVERLOAD = mekNT$addVariant(
+        MekNTUpgrade.OVERLOAD = mekNT$addVariant(
             "MEKNT_OVERLOAD", 
             "overload",
             MekNTLang.UPGRADE_OVERLOAD,
             MekNTLang.DESC_UPGRADE_OVERLOAD,
-            NTUpgradeDef.OVERLOAD_MAX, 
+            MekNTUpgrade.OVERLOAD_MAX, 
             EnumColor.DARK_RED
         );
 

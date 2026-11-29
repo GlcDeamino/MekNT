@@ -11,7 +11,7 @@ import org.jetbrains.annotations.NotNull;
 import mc.mod.meknt.base.InChemTank;
 import mc.mod.meknt.base.OutChemTank;
 import mc.mod.meknt.base.Supply;
-import mc.mod.meknt.recipe.Combustion;
+import mc.mod.meknt.recipe.type.Combustion;
 import mc.mod.meknt.reg.MekNTBlock;
 import mc.mod.meknt.reg.MekNTRecipe;
 import mekanism.api.Action;

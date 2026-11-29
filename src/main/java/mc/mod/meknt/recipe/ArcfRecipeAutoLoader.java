@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import mc.mod.meknt.MekNT;
+import mc.mod.meknt.recipe.type.ArcfProcess;
 
 @EventBusSubscriber(modid = MekNT.MODID)
 public class ArcfRecipeAutoLoader {
