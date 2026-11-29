@@ -2,6 +2,8 @@ package mc.mod.meknt.reg;
 
 import java.util.function.LongSupplier;
 
+import com.google.common.base.Supplier;
+
 import mc.mod.meknt.cfg.MekNTCfg;
 import mc.mod.meknt.consts.MekNTBounding;
 import mc.mod.meknt.consts.MekNTShape;
@@ -19,6 +21,7 @@ import mc.mod.meknt.tile.Melter;
 import mc.mod.meknt.tile.Mixer;
 import mc.mod.meknt.tile.PulseLaser;
 import mc.mod.meknt.tile.RTGTile;
+import mc.mod.meknt.tile.RadioactiveTank;
 import mc.mod.meknt.tile.msr.MSRCasing;
 import mc.mod.meknt.tile.msr.MSRLogicAdapter;
 import mc.mod.meknt.tile.msr.MSRPort;
@@ -46,17 +49,26 @@ import mc.mod.meknt.tile.rbmk.RBMKPort;
 import mekanism.api.Upgrade;
 import mekanism.api.math.MathUtils;
 import mekanism.common.block.attribute.Attribute;
+import mekanism.common.block.attribute.AttributeParticleFX;
+import mekanism.common.block.attribute.AttributeStateActive;
 import mekanism.common.block.attribute.AttributeStateFacing;
 import mekanism.common.block.attribute.AttributeStateFacing.FacePlacementType;
+import mekanism.common.block.attribute.AttributeTier;
+import mekanism.common.block.attribute.AttributeUpgradeSupport;
+import mekanism.common.block.attribute.AttributeUpgradeable;
 import mekanism.common.block.attribute.Attributes;
 import mekanism.common.block.attribute.Attributes.AttributeRedstoneEmitter;
 import mekanism.common.config.MekanismConfig;
+import mekanism.common.content.blocktype.BlockShapes;
 import mekanism.common.content.blocktype.BlockTypeTile;
 import mekanism.common.content.blocktype.BlockTypeTile.BlockTileBuilder;
 import mekanism.common.content.blocktype.Machine;
 import mekanism.common.content.blocktype.Machine.MachineBuilder;
 import mekanism.common.lib.transmitter.TransmissionType;
+import mekanism.common.registration.impl.BlockRegistryObject;
+import mekanism.common.registration.impl.TileEntityTypeRegistryObject;
 import mekanism.common.registries.MekanismSounds;
+import mekanism.common.tier.ChemicalTankTier;
 import mekanism.common.util.ChemicalUtil;
 import mekanism.generators.common.content.blocktype.Generator;
 import mekanism.generators.common.content.blocktype.Generator.GeneratorBuilder;
@@ -364,4 +376,38 @@ public class MekNTBlockType {
                         .internalMultiblock()
                         .withCustomShape(MekNTShape.BLOCK)
                         .build();
+
+        public static final Machine<RadioactiveTank> BASIC_RADIOACTIVE_TANK = createRadioactiveTank(
+                        ChemicalTankTier.BASIC,
+                        () -> MekNTTile.BASIC_RADIOACTIVE_TANK,
+                        () -> MekNTBlock.ADVANCED_RADIOACTIVE_TANK);
+        public static final Machine<RadioactiveTank> ADVANCED_RADIOACTIVE_TANK = createRadioactiveTank(
+                        ChemicalTankTier.ADVANCED, () -> MekNTTile.ADVANCED_RADIOACTIVE_TANK,
+                        () -> MekNTBlock.ELITE_RADIOACTIVE_TANK);
+        public static final Machine<RadioactiveTank> ELITE_RADIOACTIVE_TANK = createRadioactiveTank(
+                        ChemicalTankTier.ELITE,
+                        () -> MekNTTile.ELITE_RADIOACTIVE_TANK, () -> MekNTBlock.ULTIMATE_RADIOACTIVE_TANK);
+        public static final Machine<RadioactiveTank> ULTIMATE_RADIOACTIVE_TANK = createRadioactiveTank(
+                        ChemicalTankTier.ULTIMATE, () -> MekNTTile.ULTIMATE_RADIOACTIVE_TANK,
+                        null);
+        public static final Machine<RadioactiveTank> CREATIVE_RADIOACTIVE_TANK = createRadioactiveTank(
+                        ChemicalTankTier.CREATIVE, () -> MekNTTile.CREATIVE_RADIOACTIVE_TANK,
+                        null);
+
+        @SuppressWarnings({ "rawtypes", "unchecked" })
+        private static <TILE extends RadioactiveTank> Machine<TILE> createRadioactiveTank(ChemicalTankTier tier,
+                        Supplier<TileEntityTypeRegistryObject<TILE>> tile,
+                        Supplier<BlockRegistryObject<?, ?>> upgradeBlock) {
+                return  (Machine<TILE>) MachineBuilder
+                                .createMachine(tile, MekNTLang.DESC_RADIOACTIVE_TANK)
+                                .withGui(() -> MekNTContainer.RADIOACTIVE_TANK)
+                                .withCustomShape(BlockShapes.CHEMICAL_TANK)
+                                .with(new Attribute[] { new AttributeTier(tier),
+                                                new AttributeUpgradeable(upgradeBlock) })
+                                .withSideConfig(new TransmissionType[] { TransmissionType.CHEMICAL,
+                                                TransmissionType.ITEM })
+                                .without(new Class[] { AttributeParticleFX.class, AttributeStateActive.class,
+                                                AttributeUpgradeSupport.class })
+                                .withComputerSupport(tier, "ChemicalTank").build();
+        }
 }

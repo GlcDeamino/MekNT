@@ -64,7 +64,6 @@ public class GUICVDChamber extends GuiMekanismTile<CVDChamber, MekanismTileConta
         }, ProgressType.BAR, this, 71, 38));
     }
 
-    @SuppressWarnings("null")
     @Override
     protected void drawForegroundText(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY) {
         // CVD没有流体/化学互斥，不需要切换可见，直接沿用标题绘制方式对齐电解器

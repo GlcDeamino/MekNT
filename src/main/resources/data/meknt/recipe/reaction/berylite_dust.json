@@ -1,7 +1,7 @@
 {
   "type": "mekanism:reaction",
   "item_input": {
-    "count": 1,
+    "count": 10,
     "tag": "meknt:dusts/is_berylite"
   },
   "chemical_input": {

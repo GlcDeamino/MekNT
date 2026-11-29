@@ -1,4 +1,4 @@
-package mc.mod.meknt.client.render;
+package mc.mod.meknt.client.render.block;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;

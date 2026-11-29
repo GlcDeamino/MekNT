@@ -1,4 +1,4 @@
-package mc.mod.meknt.client.er;
+package mc.mod.meknt.client.render.entity;
 
 import mc.mod.meknt.entity.PrimedNuke;
 import net.minecraft.client.renderer.MultiBufferSource;

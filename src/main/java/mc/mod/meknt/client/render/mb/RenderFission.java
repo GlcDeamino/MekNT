@@ -1,4 +1,4 @@
-package mc.mod.meknt.client.render;
+package mc.mod.meknt.client.render.mb;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;

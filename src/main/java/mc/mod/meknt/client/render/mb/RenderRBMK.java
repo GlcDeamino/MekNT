@@ -1,4 +1,4 @@
-package mc.mod.meknt.client.render;
+package mc.mod.meknt.client.render.mb;
 
 import mc.mod.meknt.mb.rbmk.RBMKData;
 import mc.mod.meknt.tile.rbmk.RBMKCasing;

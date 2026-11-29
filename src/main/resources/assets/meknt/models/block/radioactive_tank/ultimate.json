@@ -1,0 +1,6 @@
+{
+  "parent": "meknt:block/radioactive_tank/base",
+  "textures": {
+    "valve": "meknt:block/models/radioactive_tank_ultimate_valve"
+  }
+}

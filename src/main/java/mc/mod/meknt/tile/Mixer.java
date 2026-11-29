@@ -2,6 +2,7 @@ package mc.mod.meknt.tile;
 
 import java.util.List;
 import mc.mod.meknt.base.InFluidTank;
+import mc.mod.meknt.base.OutFluidTank;
 import mc.mod.meknt.base.Supply;
 import mc.mod.meknt.recipe.input.BiFluidStackInput;
 import mc.mod.meknt.recipe.type.Mixing;
@@ -15,7 +16,6 @@ import mekanism.api.Upgrade;
 import mekanism.api.recipes.cache.CachedRecipe;
 import mekanism.api.recipes.cache.CachedRecipe.OperationTracker.RecipeError;
 import mekanism.common.capabilities.fluid.BasicFluidTank;
-import mekanism.common.capabilities.fluid.VariableCapacityFluidTank;
 import mekanism.common.capabilities.holder.fluid.FluidTankHelper;
 import mekanism.common.capabilities.holder.fluid.IFluidTankHolder;
 import mekanism.common.config.MekanismConfig;
@@ -56,7 +56,7 @@ public class Mixer extends Processor<Mixer> {
         FluidTankHelper b = FluidTankHelper.forSide(facingSupplier);
         m_in1 = b.addTank(new InFluidTank<>(Supply.const_int(24000), l, MekNTRecipe.MIXING.type(), r -> r.in1()));
         m_in2 = b.addTank(new InFluidTank<>(Supply.const_int(24000), l, MekNTRecipe.MIXING.type(), r -> r.in2()));
-        m_out = b.addTank(VariableCapacityFluidTank.create(24000, l));
+        m_out = b.addTank(new OutFluidTank(Supply.const_int(24000), l));
         return b.build();
     }
 

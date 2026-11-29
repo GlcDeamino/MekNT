@@ -1,6 +1,7 @@
 package mc.mod.meknt.reg;
 
 import mc.mod.meknt.MekNT;
+import mc.mod.meknt.item.RadioactiveTankItem;
 import mc.mod.meknt.tile.ArcFurnace;
 import mc.mod.meknt.tile.CVDChamber;
 import mc.mod.meknt.tile.Centrifuge;
@@ -12,6 +13,7 @@ import mc.mod.meknt.tile.Melter;
 import mc.mod.meknt.tile.Mixer;
 import mc.mod.meknt.tile.PulseLaser;
 import mc.mod.meknt.tile.RTGTile;
+import mc.mod.meknt.tile.RadioactiveTank;
 import mc.mod.meknt.tile.icf.ICFCasing;
 import mc.mod.meknt.tile.icf.ICFCtrl;
 import mc.mod.meknt.tile.icf.ICFFocusMatrix;
@@ -33,6 +35,7 @@ import mc.mod.meknt.tile.rbmk.RBMKCasing;
 import mc.mod.meknt.tile.rbmk.RBMKLogicAdapter;
 import mc.mod.meknt.tile.rbmk.RBMKPort;
 import mekanism.common.capabilities.Capabilities;
+import mekanism.common.registration.impl.BlockRegistryObject;
 import mekanism.common.registration.impl.TileEntityTypeDeferredRegister;
 import mekanism.common.registration.impl.TileEntityTypeRegistryObject;
 import mekanism.common.tile.base.TileEntityMekanism;
@@ -124,14 +127,14 @@ public class MekNTTile {
                   .serverTicker(TileEntityMekanism::tickServer)
                   .withSimple(Capabilities.CONFIGURABLE)
                   .build();
-      
+
       public static final TileEntityTypeRegistryObject<ICFCtrl> ICF_CTRL = REG
                   .mekBuilder(MekNTBlock.ICF_CTRL, ICFCtrl::new)
                   .clientTicker(TileEntityMekanism::tickClient)
                   .serverTicker(TileEntityMekanism::tickServer)
                   .withSimple(Capabilities.CONFIGURABLE)
                   .build();
-      
+
       public static final TileEntityTypeRegistryObject<ICFFocusMatrix> ICF_FOCUS_MATRIX = REG
                   .mekBuilder(MekNTBlock.ICF_FOCUS_MATRIX, ICFFocusMatrix::new)
                   .clientTicker(TileEntityMekanism::tickClient)
@@ -189,62 +192,61 @@ public class MekNTTile {
                   .withSimple(Capabilities.CONFIGURABLE)
                   .build();
 
-
       public static final TileEntityTypeRegistryObject<ArcFurnace> ARC_FURNACE = REG
                   .mekBuilder(MekNTBlock.ARC_FURNACE, ArcFurnace::new)
                   .clientTicker(TileEntityMekanism::tickClient)
                   .serverTicker(TileEntityMekanism::tickServer)
                   .withSimple(Capabilities.CONFIG_CARD)
-                  .without(new BlockCapability[]{Capabilities.ITEM.block()}).build();
+                  .without(new BlockCapability[] { Capabilities.ITEM.block() }).build();
 
       public static final TileEntityTypeRegistryObject<Compressor> COMPRESSOR = REG
                   .mekBuilder(MekNTBlock.COMPRESSOR, Compressor::new)
                   .clientTicker(TileEntityMekanism::tickClient)
                   .serverTicker(TileEntityMekanism::tickServer)
                   .withSimple(Capabilities.CONFIG_CARD)
-                  .without(new BlockCapability[]{Capabilities.ITEM.block()}).build();
+                  .without(new BlockCapability[] { Capabilities.ITEM.block() }).build();
 
       public static final TileEntityTypeRegistryObject<CombustionChamber> COMBUSTION_CHAMBER = REG
                   .mekBuilder(MekNTBlock.COMBUSTION_CHAMBER, CombustionChamber::new)
                   .clientTicker(TileEntityMekanism::tickClient)
                   .serverTicker(TileEntityMekanism::tickServer)
                   .withSimple(Capabilities.CONFIG_CARD)
-                  .without(new BlockCapability[]{Capabilities.ITEM.block()}).build();
+                  .without(new BlockCapability[] { Capabilities.ITEM.block() }).build();
 
       public static final TileEntityTypeRegistryObject<CVDChamber> CVD_CHAMBER = REG
                   .mekBuilder(MekNTBlock.CVD_CHAMBER, CVDChamber::new)
                   .clientTicker(TileEntityMekanism::tickClient)
                   .serverTicker(TileEntityMekanism::tickServer)
                   .withSimple(Capabilities.CONFIG_CARD)
-                  .without(new BlockCapability[]{Capabilities.ITEM.block()}).build();
+                  .without(new BlockCapability[] { Capabilities.ITEM.block() }).build();
 
       public static final TileEntityTypeRegistryObject<Electrolyzer> ELECTROLYZER = REG
                   .mekBuilder(MekNTBlock.ELECTROLYZER, Electrolyzer::new)
                   .clientTicker(TileEntityMekanism::tickClient)
                   .serverTicker(TileEntityMekanism::tickServer)
                   .withSimple(Capabilities.CONFIG_CARD)
-                  .without(new BlockCapability[]{Capabilities.ITEM.block()}).build();
+                  .without(new BlockCapability[] { Capabilities.ITEM.block() }).build();
 
       public static final TileEntityTypeRegistryObject<Centrifuge> CENTRIFUGE = REG
                   .mekBuilder(MekNTBlock.CENTRIFUGE, Centrifuge::new)
                   .clientTicker(TileEntityMekanism::tickClient)
                   .serverTicker(TileEntityMekanism::tickServer)
                   .withSimple(Capabilities.CONFIG_CARD)
-                  .without(new BlockCapability[]{Capabilities.ITEM.block()}).build();
-      
+                  .without(new BlockCapability[] { Capabilities.ITEM.block() }).build();
+
       public static final TileEntityTypeRegistryObject<Melter> MELTER = REG
                   .mekBuilder(MekNTBlock.MELTER, Melter::new)
                   .clientTicker(TileEntityMekanism::tickClient)
                   .serverTicker(TileEntityMekanism::tickServer)
                   .withSimple(Capabilities.CONFIG_CARD)
-                  .without(new BlockCapability[]{Capabilities.ITEM.block()}).build();
+                  .without(new BlockCapability[] { Capabilities.ITEM.block() }).build();
 
       public static final TileEntityTypeRegistryObject<Mixer> MIXER = REG
                   .mekBuilder(MekNTBlock.MIXER, Mixer::new)
                   .clientTicker(TileEntityMekanism::tickClient)
                   .serverTicker(TileEntityMekanism::tickServer)
                   .withSimple(Capabilities.CONFIG_CARD)
-                  .without(new BlockCapability[]{Capabilities.ITEM.block()}).build();
+                  .without(new BlockCapability[] { Capabilities.ITEM.block() }).build();
 
       public static final TileEntityTypeRegistryObject<IrradiationAssembly> IRRADIATION_ASSEMBLY = REG
                   .mekBuilder(MekNTBlock.IRRADIATION_ASSEMBLY, IrradiationAssembly::new)
@@ -255,4 +257,14 @@ public class MekNTTile {
                   .mekBuilder(MekNTBlock.PULSE_LASER, PulseLaser::new)
                   .clientTicker(TileEntityMekanism::tickClient).serverTicker(TileEntityMekanism::tickServer)
                   .build();
+
+      public static final TileEntityTypeRegistryObject<RadioactiveTank> BASIC_RADIOACTIVE_TANK = regRadioactiveTank(MekNTBlock.BASIC_RADIOACTIVE_TANK);
+      public static final TileEntityTypeRegistryObject<RadioactiveTank> ADVANCED_RADIOACTIVE_TANK = regRadioactiveTank(MekNTBlock.ADVANCED_RADIOACTIVE_TANK);
+      public static final TileEntityTypeRegistryObject<RadioactiveTank> ELITE_RADIOACTIVE_TANK = regRadioactiveTank(MekNTBlock.ELITE_RADIOACTIVE_TANK);
+      public static final TileEntityTypeRegistryObject<RadioactiveTank> ULTIMATE_RADIOACTIVE_TANK = regRadioactiveTank(MekNTBlock.ULTIMATE_RADIOACTIVE_TANK);
+      public static final TileEntityTypeRegistryObject<RadioactiveTank> CREATIVE_RADIOACTIVE_TANK = regRadioactiveTank(MekNTBlock.CREATIVE_RADIOACTIVE_TANK);
+
+      private static TileEntityTypeRegistryObject<RadioactiveTank> regRadioactiveTank(BlockRegistryObject<?, RadioactiveTankItem> block) {
+      return REG.mekBuilder(block, (pos, state) -> new RadioactiveTank(block, pos, state)).serverTicker(TileEntityMekanism::tickServer).withSimple(Capabilities.CONFIG_CARD).build();
+   }
 }

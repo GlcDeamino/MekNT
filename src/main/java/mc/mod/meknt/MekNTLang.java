@@ -55,6 +55,7 @@ public enum MekNTLang implements ILangEntry {
     DESC_MCF_STELLARTOR_COIL("desc", "mcf_stellartor_coil"),
     DESC_MCF_CONNECTOR("desc", "mcf_connector"),
     DESC_MCF_PORT("desc", "mcf_port"),
+    DESC_RADIOACTIVE_TANK("desc", "radioactive_tank"),
     FISSION_PORT_MODE_INPUT("fission", "input"),
     FISSION_PORT_MODE_WASTE("fission", "waste"),
     FISSION_PORT_MODE_COOLANT("fission", "coolant"),

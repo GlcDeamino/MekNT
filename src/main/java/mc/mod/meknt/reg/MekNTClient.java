@@ -1,7 +1,6 @@
 package mc.mod.meknt.reg;
 
 import mc.mod.meknt.MekNT;
-import mc.mod.meknt.client.er.NukeRenderer;
 import mc.mod.meknt.client.gui.GUIArcFurnace;
 import mc.mod.meknt.client.gui.GUICVDChamber;
 import mc.mod.meknt.client.gui.GUICentrifuge;
@@ -11,6 +10,7 @@ import mc.mod.meknt.client.gui.GUIElectrolyzer;
 import mc.mod.meknt.client.gui.GUIMelter;
 import mc.mod.meknt.client.gui.GUIMixer;
 import mc.mod.meknt.client.gui.GUIRTG;
+import mc.mod.meknt.client.gui.GUIRadioactiveTank;
 import mc.mod.meknt.client.gui.icf.GUIICF;
 import mc.mod.meknt.client.gui.mcf.GUIMCF;
 import mc.mod.meknt.client.gui.msr.GUIMSR;
@@ -24,10 +24,11 @@ import mc.mod.meknt.client.gui.rbmk.GUIRBMKLogicAdapter;
 import mc.mod.meknt.client.gui.rbmk.GUIRBMKStats;
 import mc.mod.meknt.client.item.ICFPelletColor;
 import mc.mod.meknt.client.model.MCFCoreBakedModel;
-import mc.mod.meknt.client.render.RenderICF;
-import mc.mod.meknt.client.render.RenderMSR;
-import mc.mod.meknt.client.render.RenderPWR;
-import mc.mod.meknt.client.render.RenderRBMK;
+import mc.mod.meknt.client.render.entity.NukeRenderer;
+import mc.mod.meknt.client.render.mb.RenderICF;
+import mc.mod.meknt.client.render.mb.RenderMSR;
+import mc.mod.meknt.client.render.mb.RenderPWR;
+import mc.mod.meknt.client.render.mb.RenderRBMK;
 import mekanism.client.ClientRegistration;
 import mekanism.client.ClientRegistrationUtil;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
@@ -82,6 +83,7 @@ public class MekNTClient {
         ClientRegistrationUtil.registerScreen(event, MekNTContainer.CVD_CHAMBER, GUICVDChamber::new);
         ClientRegistrationUtil.registerScreen(event, MekNTContainer.MELTER, GUIMelter::new);
         ClientRegistrationUtil.registerScreen(event, MekNTContainer.MIXER, GUIMixer::new);
+        ClientRegistrationUtil.registerScreen(event, MekNTContainer.RADIOACTIVE_TANK, GUIRadioactiveTank::new);
     }
 
     @SuppressWarnings("null")

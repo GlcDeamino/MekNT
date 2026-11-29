@@ -2,10 +2,13 @@ package mc.mod.meknt.reg;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 import java.util.function.Supplier;
 
 import mc.mod.meknt.MekNT;
 import mc.mod.meknt.MekNTLang;
+import mc.mod.meknt.attach.CompBakedRadioactiveTank;
 import mc.mod.meknt.block.DescBlock;
 import mc.mod.meknt.block.DiepiLeadBlock;
 import mc.mod.meknt.block.MCFBoundingBlock;
@@ -15,6 +18,7 @@ import mc.mod.meknt.consts.MekNTAttach;
 import mc.mod.meknt.consts.MekNTRes;
 import mc.mod.meknt.consts.MekNTResBlock;
 import mc.mod.meknt.consts.MekNTResInfo;
+import mc.mod.meknt.item.RadioactiveTankItem;
 import mc.mod.meknt.tile.ArcFurnace;
 import mc.mod.meknt.tile.CVDChamber;
 import mc.mod.meknt.tile.Centrifuge;
@@ -26,6 +30,7 @@ import mc.mod.meknt.tile.Melter;
 import mc.mod.meknt.tile.Mixer;
 import mc.mod.meknt.tile.PulseLaser;
 import mc.mod.meknt.tile.RTGTile;
+import mc.mod.meknt.tile.RadioactiveTank;
 import mc.mod.meknt.tile.icf.ICFCasing;
 import mc.mod.meknt.tile.icf.ICFCtrl;
 import mc.mod.meknt.tile.icf.ICFFocusMatrix;
@@ -44,16 +49,19 @@ import mc.mod.meknt.tile.pwr.PWRPort;
 import mc.mod.meknt.tile.rbmk.RBMKCasing;
 import mc.mod.meknt.tile.rbmk.RBMKLogicAdapter;
 import mc.mod.meknt.tile.rbmk.RBMKPort;
+import mekanism.api.tier.ITier;
 import mekanism.common.attachments.component.AttachedEjector;
 import mekanism.common.attachments.containers.ContainerType;
 import mekanism.common.attachments.containers.fluid.FluidTanksBuilder;
 import mekanism.common.attachments.containers.chemical.ChemicalTanksBuilder;
 import mekanism.common.attachments.containers.item.ItemSlotsBuilder;
 import mekanism.common.block.BlockOre;
+import mekanism.common.block.attribute.AttributeTier;
 import mekanism.common.block.interfaces.IHasDescription;
 import mekanism.common.block.prefab.BlockBasicMultiblock;
 import mekanism.common.block.prefab.BlockTile.BlockTileModel;
 import mekanism.common.block.states.BlockStateHelper;
+import mekanism.common.content.blocktype.BlockType;
 import mekanism.common.content.blocktype.BlockTypeTile;
 import mekanism.common.content.blocktype.Machine;
 import mekanism.common.item.block.ItemBlockMekanism;
@@ -69,6 +77,8 @@ import mekanism.common.tile.TileEntityChemicalTank.GasMode;
 import mekanism.common.tile.machine.TileEntityElectrolyticSeparator;
 import mekanism.common.tile.machine.TileEntityIsotopicCentrifuge;
 import mekanism.generators.common.content.blocktype.Generator;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -316,7 +326,8 @@ public final class MekNTBlock {
                                         "electrolyzer",
                                         () -> new BlockTileModel<>(MekNTBlockType.ELECTROLYZER,
                                                         properties -> properties.mapColor(
-                                                                        BlockResourceInfo.STEEL.getMapColor()).noOcclusion()),
+                                                                        BlockResourceInfo.STEEL.getMapColor())
+                                                                        .noOcclusion()),
                                         (block, properties) -> new ItemBlockTooltip<>(block, true, properties
                                                         .component(MekanismDataComponents.DUMP_MODE, GasMode.IDLE)
                                                         .component(MekanismDataComponents.SECONDARY_DUMP_MODE,
@@ -346,7 +357,8 @@ public final class MekNTBlock {
                                         "melter",
                                         () -> new BlockTileModel<>(MekNTBlockType.MELTER,
                                                         properties -> properties.mapColor(
-                                                                        BlockResourceInfo.STEEL.getMapColor()).noOcclusion()),
+                                                                        BlockResourceInfo.STEEL.getMapColor())
+                                                                        .noOcclusion()),
                                         (block, properties) -> new ItemBlockTooltip<>(block, true, properties
                                                         .component(MekanismDataComponents.EJECTOR,
                                                                         AttachedEjector.DEFAULT)
@@ -354,13 +366,12 @@ public final class MekNTBlock {
                                                                         MekNTAttach.MELTER)))
                         .forItemHolder(holder -> holder
                                         .addAttachmentOnlyContainers(ContainerType.FLUID, () -> FluidTanksBuilder
-                                                                .builder()
-                                                                .addBasic(24000)
-                                                                .build()
-                                                        )
+                                                        .builder()
+                                                        .addBasic(24000)
+                                                        .build())
                                         .addAttachmentOnlyContainers(ContainerType.ITEM,
                                                         () -> ItemSlotsBuilder.builder()
-                                                                        
+
                                                                         .addEnergy()
                                                                         .build()));
 
@@ -370,7 +381,8 @@ public final class MekNTBlock {
                                         "mixer",
                                         () -> new BlockTileModel<>(MekNTBlockType.MIXER,
                                                         properties -> properties.mapColor(
-                                                                        BlockResourceInfo.STEEL.getMapColor()).noOcclusion()),
+                                                                        BlockResourceInfo.STEEL.getMapColor())
+                                                                        .noOcclusion()),
                                         (block, properties) -> new ItemBlockTooltip<>(block, true, properties
                                                         .component(MekanismDataComponents.EJECTOR,
                                                                         AttachedEjector.DEFAULT)
@@ -378,12 +390,11 @@ public final class MekNTBlock {
                                                                         MekNTAttach.MIXER)))
                         .forItemHolder(holder -> holder
                                         .addAttachmentOnlyContainers(ContainerType.FLUID, () -> FluidTanksBuilder
-                                                                .builder()
-                                                                .addBasic(24000)
-                                                                .addBasic(24000)
-                                                                .addBasic(24000)
-                                                                .build()
-                                                        )
+                                                        .builder()
+                                                        .addBasic(24000)
+                                                        .addBasic(24000)
+                                                        .addBasic(24000)
+                                                        .build())
                                         .addAttachmentOnlyContainers(ContainerType.ITEM,
                                                         () -> ItemSlotsBuilder.builder()
                                                                         .addEnergy()
@@ -395,7 +406,8 @@ public final class MekNTBlock {
                                         "centrifuge",
                                         () -> new BlockTileModel<>(MekNTBlockType.CENTRIFUGE,
                                                         properties -> properties.mapColor(
-                                                                        BlockResourceInfo.STEEL.getMapColor()).noOcclusion()),
+                                                                        BlockResourceInfo.STEEL.getMapColor())
+                                                                        .noOcclusion()),
                                         (block, properties) -> new ItemBlockTooltip<>(block, true, properties
                                                         .component(MekanismDataComponents.DUMP_MODE, GasMode.IDLE)
                                                         .component(MekanismDataComponents.SECONDARY_DUMP_MODE,
@@ -430,7 +442,62 @@ public final class MekNTBlock {
                                         MekNTLang.DESC_DEPLETED_URANIUM));
 
         @SuppressWarnings("null")
-        public static final BlockRegistryObject<DescBlock, ItemBlockTooltip<DescBlock>> BERYLITE_BLOCK = REG.registerDetails("berylite_block", () -> new DescBlock(BlockBehaviour.Properties.of().sound(SoundType.AMETHYST), MekNTLang.DESC_BERYLIUM_BLOCK));
+        public static final BlockRegistryObject<DescBlock, ItemBlockTooltip<DescBlock>> BERYLITE_BLOCK = REG
+                        .registerDetails("berylite_block",
+                                        () -> new DescBlock(BlockBehaviour.Properties.of().sound(SoundType.AMETHYST),
+                                                        MekNTLang.DESC_BERYLIUM_BLOCK));
+
+        public static final BlockRegistryObject<BlockTileModel<RadioactiveTank, Machine<RadioactiveTank>>, RadioactiveTankItem> BASIC_RADIOACTIVE_TANK = regRadioactiveTank(
+                        MekNTBlockType.BASIC_RADIOACTIVE_TANK);
+        public static final BlockRegistryObject<BlockTileModel<RadioactiveTank, Machine<RadioactiveTank>>, RadioactiveTankItem> ADVANCED_RADIOACTIVE_TANK = regRadioactiveTank(
+                        MekNTBlockType.ADVANCED_RADIOACTIVE_TANK);
+        public static final BlockRegistryObject<BlockTileModel<RadioactiveTank, Machine<RadioactiveTank>>, RadioactiveTankItem> ELITE_RADIOACTIVE_TANK = regRadioactiveTank(
+                        MekNTBlockType.ELITE_RADIOACTIVE_TANK);
+        public static final BlockRegistryObject<BlockTileModel<RadioactiveTank, Machine<RadioactiveTank>>, RadioactiveTankItem> ULTIMATE_RADIOACTIVE_TANK = regRadioactiveTank(
+                        MekNTBlockType.ULTIMATE_RADIOACTIVE_TANK);
+        public static final BlockRegistryObject<BlockTileModel<RadioactiveTank, Machine<RadioactiveTank>>, RadioactiveTankItem> CREATIVE_RADIOACTIVE_TANK = regRadioactiveTank(
+                        MekNTBlockType.CREATIVE_RADIOACTIVE_TANK);
+
+        @SuppressWarnings("null")
+        private static BlockRegistryObject<BlockTileModel<RadioactiveTank, Machine<RadioactiveTank>>, RadioactiveTankItem> regRadioactiveTank(
+                        Machine<RadioactiveTank> type) {
+                return registerTieredBlock(type, "_radioactive_tank",
+                                color -> new BlockTileModel<>(type, properties -> properties.mapColor(color)),
+                                RadioactiveTankItem::new)
+                                .forItemHolder(holder -> holder
+                                                .addAttachedContainerCapabilities(ContainerType.CHEMICAL,
+                                                                () -> ChemicalTanksBuilder.builder()
+                                                                                .addTank(CompBakedRadioactiveTank::create)
+                                                                                .build())
+                                                .addAttachmentOnlyContainers(ContainerType.ITEM,
+                                                                () -> ItemSlotsBuilder.builder()
+                                                                                .addChemicalDrainSlot(0)
+                                                                                .addChemicalFillSlot(0)
+                                                                                .build()));
+        }
+
+        private static <BLOCK extends Block, ITEM extends BlockItem> BlockRegistryObject<BLOCK, ITEM> registerTieredBlock(
+                        BlockType type, String suffix,
+                        Function<MapColor, ? extends BLOCK> blockSupplier,
+                        BiFunction<BLOCK, Item.Properties, ITEM> itemCreator) {
+                ITier tier = type.get(AttributeTier.class).tier();
+                return registerTieredBlock(tier, suffix, () -> blockSupplier.apply(tier.getBaseTier().getMapColor()),
+                                itemCreator);
+        }
+
+        private static <BLOCK extends Block, ITEM extends BlockItem> BlockRegistryObject<BLOCK, ITEM> registerTieredBlock(
+                        ITier tier, String suffix,
+                        Supplier<? extends BLOCK> blockSupplier, BiFunction<BLOCK, Item.Properties, ITEM> itemCreator) {
+                return REG.MEK.register(tier.getBaseTier().getLowerName() + suffix, blockSupplier, itemCreator);
+        }
+
+        /*
+        
+        注册↑
+        
+        方法↓
+        
+        */
 
         static {
                 OreType.values();

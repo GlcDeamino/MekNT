@@ -1,8 +1,7 @@
 package mc.mod.meknt.tile;
 
-import java.util.function.LongSupplier;
-import java.util.function.Predicate;
-
+import mc.mod.meknt.base.RadTank;
+import mc.mod.meknt.base.Supply;
 import mc.mod.meknt.cfg.MekNTCfg;
 import mc.mod.meknt.reg.MekNTBlock;
 import mekanism.api.Action;
@@ -12,13 +11,7 @@ import mekanism.api.MekanismAPITags;
 import mekanism.api.RelativeSide;
 import mekanism.api.SerializationConstants;
 import mekanism.api.chemical.BasicChemicalTank;
-import mekanism.api.chemical.ChemicalStack;
 import mekanism.api.chemical.IChemicalTank;
-import mekanism.api.chemical.attribute.ChemicalAttributeValidator;
-import mekanism.api.datamaps.IMekanismDataMapTypes;
-import mekanism.api.datamaps.chemical.attribute.ChemicalRadioactivity;
-import mekanism.api.functions.ConstantPredicates;
-import mekanism.common.capabilities.chemical.VariableCapacityChemicalTank;
 import mekanism.common.capabilities.holder.chemical.ChemicalTankHelper;
 import mekanism.common.capabilities.holder.chemical.IChemicalTankHolder;
 import mekanism.common.capabilities.holder.slot.IInventorySlotHolder;
@@ -39,21 +32,6 @@ import org.jetbrains.annotations.NotNull;
 
 public class RTGTile extends Generator {
 
-    @SuppressWarnings("removal")
-    public static final Predicate<ChemicalStack> HAS_RAD = chemical -> {
-        if (chemical.isEmpty()) {
-            return false;
-        }
-        try {
-            ChemicalRadioactivity radio = chemical.getData(IMekanismDataMapTypes.INSTANCE.chemicalRadioactivity());
-            if (radio != null && radio.radioactivity() > 0) {
-                return true;
-            }
-        } catch (Exception ignored) {
-        }
-        return chemical.hasLegacy(mekanism.api.chemical.attribute.ChemicalAttributes.Radiation.class);
-    };
-
     private static final RelativeSide[] ENERGY_SIDES = { RelativeSide.BACK };
 
     @WrappingComputerMethod(wrapper = ComputerIInventorySlotWrapper.class, methodNames = "getEnergyItem", docPlaceholder = "energy item slot")
@@ -73,7 +51,7 @@ public class RTGTile extends Generator {
     @Override
     public IChemicalTankHolder getInitialChemicalTanks(IContentsListener listener) {
         ChemicalTankHelper builder = ChemicalTankHelper.forSide(facingSupplier);
-        builder.addTank(radTank = new RadTank(listener), RelativeSide.FRONT);
+        builder.addTank(radTank = new RadTank(Supply.const_long(32000l), listener), RelativeSide.FRONT);
         return builder.build();
     }
 
@@ -155,17 +133,6 @@ public class RTGTile extends Generator {
             return Math.max(0, radTank.getChemicalInTank(0).getRadioactivity()) / 10;
         } catch (Exception e) {
             return 0;
-        }
-    }
-
-    public class RadTank extends VariableCapacityChemicalTank {
-        protected RadTank(IContentsListener listener) {
-            super(new LongSupplier() {
-                public long getAsLong() {
-                    return 32000;
-                }
-            }, ConstantPredicates.alwaysTrueBi(), ConstantPredicates.alwaysTrueBi(), ConstantPredicates.alwaysTrue(),
-                    ChemicalAttributeValidator.ALWAYS_ALLOW, listener);
         }
     }
 

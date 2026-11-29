@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "meknt:block/radioactive_tank/elite"
+    },
+    "facing=south": {
+      "model": "meknt:block/radioactive_tank/elite",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "meknt:block/radioactive_tank/elite",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "meknt:block/radioactive_tank/elite",
+      "y": -90
+    }
+  }
+}

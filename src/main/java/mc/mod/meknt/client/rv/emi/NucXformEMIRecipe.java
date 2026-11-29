@@ -30,6 +30,7 @@ public final class NucXformEMIRecipe implements EmiRecipe {
 
         this.inputs = List.of(EmiIngredient.of(recipe.in()));
         this.outputs = EmiStack.of(recipe.out());
+        
         this.id = id;
     }
 
@@ -70,7 +71,7 @@ public final class NucXformEMIRecipe implements EmiRecipe {
         EmiStack output = outputs;
 
         widgets.addSlot(input, 0, 0);
-        widgets.addSlot(output, 54, 0);
+        widgets.addSlot(output, 54, 0).recipeContext(this);
 
         widgets.addText(
             Component.literal(

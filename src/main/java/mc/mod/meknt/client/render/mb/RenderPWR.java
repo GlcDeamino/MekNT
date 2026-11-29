@@ -1,4 +1,4 @@
-package mc.mod.meknt.client.render;
+package mc.mod.meknt.client.render.mb;
 
 import mc.mod.meknt.mb.pwr.PWRData;
 import mc.mod.meknt.tile.pwr.PWRCasing;
