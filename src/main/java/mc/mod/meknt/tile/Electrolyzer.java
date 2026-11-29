@@ -128,6 +128,7 @@ public class Electrolyzer extends Processor<Electrolyzer> {
                 });
     }
 
+    @SuppressWarnings("null")
     @Override
     public IChemicalTankHolder getInitialChemicalTanks(IContentsListener l) {
         ChemicalTankHelper b = ChemicalTankHelper.forSideWithConfig(this);
@@ -138,6 +139,7 @@ public class Electrolyzer extends Processor<Electrolyzer> {
         return b.build();
     }
 
+    @SuppressWarnings("null")
     @Override
     public IFluidTankHolder getInitialFluidTanks(IContentsListener l) {
         FluidTankHelper b = FluidTankHelper.forSideWithConfig(this);

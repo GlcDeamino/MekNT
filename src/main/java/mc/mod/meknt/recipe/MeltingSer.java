@@ -18,6 +18,7 @@ public class MeltingSer implements RecipeSerializer<Melting> {
         FluidStack.CODEC.fieldOf("out").forGetter(r -> r.out())
     ).apply(i, Melting::new));
 
+    @SuppressWarnings("null")
     private static final StreamCodec<RegistryFriendlyByteBuf, Melting> STREAM = 
         StreamCodec.composite(
             ItemStackIngredient.STREAM_CODEC, r -> r.in(),

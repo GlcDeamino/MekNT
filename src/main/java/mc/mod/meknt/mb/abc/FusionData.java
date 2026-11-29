@@ -106,6 +106,7 @@ public abstract class FusionData<Casing extends FusionCasing<?>, PortMode> exten
     @ContainerSync 
     public IChemicalTank outActivation;
 
+    @SuppressWarnings("null")
     public FusionData(FusionCasing<?> tile) {
         super(tile);
         biomeAmbientTemp = HeatAPI.getAmbientTemp(tile.getLevel(), tile.getBlockPos());

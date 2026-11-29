@@ -61,6 +61,7 @@ public class MCFData extends FusionData<MCFCasing, MCFPortMode> {
         super.onCreated(world);
     }
 
+    @SuppressWarnings("null")
     public MCFData(FusionCasing<?> tile) {
         super(tile);
         inTank = new InChemTank<>(Supply.const_long(32000), this, MekNTRecipe.FUSION.type(), fusion -> fusion.in());

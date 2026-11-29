@@ -90,6 +90,7 @@ public class NTBlockDef {
                         .with(new Attribute[] { new AttrFissionPortMode() })
                         .build();
 
+        @SuppressWarnings("null")
         public static final BlockTypeTile<MSRLogicAdapter> MSR_LOGIC_ADAPTER = BlockTileBuilder
                         .createBlock(() -> MekNTTile.MSR_LOGIC_ADAPTER, MekNTLang.DESC_MSR_LOGIC_ADAPTER)
                         .withGui(() -> MekNTContainer.MSR_LOGIC_ADAPTER, MekNTLang.MSR_LOGIC_ADAPTER)
@@ -116,6 +117,7 @@ public class NTBlockDef {
                         .with(new Attribute[] { new AttrFissionPortMode() })
                         .build();
 
+        @SuppressWarnings("null")
         public static final BlockTypeTile<PWRLogicAdapter> PWR_LOGIC_ADAPTER = BlockTileBuilder
                         .createBlock(() -> MekNTTile.PWR_LOGIC_ADAPTER, MekNTLang.DESC_PWR_LOGIC_ADAPTER)
                         .withGui(() -> MekNTContainer.PWR_LOGIC_ADAPTER, MekNTLang.PWR_LOGIC_ADAPTER)
@@ -142,6 +144,7 @@ public class NTBlockDef {
                         .with(new Attribute[] { new AttrFissionPortMode() })
                         .build();
 
+        @SuppressWarnings("null")
         public static final BlockTypeTile<RBMKLogicAdapter> RBMK_LOGIC_ADAPTER = BlockTileBuilder
                         .createBlock(() -> MekNTTile.RBMK_LOGIC_ADAPTER, MekNTLang.DESC_RBMK_LOGIC_ADAPTER)
                         .withGui(() -> MekNTContainer.RBMK_LOGIC_ADAPTER, MekNTLang.RBMK_LOGIC_ADAPTER)

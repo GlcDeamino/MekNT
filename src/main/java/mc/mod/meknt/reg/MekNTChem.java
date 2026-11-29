@@ -18,8 +18,6 @@ public class MekNTChem {
     public static final ChemicalDeferredRegister REG = new ChemicalDeferredRegister(MekNT.MODID);
     public static final Map<NTResDef, SlurryRegistryObject<Chemical, Chemical>> RES = new LinkedHashMap<>();
 
-    public static final DeferredChemical<Chemical> INVALID = REG.register("invalid", MekNT.res("invalid"), 0xff00ff);
-
     // Common
     public static final DeferredChemical<Chemical> F2 = REG.register(NTChemDef.F2);
     public static final DeferredChemical<Chemical> THF4 = REG.register(NTChemDef.THF4);

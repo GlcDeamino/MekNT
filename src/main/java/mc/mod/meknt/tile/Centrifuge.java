@@ -117,6 +117,7 @@ public class Centrifuge extends Processor<Centrifuge> implements IBoundingBlock 
                 });
     }
 
+    @SuppressWarnings("null")
     @Override
     public IChemicalTankHolder getInitialChemicalTanks(IContentsListener l) {
         ChemicalTankHelper b = ChemicalTankHelper.forSideWithConfig(this);

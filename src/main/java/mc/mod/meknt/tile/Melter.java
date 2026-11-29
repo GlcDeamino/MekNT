@@ -111,6 +111,7 @@ public class Melter extends Processor<Melter> {
             if (++m_progress >= PROGRESS_MAX) {
                 m_in.shrinkStack(r.in_amount(), Action.EXECUTE);
                 m_out.insert(r.out(), Action.EXECUTE, AutomationType.INTERNAL);
+                m_progress = 0;
             }
             energyContainer.extract(usage(), Action.EXECUTE, AutomationType.INTERNAL);
         }

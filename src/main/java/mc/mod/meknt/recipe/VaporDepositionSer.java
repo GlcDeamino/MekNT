@@ -25,6 +25,7 @@ public class VaporDepositionSer implements RecipeSerializer<VaporDeposition> {
         ChemicalStack.CODEC.optionalFieldOf("out_chem").forGetter(r -> Optional.ofNullable(r.out_chem()))
     ).apply(i, VaporDeposition::new));
 
+    @SuppressWarnings("null")
     private static final StreamCodec<RegistryFriendlyByteBuf, VaporDeposition> STREAM = StreamCodec.composite(
         ChemicalStackIngredient.STREAM_CODEC, r -> r.in1(),
         ByteBufCodecs.optional(ChemicalStackIngredient.STREAM_CODEC), r -> Optional.ofNullable(r.in2()),

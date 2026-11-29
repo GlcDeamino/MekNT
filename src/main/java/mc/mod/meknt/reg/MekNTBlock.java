@@ -292,6 +292,7 @@ public final class MekNTBlock {
                                                         .addEnergy()
                                                         .build()));
 
+        @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockTileModel<CVDChamber, Machine<CVDChamber>>, ItemBlockTooltip<BlockTileModel<CVDChamber, Machine<CVDChamber>>>> CVD_CHAMBER = REG.MEK
                         .register(
                                         "cvd_chamber",
@@ -339,6 +340,7 @@ public final class MekNTBlock {
                                                                         .addEnergy()
                                                                         .build()));
 
+        @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockTileModel<Melter, Machine<Melter>>, ItemBlockTooltip<BlockTileModel<Melter, Machine<Melter>>>> MELTER = REG.MEK
                         .register(
                                         "melter",
@@ -402,6 +404,7 @@ public final class MekNTBlock {
                         .registerDetails("depleted_uranium", () -> new DiepiLeadBlock(BlockBehaviour.Properties.of(),
                                         MekNTLang.DESC_DEPLETED_URANIUM));
 
+        @SuppressWarnings("null")
         public static final BlockRegistryObject<DescBlock, ItemBlockTooltip<DescBlock>> BERYLITE_BLOCK = REG.registerDetails("berylite_block", () -> new DescBlock(BlockBehaviour.Properties.of().sound(SoundType.AMETHYST), MekNTLang.DESC_BERYLIUM_BLOCK));
 
         static {

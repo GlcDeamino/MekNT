@@ -104,6 +104,7 @@ public class CVDChamber extends Processor<CVDChamber> {
                 });
     }
 
+    @SuppressWarnings("null")
     @Override
     public IChemicalTankHolder getInitialChemicalTanks(IContentsListener listener) {
         ChemicalTankHelper b = ChemicalTankHelper.forSideWithConfig(this);
