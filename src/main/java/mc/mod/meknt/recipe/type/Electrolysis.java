@@ -1,5 +1,6 @@
 package mc.mod.meknt.recipe.type;
 
+import java.util.Optional;
 import java.util.function.Predicate;
 
 import javax.annotation.Nonnull;
@@ -16,7 +17,6 @@ import mekanism.api.recipes.ingredients.FluidStackIngredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.fluids.FluidStack;
 
 public class Electrolysis extends MekanismRecipe<ElectrolysisInput> implements Predicate<ElectrolysisInput> {
     public static final RecipeType<Electrolysis> TYPE = RecipeType.simple(MekNT.res("electrolysis"));
@@ -31,7 +31,7 @@ public class Electrolysis extends MekanismRecipe<ElectrolysisInput> implements P
     @Nullable
     private final ChemicalStack m_right;
     @Nullable
-    private final FluidStack m_outFluid;
+    private final ChemicalStack m_extra;
 
     public final long energy;
 
@@ -40,13 +40,27 @@ public class Electrolysis extends MekanismRecipe<ElectrolysisInput> implements P
                         @Nullable FluidStackIngredient inFluid,
                         @Nullable ChemicalStack left,
                         @Nullable ChemicalStack right,
-                        @Nullable FluidStack outFluid,
+                        @Nullable ChemicalStack extra,
                         long energy) {
         this.m_inChem = inChem;
         this.m_inFluid = inFluid;
         this.m_left = left;
         this.m_right = right;
-        this.m_outFluid = outFluid;
+        this.m_extra = extra;
+        this.energy = energy;
+    }
+
+    public Electrolysis(Optional<ChemicalStackIngredient> inChem,
+                        Optional<FluidStackIngredient> inFluid,
+                        Optional<ChemicalStack> left,
+                        Optional<ChemicalStack> right,
+                        Optional<ChemicalStack> extra,
+                        long energy) {
+        this.m_inChem = inChem.orElse(null);
+        this.m_inFluid = inFluid.orElse(null);
+        this.m_left = left.orElse(null);
+        this.m_right = right.orElse(null);
+        this.m_extra = extra.orElse(null);
         this.energy = energy;
     }
 
@@ -72,8 +86,8 @@ public class Electrolysis extends MekanismRecipe<ElectrolysisInput> implements P
     }
 
     @Nullable
-    public FluidStack out_fluid() {
-        return m_outFluid == null ? null : util.copy(m_outFluid);
+    public ChemicalStack extra() {
+        return m_extra == null ? null : util.copy(m_extra);
     }
 
     // 互斥合法性校验：只能有一种输入
@@ -100,8 +114,8 @@ public class Electrolysis extends MekanismRecipe<ElectrolysisInput> implements P
         return m_right == null ? 0 : m_right.getAmount();
     }
 
-    public int out_fluid_amount() {
-        return m_outFluid == null ? 0 : m_outFluid.getAmount();
+    public long extra_amount() {
+        return m_extra == null ? 0 : m_extra.getAmount();
     }
 
     // ========== Recipe 原生接口 ==========

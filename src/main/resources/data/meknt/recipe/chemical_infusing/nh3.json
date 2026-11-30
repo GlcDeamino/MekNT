@@ -2,14 +2,14 @@
     "type": "mekanism:chemical_infusing",
     "left_input": {
         "amount": 1,
-        "chemical": "meknt:f2"
+        "chemical": "meknt:n2"
     },
     "output": {
         "amount": 2,
-        "id": "meknt:lif"
+        "id": "meknt:nh3"
     },
     "right_input": {
-        "amount": 2,
-        "chemical": "mekanism:lithium"
+        "amount": 3,
+        "chemical": "mekanism:hydrogen"
     }
 }

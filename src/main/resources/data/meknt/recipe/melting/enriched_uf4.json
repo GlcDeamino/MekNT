@@ -1,0 +1,11 @@
+{
+    "type": "meknt:melting",
+    "in": {
+        "item": "meknt:enriched_uf4",
+        "count": 1
+    },
+    "out": {
+        "id": "meknt:enriched_uf4",
+        "amount": 1000
+    }
+}

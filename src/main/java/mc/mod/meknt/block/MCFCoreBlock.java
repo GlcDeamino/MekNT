@@ -18,7 +18,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
-// TODO: 阻止周围 3*3*3 范围有方块时直接替换这些方块
+// TODO: 阻止周围 3x3x3 范围有方块时直接替换这些方块
 @SuppressWarnings("null")
 public class MCFCoreBlock extends BlockBasicMultiblock<MCFCore> {
 

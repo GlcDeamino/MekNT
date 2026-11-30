@@ -458,6 +458,14 @@ public final class MekNTBlock {
         public static final BlockRegistryObject<BlockTileModel<RadioactiveTank, Machine<RadioactiveTank>>, RadioactiveTankItem> CREATIVE_RADIOACTIVE_TANK = regRadioactiveTank(
                         MekNTBlockType.CREATIVE_RADIOACTIVE_TANK);
 
+        /*
+        
+        注册↑
+        
+        方法↓
+        
+        */
+
         @SuppressWarnings("null")
         private static BlockRegistryObject<BlockTileModel<RadioactiveTank, Machine<RadioactiveTank>>, RadioactiveTankItem> regRadioactiveTank(
                         Machine<RadioactiveTank> type) {
@@ -490,14 +498,6 @@ public final class MekNTBlock {
                         Supplier<? extends BLOCK> blockSupplier, BiFunction<BLOCK, Item.Properties, ITEM> itemCreator) {
                 return REG.MEK.register(tier.getBaseTier().getLowerName() + suffix, blockSupplier, itemCreator);
         }
-
-        /*
-        
-        注册↑
-        
-        方法↓
-        
-        */
 
         static {
                 OreType.values();

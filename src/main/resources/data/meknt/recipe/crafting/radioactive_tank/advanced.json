@@ -1,0 +1,24 @@
+{
+  "type": "mekanism:mek_data",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "mekanism:alloys/infused"
+    },
+    "O": {
+      "item": "meknt:depleted_uranium_ingot"
+    },
+    "P": {
+      "item": "meknt:basic_radioactive_tank"
+    }
+  },
+  "pattern": [
+    "AOA",
+    "OPO",
+    "AOA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "meknt:advanced_radioactive_tank"
+  }
+}

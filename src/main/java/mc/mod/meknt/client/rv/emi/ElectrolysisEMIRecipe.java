@@ -27,8 +27,8 @@ public class ElectrolysisEMIRecipe extends MekanismEmiRecipe<Electrolysis> {
         }
         addChemicalOutputDefinition(List.of(recipe.left()));
         addChemicalOutputDefinition(List.of(recipe.right()));
-        if (recipe.out_fluid() != null) {
-            addFluidOutputDefinition(List.of(recipe.out_fluid()));
+        if (recipe.extra() != null) {
+            addChemicalOutputDefinition(List.of(recipe.extra()));
         }
     }
 
@@ -53,13 +53,13 @@ public class ElectrolysisEMIRecipe extends MekanismEmiRecipe<Electrolysis> {
         GaugeType rightType = GaugeType.SMALL.with(DataType.OUTPUT);
         initTank(widgetHolder, GuiChemicalGauge.getDummy(rightType, this, 100, 18), output(1)).recipeContext(this);
 
-        // 可选流体输出：5,45，配方有out_fluid才画
-        if (r.out_fluid() != null) {
-            GaugeType fluidOutType = GaugeType.SMALL.with(DataType.OUTPUT);
-            initTank(widgetHolder, GuiFluidGauge.getDummy(fluidOutType, this, 5, 45), output(2)).recipeContext(this);
+        if (r.extra() != null) {
+            GaugeType extraType = GaugeType.SMALL.with(DataType.OUTPUT);
+            initTank(widgetHolder, GuiChemicalGauge.getDummy(extraType, this, 5, 45), output(2)).recipeContext(this);
         } else {
-            GaugeType fluidOutType = GaugeType.SMALL.with(DataType.OUTPUT);
-            initTank(widgetHolder, GuiFluidGauge.getDummy(fluidOutType, this, 5, 45), EmiIngredient.of(Ingredient.EMPTY));
+            GaugeType extraType = GaugeType.SMALL.with(DataType.EXTRA);
+        // 可选流体输出：5,45，配方有out_fluid才画DataType.OUTPUT);
+            initTank(widgetHolder, GuiChemicalGauge.getDummy(extraType, this, 5, 45), EmiIngredient.of(Ingredient.EMPTY));
         }
 
         // 进度条，对齐GUI 80,30，BI双向进度

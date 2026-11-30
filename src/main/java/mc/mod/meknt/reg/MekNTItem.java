@@ -54,6 +54,8 @@ public class MekNTItem {
     public static final ItemRegistryObject<Item> BERYLIUM_DUST = REG.register("berylite_dust");
     public static final ItemRegistryObject<Item> SIO2_DUST = REG.register("sio2");
     public static final ItemRegistryObject<Item> NA3ALF6_DUST = REG.register("na3alf6");
+    public static final ItemRegistryObject<Item> BEOH2 = REG.register("beoh2");
+    public static final ItemRegistryObject<Item> BEO = REG.register("beo");
     public static final ItemRegistryObject<Item> BEF2 = REG.register("bef2");
     public static final ItemRegistryObject<Item> SUPERCONDUCTIVE_ALLOY = REG.register("superconductive_alloy");
 

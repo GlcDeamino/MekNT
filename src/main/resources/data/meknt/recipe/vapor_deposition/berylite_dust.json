@@ -1,0 +1,23 @@
+{
+  "type": "meknt:vapor_deposition",
+  "in1": {
+    "chemical": "meknt:naoh",
+    "amount": 1000
+  },
+  "in2": {
+    "chemical": "mekanism:hydrofluoric_acid",
+    "amount": 1000
+  },
+  "in3": {
+    "tag": "meknt:dusts/is_berylite",
+    "count": 1
+  },
+  "out_solid": {
+    "id": "meknt:sio2",
+    "count": 1
+  },
+  "out_chem": {
+    "id": "meknt:na2bef4_na3alf6_solution",
+    "amount": 1000
+  }
+}

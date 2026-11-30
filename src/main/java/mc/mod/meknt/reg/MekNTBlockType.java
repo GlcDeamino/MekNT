@@ -9,6 +9,7 @@ import mc.mod.meknt.consts.MekNTBounding;
 import mc.mod.meknt.consts.MekNTShape;
 import mc.mod.meknt.consts.MekNTUpgrade;
 import mc.mod.meknt.MekNTLang;
+import mc.mod.meknt.base.RadioactiveTankTier;
 import mc.mod.meknt.base.Supply;
 import mc.mod.meknt.tile.ArcFurnace;
 import mc.mod.meknt.tile.CVDChamber;
@@ -48,6 +49,7 @@ import mc.mod.meknt.tile.rbmk.RBMKLogicAdapter;
 import mc.mod.meknt.tile.rbmk.RBMKPort;
 import mekanism.api.Upgrade;
 import mekanism.api.math.MathUtils;
+import mekanism.api.text.ILangEntry;
 import mekanism.common.block.attribute.Attribute;
 import mekanism.common.block.attribute.AttributeParticleFX;
 import mekanism.common.block.attribute.AttributeStateActive;
@@ -68,7 +70,6 @@ import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.registration.impl.BlockRegistryObject;
 import mekanism.common.registration.impl.TileEntityTypeRegistryObject;
 import mekanism.common.registries.MekanismSounds;
-import mekanism.common.tier.ChemicalTankTier;
 import mekanism.common.util.ChemicalUtil;
 import mekanism.generators.common.content.blocktype.Generator;
 import mekanism.generators.common.content.blocktype.Generator.GeneratorBuilder;
@@ -378,29 +379,36 @@ public class MekNTBlockType {
                         .build();
 
         public static final Machine<RadioactiveTank> BASIC_RADIOACTIVE_TANK = createRadioactiveTank(
-                        ChemicalTankTier.BASIC,
+                        RadioactiveTankTier.BASIC,
                         () -> MekNTTile.BASIC_RADIOACTIVE_TANK,
                         () -> MekNTBlock.ADVANCED_RADIOACTIVE_TANK);
         public static final Machine<RadioactiveTank> ADVANCED_RADIOACTIVE_TANK = createRadioactiveTank(
-                        ChemicalTankTier.ADVANCED, () -> MekNTTile.ADVANCED_RADIOACTIVE_TANK,
+                        RadioactiveTankTier.ADVANCED, () -> MekNTTile.ADVANCED_RADIOACTIVE_TANK,
                         () -> MekNTBlock.ELITE_RADIOACTIVE_TANK);
         public static final Machine<RadioactiveTank> ELITE_RADIOACTIVE_TANK = createRadioactiveTank(
-                        ChemicalTankTier.ELITE,
+                        RadioactiveTankTier.ELITE,
                         () -> MekNTTile.ELITE_RADIOACTIVE_TANK, () -> MekNTBlock.ULTIMATE_RADIOACTIVE_TANK);
         public static final Machine<RadioactiveTank> ULTIMATE_RADIOACTIVE_TANK = createRadioactiveTank(
-                        ChemicalTankTier.ULTIMATE, () -> MekNTTile.ULTIMATE_RADIOACTIVE_TANK,
+                        RadioactiveTankTier.ULTIMATE, () -> MekNTTile.ULTIMATE_RADIOACTIVE_TANK,
                         null);
         public static final Machine<RadioactiveTank> CREATIVE_RADIOACTIVE_TANK = createRadioactiveTank(
-                        ChemicalTankTier.CREATIVE, () -> MekNTTile.CREATIVE_RADIOACTIVE_TANK,
+                        RadioactiveTankTier.CREATIVE, () -> MekNTTile.CREATIVE_RADIOACTIVE_TANK,
                         null);
 
         @SuppressWarnings({ "rawtypes", "unchecked" })
-        private static <TILE extends RadioactiveTank> Machine<TILE> createRadioactiveTank(ChemicalTankTier tier,
+        private static <TILE extends RadioactiveTank> Machine<TILE> createRadioactiveTank(RadioactiveTankTier tier,
                         Supplier<TileEntityTypeRegistryObject<TILE>> tile,
                         Supplier<BlockRegistryObject<?, ?>> upgradeBlock) {
                 return  (Machine<TILE>) MachineBuilder
                                 .createMachine(tile, MekNTLang.DESC_RADIOACTIVE_TANK)
-                                .withGui(() -> MekNTContainer.RADIOACTIVE_TANK)
+                                .withGui(() -> MekNTContainer.RADIOACTIVE_TANK, new ILangEntry() {
+
+                                        @Override
+                                        public String getTranslationKey() {
+                                                return "block.meknt." + tier.name().toLowerCase() + "_radioactive_tank";
+                                        }
+                                        
+                                })
                                 .withCustomShape(BlockShapes.CHEMICAL_TANK)
                                 .with(new Attribute[] { new AttributeTier(tier),
                                                 new AttributeUpgradeable(upgradeBlock) })

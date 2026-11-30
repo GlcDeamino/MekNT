@@ -8,7 +8,6 @@ import javax.annotation.Nullable;
 import mc.mod.meknt.base.InChemTank;
 import mc.mod.meknt.base.InFluidTank;
 import mc.mod.meknt.base.OutChemTank;
-import mc.mod.meknt.base.OutFluidTank;
 import mc.mod.meknt.base.Supply;
 import mc.mod.meknt.recipe.type.Electrolysis;
 import mc.mod.meknt.reg.MekNTBlock;
@@ -47,14 +46,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
-import net.neoforged.neoforge.fluids.FluidStack;
 
 public class Electrolyzer extends Processor<Electrolyzer> {
     public BasicChemicalTank inChem;
     public BasicFluidTank inFluid;
     public BasicChemicalTank left;
     public BasicChemicalTank right;
-    public BasicFluidTank fluidOut;
+    public BasicChemicalTank extra;
 
     private long recipeBaseEnergy = 32000L;
     private long clientEnergyUsed = 0L;
@@ -103,13 +101,13 @@ public class Electrolyzer extends Processor<Electrolyzer> {
             gasConfig.addSlotInfo(DataType.INPUT, new ChemicalSlotInfo(true, false, inChem));
             gasConfig.addSlotInfo(DataType.OUTPUT_1, new ChemicalSlotInfo(false, true, left));
             gasConfig.addSlotInfo(DataType.OUTPUT_2, new ChemicalSlotInfo(false, true, right));
+            gasConfig.addSlotInfo(DataType.EXTRA, new ChemicalSlotInfo(false, true, extra));
         }
         configComponent.setupInputConfig(TransmissionType.CHEMICAL, inChem);
 
         ConfigInfo fluidConfig = configComponent.getConfig(TransmissionType.FLUID);
         if (fluidConfig != null) {
             fluidConfig.addSlotInfo(DataType.INPUT, new FluidSlotInfo(true, false, inFluid));
-            fluidConfig.addSlotInfo(DataType.OUTPUT_1, new FluidSlotInfo(false, true, fluidOut));
         }
         configComponent.setupInputConfig(TransmissionType.FLUID, inFluid);
 
@@ -136,6 +134,7 @@ public class Electrolyzer extends Processor<Electrolyzer> {
                 r -> r.in_chem()));
         b.addTank(left = new OutChemTank(Supply.const_long(2400L), l));
         b.addTank(right = new OutChemTank(Supply.const_long(2400L), l));
+        b.addTank(extra = new OutChemTank(Supply.const_long(2400l), l));
         return b.build();
     }
 
@@ -145,7 +144,6 @@ public class Electrolyzer extends Processor<Electrolyzer> {
         FluidTankHelper b = FluidTankHelper.forSideWithConfig(this);
         b.addTank(inFluid = new InFluidTank<>(Supply.const_int(2400), l, MekNTRecipe.ELECTROLYSIS.type(),
                 r -> r.in_fluid()));
-        b.addTank(fluidOut = new OutFluidTank(Supply.const_int(2400), l));
         return b.build();
     }
 
@@ -220,21 +218,19 @@ public class Electrolyzer extends Processor<Electrolyzer> {
         if (r.left() != null) {
             if (r.left().getAmount() > left.getNeeded())
                 return false;
-            if (!left.isEmpty() && left.getStack().getChemical() != r.left().getChemical())
+            if (!left.isEmpty() && !left.getStack().getChemical().equals(r.left().getChemical()))
                 return false;
         }
         if (r.right() != null) {
             if (r.right().getAmount() > right.getNeeded())
                 return false;
-            if (!right.isEmpty() && right.getStack().getChemical() != r.right().getChemical())
+            if (!right.isEmpty() && !right.getStack().getChemical().equals(r.right().getChemical()))
                 return false;
         }
-        if (r.out_fluid() != null) {
-            var need = r.out_fluid();
-            int free = fluidOut.getCapacity() - fluidOut.getFluidAmount();
-            if (need.getAmount() > free)
+        if (r.extra() != null) {
+            if (r.extra().getAmount() > extra.getNeeded())
                 return false;
-            if (!fluidOut.isEmpty() && !FluidStack.isSameFluid(fluidOut.getFluid(), need))
+            if (!extra.isEmpty() && !extra.getStack().getChemical().equals(r.extra().getChemical()))
                 return false;
         }
         return true;
@@ -256,8 +252,8 @@ public class Electrolyzer extends Processor<Electrolyzer> {
         if (recipe.right() != null) {
             right.insert(recipe.right(), Action.EXECUTE, AutomationType.INTERNAL);
         }
-        if (recipe.out_fluid() != null) {
-            fluidOut.insert(recipe.out_fluid(), Action.EXECUTE, AutomationType.INTERNAL);
+        if (recipe.extra() != null) {
+            extra.insert(recipe.extra(), Action.EXECUTE, AutomationType.INTERNAL);
         }
 
         getEnergyContainer().extract(recipe.energy, Action.EXECUTE, AutomationType.INTERNAL);

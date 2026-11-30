@@ -5,16 +5,16 @@ import mekanism.common.base.IChemicalConstant;
 public enum MekNTChemType implements IChemicalConstant {
 
     F2("f2", 0xffa09000, 0, 300f, 1686f),
-    THF4("thf4", 0xff4d3d00, 0, 300f, 3000f),
     NAF("naf", 0xffffff00, 0, 300f, 3000f),
     LIF("lif", 0xffffcc00, 0, 300f, 3000f),
-    NAF_LIF("naf_lif", 0xffffd800, 0, 300f, 3000f),
-    MSR_FUEL("msr_fuel", 0xff332f20, 0, 300f, 3000f),
     CO2("co2", 0x88323232, 0, 300f, 468f),
     SC_CO2("sc_co2", 0x883f3f3f, 0, 305f, 468f),
     SH_SC_CO2("sh_sc_co2", 0x88483f3f, 0, 2000f, 468f),
     HE("he", 0x00ff8080, 0, 300f, 178.6f),
     DEPLETED_URANIUM("depleted_uranium", 0xff555544, 0, 300f, 5090f),
+    NAOH("naoh", 0xffc0c0c0, 0, 300f, 2130f),
+    N2("n2", 0xff88ee88, 0, 300f, 1250.6f),
+    NH3("nh3", 0xffeeee88, 0, 300f, 771f),
 
     ENRICHED_UF6("enriched_uf6", 0xFFB8D890, 15, 300f, 5090f),
     DEPLETED_UF6("depleted_uf6", 0xFF556B44, 15, 300f, 5090f),

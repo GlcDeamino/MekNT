@@ -4,7 +4,6 @@ import dev.emi.emi.api.EmiEntrypoint;
 import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.stack.EmiStack;
-import mc.mod.meknt.client.rv.base.MSRRecipe;
 import mc.mod.meknt.client.rv.emi.CentrifugalCategory;
 import mc.mod.meknt.client.rv.emi.CentrifugalEMIRecipe;
 import mc.mod.meknt.client.rv.emi.CombustionCategory;
@@ -15,7 +14,6 @@ import mc.mod.meknt.client.rv.emi.ElectrolysisCategory;
 import mc.mod.meknt.client.rv.emi.ElectrolysisEMIRecipe;
 import mc.mod.meknt.client.rv.emi.FusionCategory;
 import mc.mod.meknt.client.rv.emi.FusionEMIRecipe;
-import mc.mod.meknt.client.rv.emi.MSREMIRecipe;
 import mc.mod.meknt.client.rv.emi.MeltingCategory;
 import mc.mod.meknt.client.rv.emi.MeltingEMIRecipe;
 import mc.mod.meknt.client.rv.emi.MixingCategory;
@@ -34,7 +32,6 @@ import mc.mod.meknt.recipe.type.Mixing;
 import mc.mod.meknt.recipe.type.NucXform;
 import mc.mod.meknt.recipe.type.VaporDeposition;
 import mc.mod.meknt.reg.MekNTBlock;
-import mekanism.client.recipe_viewer.emi.MekanismEmi;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 @EmiEntrypoint
@@ -57,9 +54,6 @@ public class MekNTEMI implements EmiPlugin {
     @SuppressWarnings("null")
     private void addCategories(EmiRegistry reg) {
         var rmgr = ServerLifecycleHooks.getCurrentServer().getRecipeManager();
-
-        MekanismEmi.addCategoryAndRecipes(reg, MekNTRV.MSR, MSREMIRecipe::new,
-                MSRRecipe.getMSRRecipes());
 
         reg.addCategory(NUC_XFORM_CAT);
         reg.addWorkstation(NUC_XFORM_CAT, EmiStack.of(MekNTBlock.NUKE.get()));

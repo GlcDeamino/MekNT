@@ -19,11 +19,8 @@ public class MekNTChem {
 
     // Common
     public static final DeferredChemical<Chemical> F2 = REG.register(MekNTChemType.F2);
-    public static final DeferredChemical<Chemical> THF4 = REG.register(MekNTChemType.THF4);
     public static final DeferredChemical<Chemical> NAF = REG.register(MekNTChemType.NAF);
     public static final DeferredChemical<Chemical> LIF = REG.register(MekNTChemType.LIF);
-    public static final DeferredChemical<Chemical> NAF_LIF = REG.register(MekNTChemType.NAF_LIF);
-    public static final DeferredChemical<Chemical> MSR_FUEL = REG.register(MekNTChemType.MSR_FUEL);
     public static final DeferredChemical<Chemical> CO2 = REG.register(MekNTChemType.CO2);
     public static final DeferredChemical<Chemical> SC_CO2 = REG.register(MekNTChemType.SC_CO2);
     public static final DeferredChemical<Chemical> SH_SC_CO2 = REG.register(MekNTChemType.SH_SC_CO2);
@@ -35,6 +32,9 @@ public class MekNTChem {
 
     public static final DeferredChemical<Chemical> NA2BEF4_NA3ALF6_SOLUTION = REG.register(MekNTChemType.NA2BEF4_NA3ALF6_SOLUTION);
     public static final DeferredChemical<Chemical> NA2BEF4_SOLUTION = REG.register(MekNTChemType.NA2BEF4_SOLUTION);
+    public static final DeferredChemical<Chemical> NAOH = REG.register(MekNTChemType.NAOH);
+    public static final DeferredChemical<Chemical> N2 = REG.register(MekNTChemType.N2);
+    public static final DeferredChemical<Chemical> NH3 = REG.register(MekNTChemType.NH3);
 
     // 聚变核素
     public static final DeferredChemical<Chemical> HE3 = REG.register(MekNTChemType.HE3);

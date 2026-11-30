@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "mekanism:alloys/basic"
+    },
+    "O": {
+      "item": "meknt:depleted_uranium_ingot"
+    }
+  },
+  "pattern": [
+    "AOA",
+    "O O",
+    "AOA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "meknt:basic_radioactive_tank"
+  }
+}

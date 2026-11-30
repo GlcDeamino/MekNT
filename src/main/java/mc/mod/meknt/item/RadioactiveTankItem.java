@@ -14,7 +14,6 @@ import mekanism.common.content.blocktype.Machine;
 import mekanism.common.item.block.ItemBlockTooltip;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.registries.MekanismDataComponents;
-import mekanism.common.tier.ChemicalTankTier;
 import mekanism.common.tile.TileEntityChemicalTank.GasMode;
 import mekanism.common.util.ChemicalUtil;
 import mekanism.common.util.StorageUtils;
@@ -26,6 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import org.jetbrains.annotations.NotNull;
 
+import mc.mod.meknt.base.RadioactiveTankTier;
 import mc.mod.meknt.tile.RadioactiveTank;
 
 public class RadioactiveTankItem extends ItemBlockTooltip<BlockTile.BlockTileModel<RadioactiveTank, Machine<RadioactiveTank>>> {
@@ -42,14 +42,14 @@ public class RadioactiveTankItem extends ItemBlockTooltip<BlockTile.BlockTileMod
       super(block, true, properties.component(MekanismDataComponents.DUMP_MODE, GasMode.IDLE).component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT).component(MekanismDataComponents.SIDE_CONFIG, SIDE_CONFIG));
    }
 
-   public ChemicalTankTier getTier() {
-      return (ChemicalTankTier)Attribute.getTier(this.getBlock(), ChemicalTankTier.class);
+   public RadioactiveTankTier getTier() {
+      return (RadioactiveTankTier)Attribute.getTier(this.getBlock(), RadioactiveTankTier.class);
    }
 
    public void appendHoverText(@NotNull ItemStack stack, Item.@NotNull TooltipContext context, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
-      ChemicalTankTier tier = this.getTier();
-      StorageUtils.addStoredSubstance(stack, tooltip, tier == ChemicalTankTier.CREATIVE);
-      if (tier == ChemicalTankTier.CREATIVE) {
+      RadioactiveTankTier tier = this.getTier();
+      StorageUtils.addStoredSubstance(stack, tooltip, tier == RadioactiveTankTier.CREATIVE);
+      if (tier == RadioactiveTankTier.CREATIVE) {
          tooltip.add(MekanismLang.CAPACITY.translateColored(EnumColor.INDIGO, new Object[]{EnumColor.GRAY, MekanismLang.INFINITE}));
       } else {
          tooltip.add(MekanismLang.CAPACITY_MB.translateColored(EnumColor.INDIGO, new Object[]{EnumColor.GRAY, TextUtils.format(tier.getStorage())}));

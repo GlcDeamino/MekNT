@@ -12,9 +12,9 @@
         "amount": 1,
         "id": "mekanism:chlorine"
     },
-    "output_fluid": {
+    "extra": {
         "amount": 2,
-        "id": "meknt:naoh_solution"
+        "id": "meknt:naoh"
     },
     "energy": 100
 }

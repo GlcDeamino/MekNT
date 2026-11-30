@@ -1,14 +1,17 @@
 package mc.mod.meknt.tile;
 
 import mc.mod.meknt.base.RadTank;
+import mc.mod.meknt.base.RadioactiveTankTier;
 import mc.mod.meknt.upgrade.RadioactiveTankUpgradeData;
 import mekanism.api.Action;
 import mekanism.api.IContentsListener;
 import mekanism.api.RelativeSide;
 import mekanism.api.SerializationConstants;
+import mekanism.api.chemical.ChemicalStack;
 import mekanism.api.chemical.IChemicalTank;
 import mekanism.api.math.MathUtils;
 import mekanism.common.attachments.containers.ContainerType;
+import mekanism.common.attachments.containers.chemical.AttachedChemicals;
 import mekanism.common.block.attribute.Attribute;
 import mekanism.common.capabilities.holder.chemical.ChemicalTankHelper;
 import mekanism.common.capabilities.holder.chemical.IChemicalTankHolder;
@@ -28,7 +31,6 @@ import mekanism.common.inventory.container.sync.SyncableEnum;
 import mekanism.common.inventory.slot.chemical.ChemicalInventorySlot;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.registries.MekanismDataComponents;
-import mekanism.common.tier.ChemicalTankTier;
 import mekanism.common.tile.TileEntityChemicalTank.GasMode;
 import mekanism.common.tile.component.ITileComponent;
 import mekanism.common.tile.component.TileComponentEjector;
@@ -45,18 +47,20 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.ArrayList;
+import java.util.List;
+
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-
-// TODO: 让这个该死的东西破坏时保留内容物，别再没事闲得瞎清空了
 public class RadioactiveTank extends TileEntityConfigurableMachine implements IHasGasMode {
 
     @SyntheticComputerMethod(getter = "getDumpingMode", getterDescription = "Get the current Dumping configuration")
     public GasMode dumping = GasMode.IDLE;
 
-    private IChemicalTank chemicalTank;
-    private ChemicalTankTier tier;
+    private IChemicalTank radTank;
+    private RadioactiveTankTier tier;
 
     @WrappingComputerMethod(wrapper = ComputerIInventorySlotWrapper.class, methodNames = "getDrainItem", docPlaceholder = "drain slot")
     ChemicalInventorySlot drainSlot;
@@ -66,23 +70,23 @@ public class RadioactiveTank extends TileEntityConfigurableMachine implements IH
     public RadioactiveTank(Holder<Block> blockProvider, BlockPos pos, BlockState state) {
         super(blockProvider, pos, state);
         configComponent.setupIOConfig(TransmissionType.ITEM, drainSlot, fillSlot, RelativeSide.FRONT, true).setCanEject(false);
-        configComponent.setupIOConfig(TransmissionType.CHEMICAL, getChemicalTank(), RelativeSide.FRONT);
+        configComponent.setupIOConfig(TransmissionType.CHEMICAL, getRadTank(), RelativeSide.FRONT);
         ejectorComponent = new TileComponentEjector(this, () -> tier.getOutput());
         ejectorComponent.setOutputData(configComponent, TransmissionType.CHEMICAL)
-                .setCanEject(type -> canFunction() && (tier == ChemicalTankTier.CREATIVE || dumping != GasMode.DUMPING));
+                .setCanEject(type -> canFunction() && (tier == RadioactiveTankTier.CREATIVE || dumping != GasMode.DUMPING));
     }
 
     @Override
     protected void presetVariables() {
         super.presetVariables();
-        tier = Attribute.getTier(getBlockHolder(), ChemicalTankTier.class);
+        tier = Attribute.getTier(getBlockHolder(), RadioactiveTankTier.class);
     }
 
     @Override
     public @Nullable IChemicalTankHolder getInitialChemicalTanks(IContentsListener listener) {
         ChemicalTankHelper builder = ChemicalTankHelper.forSideWithConfig(this);
-        chemicalTank = new RadTank(() -> tier == ChemicalTankTier.CREATIVE ? tier.getStorage() : tier.getStorage() / 10, listener);
-        builder.addTank(chemicalTank);
+        radTank = new RadTank(tier::getStorage, listener);
+        builder.addTank(radTank);
         return builder.build();
     }
 
@@ -90,8 +94,8 @@ public class RadioactiveTank extends TileEntityConfigurableMachine implements IH
     @Override
     protected IInventorySlotHolder getInitialInventory(IContentsListener listener) {
         InventorySlotHelper builder = InventorySlotHelper.forSideWithConfig(this);
-        builder.addSlot(drainSlot = ChemicalInventorySlot.drain(chemicalTank, listener, 16, 16));
-        builder.addSlot(fillSlot = ChemicalInventorySlot.fill(chemicalTank, listener, 16, 48));
+        builder.addSlot(drainSlot = ChemicalInventorySlot.drain(radTank, listener, 16, 16));
+        builder.addSlot(fillSlot = ChemicalInventorySlot.fill(radTank, listener, 16, 48));
         drainSlot.setSlotType(ContainerSlotType.OUTPUT);
         drainSlot.setSlotOverlay(SlotOverlay.PLUS);
         fillSlot.setSlotType(ContainerSlotType.INPUT);
@@ -104,14 +108,14 @@ public class RadioactiveTank extends TileEntityConfigurableMachine implements IH
         boolean sendUpdatePacket = super.onUpdateServer();
         drainSlot.drainTank();
         fillSlot.fillTank();
-        if (dumping != GasMode.IDLE && tier != ChemicalTankTier.CREATIVE) {
+        if (dumping != GasMode.IDLE && tier != RadioactiveTankTier.CREATIVE) {
             if (dumping == GasMode.DUMPING) {
-                chemicalTank.shrinkStack(tier.getStorage() / 400, Action.EXECUTE);
+                radTank.shrinkStack(tier.getStorage() / 400, Action.EXECUTE);
             } else {//dumping == GasMode.DUMPING_EXCESS
-                long target = MathUtils.clampToLong(chemicalTank.getCapacity() * MekanismConfig.general.dumpExcessKeepRatio.get());
-                long stored = chemicalTank.getStored();
+                long target = MathUtils.clampToLong(radTank.getCapacity() * MekanismConfig.general.dumpExcessKeepRatio.get());
+                long stored = radTank.getStored();
                 if (target < stored) {
-                    chemicalTank.shrinkStack(Math.min(stored - target, tier.getOutput()), Action.EXECUTE);
+                    radTank.shrinkStack(Math.min(stored - target, tier.getOutput()), Action.EXECUTE);
                 }
             }
         }
@@ -145,15 +149,15 @@ public class RadioactiveTank extends TileEntityConfigurableMachine implements IH
     @WrappingComputerMethod(wrapper = ComputerChemicalTankWrapper.class, methodNames = {"getStored", "getCapacity", "getNeeded",
             "getFilledPercentage"}, docPlaceholder = "tank")
     IChemicalTank getCurrentTank() {
-        return chemicalTank;
+        return radTank;
     }
 
-    public ChemicalTankTier getTier() {
+    public RadioactiveTankTier getTier() {
         return tier;
     }
 
-    public IChemicalTank getChemicalTank() {
-        return chemicalTank;
+    public IChemicalTank getRadTank() {
+        return radTank;
     }
 
     @Override
@@ -164,7 +168,7 @@ public class RadioactiveTank extends TileEntityConfigurableMachine implements IH
             drainSlot.setStack(data.drainSlot.getStack());
             fillSlot.setStack(data.fillSlot.getStack());
             dumping = data.dumping;
-            getChemicalTank().setStack(data.storedChemical);
+            getRadTank().setStack(data.storedChemical);
             for (ITileComponent component : getComponents()) {
                 component.read(data.components, provider);
             }
@@ -176,7 +180,7 @@ public class RadioactiveTank extends TileEntityConfigurableMachine implements IH
     @NotNull
     @Override
     public RadioactiveTankUpgradeData getUpgradeData(HolderLookup.Provider provider) {
-        return new RadioactiveTankUpgradeData(provider, redstone, getControlType(), drainSlot, fillSlot, dumping, getChemicalTank().getStack(), getComponents());
+        return new RadioactiveTankUpgradeData(provider, redstone, getControlType(), drainSlot, fillSlot, dumping, getRadTank().getStack(), getComponents());
     }
 
     @Override
@@ -232,5 +236,38 @@ public class RadioactiveTank extends TileEntityConfigurableMachine implements IH
         validateSecurityIsPublic();
         dumping = dumping.getPrevious();
         markForSave();
+    }
+
+    @Override 
+    public @Nullable AttachedChemicals collectChemicalTanks(DataComponentMap.Builder builder, List<IChemicalTank> tanks) {
+      boolean hasNonEmpty = false;
+      List<ChemicalStack> stacks = new ArrayList<>(tanks.size());
+
+      for(IChemicalTank tank : tanks) {
+         if (!tank.isEmpty()) {
+            hasNonEmpty = true;
+            stacks.add(tank.getStack().copy());
+         } else {
+            stacks.add(ChemicalStack.EMPTY);
+         }
+      }
+
+      return hasNonEmpty ? new AttachedChemicals(stacks) : null;
+   }
+
+   @SuppressWarnings("null")
+    @NotNull
+    @Override
+    public CompoundTag getReducedUpdateTag(@NotNull HolderLookup.Provider provider) {
+        CompoundTag updateTag = super.getReducedUpdateTag(provider);
+        updateTag.put(SerializationConstants.CHEMICAL, radTank.serializeNBT(provider));
+        return updateTag;
+    }
+
+    @Override
+    public void handleUpdateTag(@NotNull CompoundTag tag, @NotNull HolderLookup.Provider provider) {
+        super.handleUpdateTag(tag, provider);
+        NBTUtils.setCompoundIfPresent(tag, SerializationConstants.CHEMICAL,
+                nbt -> radTank.deserializeNBT(provider, nbt));
     }
 }

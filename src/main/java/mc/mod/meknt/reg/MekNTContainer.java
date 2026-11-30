@@ -79,7 +79,6 @@ public class MekNTContainer {
                         .custom("melter", Melter.class).build();
         public static final ContainerTypeRegistryObject<MekanismTileContainer<Mixer>> MIXER = REG
                         .custom("mixer", Mixer.class).build();
-
         public static final ContainerTypeRegistryObject<MekanismTileContainer<RadioactiveTank>> RADIOACTIVE_TANK = REG
-                        .custom("chemical_tank", RadioactiveTank.class).armorSideBar().build();
+                        .custom("radioactive_tank", RadioactiveTank.class).armorSideBar().build();
 }

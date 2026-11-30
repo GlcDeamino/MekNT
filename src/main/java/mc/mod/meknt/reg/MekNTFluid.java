@@ -26,6 +26,8 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 import java.util.function.UnaryOperator;
 
+import mc.mod.meknt.reg.MekNTFluid.FluidRegistryGroup.FluidReg;
+
 public class MekNTFluid {
     private MekNTFluid() {
     }
@@ -221,7 +223,7 @@ public class MekNTFluid {
     }
 
     @SuppressWarnings("null")
-    public static final FluidRegistryGroup.FluidReg HE_L = REG.liquid("he_l", 0xffff8080, props -> props
+    public static final FluidReg HE_L = REG.liquid("he_l", 0xffff8080, props -> props
             .descriptionId("fluid.meknt.he_l")
             .temperature(4)
             .density(0)
@@ -230,17 +232,7 @@ public class MekNTFluid {
             .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY));
 
     @SuppressWarnings("null")
-    public static final FluidRegistryGroup.FluidReg NAOH_SOLUTION = REG.liquid("naoh_solution", 0xffc0c0c0,
-            props -> props
-                    .descriptionId("fluid.meknt.naoh_solution")
-                    .temperature(300)
-                    .density(1)
-                    .viscosity(0)
-                    .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
-                    .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY));
-
-    @SuppressWarnings("null")
-    public static final FluidRegistryGroup.FluidReg BEF2 = REG.molten("bef2", 0xffeeeeee, props -> props
+    public static final FluidReg BEF2 = REG.molten("bef2", 0xffeeeeee, props -> props
             .descriptionId("fluid.meknt.bef2")
             .temperature(1500)
             .density(5)
@@ -249,7 +241,7 @@ public class MekNTFluid {
             .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY));
 
     @SuppressWarnings("null")
-    public static final FluidRegistryGroup.FluidReg LIF = REG.molten("lif", 0xffeeaa00, props -> props
+    public static final FluidReg LIF = REG.molten("lif", 0xffeeaa00, props -> props
             .descriptionId("fluid.meknt.lif")
             .temperature(1500)
             .density(5)
@@ -258,8 +250,26 @@ public class MekNTFluid {
             .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY));
 
     @SuppressWarnings("null")
-    public static final FluidRegistryGroup.FluidReg FLIBE = REG.molten("flibe", 0xffeecc88, props -> props
+    public static final FluidReg FLIBE = REG.molten("flibe", 0xffeecc88, props -> props
             .descriptionId("fluid.meknt.flibe")
+            .temperature(1500)
+            .density(5)
+            .viscosity(0)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY));
+
+    @SuppressWarnings("null")
+    public static final FluidReg ENRICHED_UF4 = REG.molten("enriched_uf4", 0xff88ee88, props -> props
+            .descriptionId("fluid.meknt.enriched_uf4")
+            .temperature(1500)
+            .density(5)
+            .viscosity(0)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY));
+
+    @SuppressWarnings("null")
+    public static final FluidReg THF4 = REG.molten("thf4", 0xffcccccc, props -> props
+            .descriptionId("fluid.meknt.thf4")
             .temperature(1500)
             .density(5)
             .viscosity(0)

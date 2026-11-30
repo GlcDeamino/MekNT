@@ -1,5 +1,6 @@
 package mc.mod.meknt.attach;
 
+import mc.mod.meknt.base.RadioactiveTankTier;
 import mc.mod.meknt.item.RadioactiveTankItem;
 import mekanism.api.Action;
 import mekanism.api.AutomationType;
@@ -10,7 +11,6 @@ import mekanism.api.functions.ConstantPredicates;
 import mekanism.common.attachments.containers.ContainerType;
 import mekanism.common.attachments.containers.chemical.AttachedChemicals;
 import mekanism.common.attachments.containers.chemical.ComponentBackedChemicalTank;
-import mekanism.common.tier.ChemicalTankTier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
@@ -27,11 +27,11 @@ public class CompBakedRadioactiveTank extends ComponentBackedChemicalTank {
       }
    }
 
-   private CompBakedRadioactiveTank(ItemStack attachedTo, int tankIndex, ChemicalTankTier tier) {
+   private CompBakedRadioactiveTank(ItemStack attachedTo, int tankIndex, RadioactiveTankTier tier) {
       super(attachedTo, tankIndex, ConstantPredicates.alwaysTrueBi(), ConstantPredicates.alwaysTrueBi(),
             ConstantPredicates.alwaysTrue(), tier::getOutput, tier::getStorage,
-            tier == ChemicalTankTier.CREATIVE ? ChemicalAttributeValidator.ALWAYS_ALLOW : null);
-      this.isCreative = tier == ChemicalTankTier.CREATIVE;
+            tier == RadioactiveTankTier.CREATIVE ? ChemicalAttributeValidator.ALWAYS_ALLOW : null);
+      this.isCreative = tier == RadioactiveTankTier.CREATIVE;
    }
 
    public ChemicalStack insert(ChemicalStack stack, Action action, AutomationType automationType) {

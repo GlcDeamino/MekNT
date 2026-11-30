@@ -3,11 +3,9 @@ package mc.mod.meknt.mb.msr;
 import mc.mod.meknt.MekNT;
 import mc.mod.meknt.mb.abc.FissionData;
 import mc.mod.meknt.mb.abc.FissionVali.FormedAssembly;
-import mc.mod.meknt.reg.MekNTChem;
 import mc.mod.meknt.tile.abc.FissionCasing;
 import mc.mod.meknt.tile.msr.MSRCasing;
 import mekanism.api.SerializationConstants;
-import mekanism.api.chemical.ChemicalStack;
 import mekanism.common.integration.computer.annotation.ComputerMethod;
 import mekanism.common.lib.multiblock.MultiblockCache;
 import net.minecraft.core.HolderLookup.Provider;
@@ -53,11 +51,6 @@ public class MSRData extends FissionData<MSRCasing> {
         }
         double ratio = (temp - ELOSS_TEMP_MIN) / (ELOSS_TEMP_MAX - ELOSS_TEMP_MIN);
         return Math.pow(1.0 - ratio, Math.E);
-    }
-
-    @Override
-    protected boolean isFuelChemical(ChemicalStack chemical) {
-        return chemical.is(MekNTChem.MSR_FUEL);
     }
 
     @Override

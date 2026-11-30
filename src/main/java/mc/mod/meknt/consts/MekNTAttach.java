@@ -30,6 +30,16 @@ public class MekNTAttach {
         return new LightConfigInfo(sideConfig, true);
     });
 
+    public static final LightConfigInfo TRI_OUTPUT_AND_IN = (LightConfigInfo) Util.make(() -> {
+        Map<RelativeSide, DataType> sideConfig = new EnumMap(RelativeSide.class);
+        sideConfig.put(RelativeSide.LEFT, DataType.OUTPUT_1);
+        sideConfig.put(RelativeSide.RIGHT, DataType.OUTPUT_2);
+        sideConfig.put(RelativeSide.TOP, DataType.EXTRA);
+        sideConfig.put(RelativeSide.BOTTOM, DataType.EXTRA);
+        sideConfig.put(RelativeSide.FRONT, DataType.INPUT);
+        return new LightConfigInfo(sideConfig, true);
+    });
+
     public static final LightConfigInfo SISO = (LightConfigInfo) Util.make(() -> {
         Map<RelativeSide, DataType> sideConfig = new EnumMap(RelativeSide.class);
         sideConfig.put(RelativeSide.LEFT, DataType.INPUT);
@@ -69,7 +79,7 @@ public class MekNTAttach {
     public static final AttachedSideConfig ELECTROLYZER = (AttachedSideConfig) Util.make(() -> {
         Map<TransmissionType, LightConfigInfo> configInfo = new EnumMap(TransmissionType.class);
         configInfo.put(TransmissionType.ITEM, AttachedSideConfig.LightConfigInfo.TWO_OUTPUT_ITEM);
-        configInfo.put(TransmissionType.CHEMICAL, TWO_OUTPUT_AND_IN);
+        configInfo.put(TransmissionType.CHEMICAL, TRI_OUTPUT_AND_IN);
         configInfo.put(TransmissionType.ENERGY, AttachedSideConfig.LightConfigInfo.INPUT_ONLY);
         return new AttachedSideConfig(configInfo);
     });

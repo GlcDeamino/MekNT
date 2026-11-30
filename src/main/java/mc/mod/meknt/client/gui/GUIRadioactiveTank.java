@@ -12,13 +12,13 @@ import mekanism.client.gui.element.tab.GuiWarningTab;
 import mekanism.common.MekanismLang;
 import mekanism.common.inventory.container.tile.MekanismTileContainer;
 import mekanism.common.inventory.warning.IWarningTracker;
-import mekanism.common.tier.ChemicalTankTier;
 import mekanism.common.util.text.TextUtils;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import org.jetbrains.annotations.NotNull;
 
+import mc.mod.meknt.base.RadioactiveTankTier;
 import mc.mod.meknt.tile.RadioactiveTank;
 
 public class GUIRadioactiveTank extends GuiConfigurableTile<RadioactiveTank, MekanismTileContainer<RadioactiveTank>> {
@@ -32,21 +32,21 @@ public class GUIRadioactiveTank extends GuiConfigurableTile<RadioactiveTank, Mek
     protected void addGuiElements() {
         addRenderableWidget(GuiSideHolder.armorHolder(this));
         super.addGuiElements();
-        addRenderableWidget(new GuiChemicalBar(this, GuiChemicalBar.getProvider(tile.getChemicalTank(), tile.getChemicalTanks(null)), 42, 16, 116, 10, true));
+        addRenderableWidget(new GuiChemicalBar(this, GuiChemicalBar.getProvider(tile.getRadTank(), tile.getChemicalTanks(null)), 42, 16, 116, 10, true));
         addRenderableWidget(new GuiInnerScreen(this, 42, 37, 118, 28, () -> {
             List<Component> ret = new ArrayList<>();
-            IChemicalTank tank = tile.getChemicalTank();
+            IChemicalTank tank = tile.getRadTank();
             if (tank.isEmpty()) {
                 ret.add(MekanismLang.CHEMICAL.translate(MekanismLang.NONE));
-                ret.add(MekanismLang.GENERIC_FRACTION.translate(0, tile.getTier() == ChemicalTankTier.CREATIVE ? MekanismLang.INFINITE :
+                ret.add(MekanismLang.GENERIC_FRACTION.translate(0, tile.getTier() == RadioactiveTankTier.CREATIVE ? MekanismLang.INFINITE :
                                                                    TextUtils.format(tile.getTier().getStorage())));
             } else {
                 ret.add(MekanismLang.CHEMICAL.translate(tank.getStack()));
-                if (tile.getTier() == ChemicalTankTier.CREATIVE) {
+                if (tile.getTier() == RadioactiveTankTier.CREATIVE) {
                     ret.add(MekanismLang.INFINITE.translate());
                 } else {
                     ret.add(MekanismLang.GENERIC_FRACTION.translate(TextUtils.format(tank.getStored()),
-                          tile.getTier() == ChemicalTankTier.CREATIVE ? MekanismLang.INFINITE : TextUtils.format(tank.getCapacity())));
+                          tile.getTier() == RadioactiveTankTier.CREATIVE ? MekanismLang.INFINITE : TextUtils.format(tank.getCapacity())));
                 }
             }
             return ret;
