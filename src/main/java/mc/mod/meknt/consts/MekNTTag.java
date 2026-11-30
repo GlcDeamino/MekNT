@@ -15,9 +15,9 @@ public class MekNTTag {
 
         private Blocks() {}
 
-        public static final TagKey<Block> THORIUM_ORES = commonTag("ores/th");
-        public static final TagKey<Block> THORIUM_STORAGE_BLOCKS = commonTag("storage_blocks/th");
-        public static final TagKey<Block> RAW_THORIUM_STORAGE_BLOCKS = commonTag("storage_blocks/raw_th");
+        public static final TagKey<Block> THORIUM_ORES = commonTag("ores/thorium");
+        public static final TagKey<Block> THORIUM_STORAGE_BLOCKS = commonTag("storage_blocks/thorium");
+        public static final TagKey<Block> RAW_THORIUM_STORAGE_BLOCKS = commonTag("storage_blocks/raw_thorium");
 
         @SuppressWarnings("null")
         private static TagKey<Block> commonTag(String name) {
@@ -29,8 +29,8 @@ public class MekNTTag {
 
         private Items() {}
 
-        public static final TagKey<Item> THORIUM_ORES = commonTag("ores/th");
-        public static final TagKey<Item> SILVER_ORES = commonTag("ores/ag");
+        public static final TagKey<Item> THORIUM_ORES = commonTag("ores/thorium");
+        public static final TagKey<Item> SILVER_ORES = commonTag("ores/silver");
 
         @SuppressWarnings("null")
         private static TagKey<Item> commonTag(String name) {

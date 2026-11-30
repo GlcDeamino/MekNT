@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "meknt:item/raw_ag"
+    "layer0": "meknt:item/raw_silver"
   }
 }

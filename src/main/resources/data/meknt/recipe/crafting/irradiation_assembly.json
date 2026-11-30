@@ -1,0 +1,24 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "category": "misc",
+    "key": {
+        "B": {
+            "tag": "c:ingots/beryllium"
+        },
+        "U": {
+            "item": "meknt:depleted_uranium_ingot"
+        },
+        "T": {
+            "item": "meknt:basic_radioactive_tank"
+        }
+    },
+    "pattern": [
+        "BUB",
+        "BTB",
+        "BUB"
+    ],
+    "result": {
+        "count": 1,
+        "id": "meknt:irradiation_assembly"
+    }
+}

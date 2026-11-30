@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "meknt:block/ag_ore"
+      "model": "meknt:block/silver_ore"
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "parent": "meknt:block/th_ore",
+  "parent": "meknt:block/thorium_ore",
   "display": {
     "thirdperson": {
       "rotation": [

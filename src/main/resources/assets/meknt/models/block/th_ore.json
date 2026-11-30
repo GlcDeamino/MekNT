@@ -1,6 +1,6 @@
 {
     "parent": "minecraft:block/cube_all",
     "textures": {
-        "all": "meknt:block/th_ore"
+        "all": "meknt:block/thorium_ore"
     }
 }

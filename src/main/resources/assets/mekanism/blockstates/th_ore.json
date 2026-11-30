@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "meknt:block/th_ore"
+      "model": "meknt:block/thorium_ore"
     }
   }
 }
