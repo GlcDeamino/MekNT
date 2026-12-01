@@ -4,7 +4,7 @@ import org.jetbrains.annotations.NotNull;
 
 import mc.mod.meknt.tile.CVDChamber;
 import mekanism.api.recipes.cache.CachedRecipe.OperationTracker.RecipeError;
-import mekanism.client.gui.GuiMekanismTile;
+import mekanism.client.gui.GuiConfigurableTile;
 import mekanism.client.gui.element.GuiElement;
 import mekanism.client.gui.element.bar.GuiVerticalPowerBar;
 import mekanism.client.gui.element.button.GuiGasMode;
@@ -20,7 +20,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
-public class GUICVDChamber extends GuiMekanismTile<CVDChamber, MekanismTileContainer<CVDChamber>> {
+public class GUICVDChamber extends GuiConfigurableTile<CVDChamber, MekanismTileContainer<CVDChamber>> {
 
     // 两个输入化学罐 + 尾气输出罐
     private GuiElement chemIn1Gauge;

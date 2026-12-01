@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.time.Month;
 import org.jetbrains.annotations.Range;
 
-record YearlyDate(Month month, @Range(from = 1, to = 31) int day) implements KnownDate {
+public record YearlyDate(Month month, @Range(from = 1, to = 31) int day) implements KnownDate {
 
     @Override
     public boolean isToday(YearlyDate today) {

@@ -1,0 +1,19 @@
+{
+    "type": "meknt:vapor_deposition",
+    "in1": {
+        "amount": 4000,
+        "chemical": "mekanism:hydrofluoric_acid"
+    },
+    "in3": {
+        "count": 1,
+        "item": "meknt:tho2"
+    },
+    "out_solid": {
+        "count": 1,
+        "id": "meknt:thf4"
+    },
+    "out_chem": {
+        "amount": 2000,
+        "id": "mekanism:water_vapor"
+    }
+}

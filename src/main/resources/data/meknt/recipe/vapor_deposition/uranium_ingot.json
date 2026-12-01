@@ -1,0 +1,15 @@
+{
+    "type": "meknt:vapor_deposition",
+    "in1": {
+        "amount": 1000,
+        "chemical": "mekanism:oxygen"
+    },
+    "in3": {
+        "count": 1,
+        "tag": "c:ingots/uranium"
+    },
+    "out_solid": {
+        "count": 1,
+        "id": "meknt:uo2"
+    }
+}

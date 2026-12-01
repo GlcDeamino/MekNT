@@ -259,8 +259,8 @@ public class MekNTFluid {
             .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY));
 
     @SuppressWarnings("null")
-    public static final FluidReg ENRICHED_UF4 = REG.molten("enriched_uf4", 0xff88ee88, props -> props
-            .descriptionId("fluid.meknt.enriched_uf4")
+    public static final FluidReg LE_UF4 = REG.molten("le_uf4", 0xff88ee88, props -> props
+            .descriptionId("fluid.meknt.le_uf4")
             .temperature(1500)
             .density(5)
             .viscosity(0)
@@ -270,6 +270,60 @@ public class MekNTFluid {
     @SuppressWarnings("null")
     public static final FluidReg THF4 = REG.molten("thf4", 0xffcccccc, props -> props
             .descriptionId("fluid.meknt.thf4")
+            .temperature(1500)
+            .density(5)
+            .viscosity(0)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY));
+
+    @SuppressWarnings("null")
+    public static final FluidReg ME_UF4 = REG.molten("me_uf4", 0xff88ee88, props -> props
+            .descriptionId("fluid.meknt.me_uf4")
+            .temperature(1500)
+            .density(5)
+            .viscosity(0)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY));
+
+    @SuppressWarnings("null")
+    public static final FluidReg TBU_SALT = REG.molten("tbu_salt", 0xffccddcc, props -> props
+            .descriptionId("fluid.meknt.tbu_salt")
+            .temperature(1500)
+            .density(5)
+            .viscosity(0)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY));
+
+    @SuppressWarnings("null")
+    public static final FluidReg LEU_FUEL = REG.molten("leu_fuel", 0xffbbdd88, props -> props
+            .descriptionId("fluid.meknt.leu_fuel")
+            .temperature(1500)
+            .density(5)
+            .viscosity(0)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY));
+
+    @SuppressWarnings("null")
+    public static final FluidReg TBU_FUEL = REG.molten("tbu_fuel", 0xffddd8aa, props -> props
+            .descriptionId("fluid.meknt.tbu_fuel")
+            .temperature(1500)
+            .density(5)
+            .viscosity(0)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY));
+
+    @SuppressWarnings("null")
+    public static final FluidReg DEPLETED_LEU_FUEL = REG.molten("depleted_leu_fuel", 0xffbbdd88, props -> props
+            .descriptionId("fluid.meknt.depleted_leu_fuel")
+            .temperature(1500)
+            .density(5)
+            .viscosity(0)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+            .sound(net.neoforged.neoforge.common.SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY));
+
+    @SuppressWarnings("null")
+    public static final FluidReg DEPLETED_TBU_FUEL = REG.molten("depleted_tbu_fuel", 0xffddd8aa, props -> props
+            .descriptionId("fluid.meknt.depleted_tbu_fuel")
             .temperature(1500)
             .density(5)
             .viscosity(0)

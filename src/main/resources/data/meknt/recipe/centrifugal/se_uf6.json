@@ -1,0 +1,16 @@
+{
+    "type": "meknt:centrifugal",
+    "in": {
+        "amount": 10,
+        "chemical": "meknt:se_uf6"
+    },
+    "left": {
+        "amount": 1,
+        "id": "meknt:le_uf6"
+    },
+    "right": {
+        "amount": 9,
+        "id": "meknt:depleted_uf6"
+    },
+    "overload": true
+}

@@ -1,0 +1,15 @@
+{
+    "type": "meknt:mixing",
+    "in1": {
+        "fluid": "meknt:thf4",
+        "amount": 99
+    },
+    "in2": {
+        "fluid": "meknt:me_uf4",
+        "amount": 1
+    },
+    "out": {
+        "id": "meknt:tbu_salt",
+        "amount": 100
+    }
+}

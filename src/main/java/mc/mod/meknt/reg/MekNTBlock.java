@@ -40,15 +40,6 @@ import mc.mod.meknt.tile.mcf.MCFConnector;
 import mc.mod.meknt.tile.mcf.MCFPort;
 import mc.mod.meknt.tile.mcf.MCFStellartorCoil;
 import mc.mod.meknt.tile.mcf.MCFTransformerCoil;
-import mc.mod.meknt.tile.msr.MSRCasing;
-import mc.mod.meknt.tile.msr.MSRLogicAdapter;
-import mc.mod.meknt.tile.msr.MSRPort;
-import mc.mod.meknt.tile.pwr.PWRCasing;
-import mc.mod.meknt.tile.pwr.PWRLogicAdapter;
-import mc.mod.meknt.tile.pwr.PWRPort;
-import mc.mod.meknt.tile.rbmk.RBMKCasing;
-import mc.mod.meknt.tile.rbmk.RBMKLogicAdapter;
-import mc.mod.meknt.tile.rbmk.RBMKPort;
 import mekanism.api.tier.ITier;
 import mekanism.common.attachments.component.AttachedEjector;
 import mekanism.common.attachments.containers.ContainerType;
@@ -127,66 +118,6 @@ public final class MekNTBlock {
                                                         properties -> properties.mapColor(MapColor.METAL)))
                         .forItemHolder(holder -> holder.addAttachmentOnlyContainers(ContainerType.ITEM,
                                         () -> ItemSlotsBuilder.builder().addEnergy().build()));
-
-        // MSR
-        @SuppressWarnings("null")
-        public static final BlockRegistryObject<BlockBasicMultiblock<MSRCasing>, ItemBlockTooltip<BlockBasicMultiblock<MSRCasing>>> MSR_CASING = REG
-                        .registerDetails(
-                                        "msr_casing", () -> new BlockBasicMultiblock<>(MekNTBlockType.MSR_CASING,
-                                                        properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
-
-        @SuppressWarnings("null")
-        public static final BlockRegistryObject<BlockBasicMultiblock<MSRPort>, ItemBlockTooltip<BlockBasicMultiblock<MSRPort>>> MSR_PORT = REG
-                        .registerDetails(
-                                        "msr_port", () -> new BlockBasicMultiblock<>(MekNTBlockType.MSR_PORT,
-                                                        properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
-
-        @SuppressWarnings("null")
-        public static final BlockRegistryObject<BlockBasicMultiblock<MSRLogicAdapter>, ItemBlockTooltip<BlockBasicMultiblock<MSRLogicAdapter>>> MSR_LOGIC_ADAPTER = REG
-                        .registerDetails(
-                                        "msr_logic_adapter",
-                                        () -> new BlockBasicMultiblock<>(MekNTBlockType.MSR_LOGIC_ADAPTER,
-                                                        properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
-
-        // PWR
-        @SuppressWarnings("null")
-        public static final BlockRegistryObject<BlockBasicMultiblock<PWRCasing>, ItemBlockTooltip<BlockBasicMultiblock<PWRCasing>>> PWR_CASING = REG
-                        .registerDetails(
-                                        "pwr_casing", () -> new BlockBasicMultiblock<>(MekNTBlockType.PWR_CASING,
-                                                        properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
-
-        @SuppressWarnings("null")
-        public static final BlockRegistryObject<BlockBasicMultiblock<PWRPort>, ItemBlockTooltip<BlockBasicMultiblock<PWRPort>>> PWR_PORT = REG
-                        .registerDetails(
-                                        "pwr_port", () -> new BlockBasicMultiblock<>(MekNTBlockType.PWR_PORT,
-                                                        properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
-
-        @SuppressWarnings("null")
-        public static final BlockRegistryObject<BlockBasicMultiblock<PWRLogicAdapter>, ItemBlockTooltip<BlockBasicMultiblock<PWRLogicAdapter>>> PWR_LOGIC_ADAPTER = REG
-                        .registerDetails(
-                                        "pwr_logic_adapter",
-                                        () -> new BlockBasicMultiblock<>(MekNTBlockType.PWR_LOGIC_ADAPTER,
-                                                        properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
-
-        // RBMK
-        @SuppressWarnings("null")
-        public static final BlockRegistryObject<BlockBasicMultiblock<RBMKCasing>, ItemBlockTooltip<BlockBasicMultiblock<RBMKCasing>>> RBMK_CASING = REG
-                        .registerDetails(
-                                        "rbmk_casing", () -> new BlockBasicMultiblock<>(MekNTBlockType.RBMK_CASING,
-                                                        properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
-
-        @SuppressWarnings("null")
-        public static final BlockRegistryObject<BlockBasicMultiblock<RBMKPort>, ItemBlockTooltip<BlockBasicMultiblock<RBMKPort>>> RBMK_PORT = REG
-                        .registerDetails(
-                                        "rbmk_port", () -> new BlockBasicMultiblock<>(MekNTBlockType.RBMK_PORT,
-                                                        properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
-
-        @SuppressWarnings("null")
-        public static final BlockRegistryObject<BlockBasicMultiblock<RBMKLogicAdapter>, ItemBlockTooltip<BlockBasicMultiblock<RBMKLogicAdapter>>> RBMK_LOGIC_ADAPTER = REG
-                        .registerDetails(
-                                        "rbmk_logic_adapter",
-                                        () -> new BlockBasicMultiblock<>(MekNTBlockType.RBMK_LOGIC_ADAPTER,
-                                                        properties -> properties.mapColor(MapColor.COLOR_LIGHT_GRAY)));
 
         @SuppressWarnings("null")
         public static final BlockRegistryObject<BlockBasicMultiblock<ICFCasing>, ItemBlockTooltip<BlockBasicMultiblock<ICFCasing>>> ICF_CASING = REG

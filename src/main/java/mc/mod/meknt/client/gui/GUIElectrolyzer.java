@@ -4,7 +4,7 @@ import org.jetbrains.annotations.NotNull;
 
 import mc.mod.meknt.tile.Electrolyzer;
 import mekanism.api.recipes.cache.CachedRecipe.OperationTracker.RecipeError;
-import mekanism.client.gui.GuiMekanismTile;
+import mekanism.client.gui.GuiConfigurableTile;
 import mekanism.client.gui.element.GuiElement;
 import mekanism.client.gui.element.bar.GuiVerticalPowerBar;
 import mekanism.client.gui.element.button.GuiGasMode;
@@ -21,7 +21,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
-public class GUIElectrolyzer extends GuiMekanismTile<Electrolyzer, MekanismTileContainer<Electrolyzer>> {
+public class GUIElectrolyzer extends GuiConfigurableTile<Electrolyzer, MekanismTileContainer<Electrolyzer>> {
 
     private GuiElement chemicalInputGauge;
     private GuiElement fluidInputGauge;

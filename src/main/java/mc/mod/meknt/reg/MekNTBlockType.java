@@ -23,13 +23,6 @@ import mc.mod.meknt.tile.Mixer;
 import mc.mod.meknt.tile.PulseLaser;
 import mc.mod.meknt.tile.RTGTile;
 import mc.mod.meknt.tile.RadioactiveTank;
-import mc.mod.meknt.tile.msr.MSRCasing;
-import mc.mod.meknt.tile.msr.MSRLogicAdapter;
-import mc.mod.meknt.tile.msr.MSRPort;
-import mc.mod.meknt.tile.pwr.PWRCasing;
-import mc.mod.meknt.tile.pwr.PWRLogicAdapter;
-import mc.mod.meknt.tile.pwr.PWRPort;
-import mc.mod.meknt.tile.attr.AttrFissionPortMode;
 import mc.mod.meknt.tile.attr.AttrICFPortMode;
 import mc.mod.meknt.tile.attr.AttrMCFPortMode;
 import mc.mod.meknt.tile.attr.AttrHasMCFBounding;
@@ -44,9 +37,6 @@ import mc.mod.meknt.tile.mcf.MCFCore;
 import mc.mod.meknt.tile.mcf.MCFPort;
 import mc.mod.meknt.tile.mcf.MCFStellartorCoil;
 import mc.mod.meknt.tile.mcf.MCFTransformerCoil;
-import mc.mod.meknt.tile.rbmk.RBMKCasing;
-import mc.mod.meknt.tile.rbmk.RBMKLogicAdapter;
-import mc.mod.meknt.tile.rbmk.RBMKPort;
 import mekanism.api.Upgrade;
 import mekanism.api.math.MathUtils;
 import mekanism.api.text.ILangEntry;
@@ -59,7 +49,6 @@ import mekanism.common.block.attribute.AttributeTier;
 import mekanism.common.block.attribute.AttributeUpgradeSupport;
 import mekanism.common.block.attribute.AttributeUpgradeable;
 import mekanism.common.block.attribute.Attributes;
-import mekanism.common.block.attribute.Attributes.AttributeRedstoneEmitter;
 import mekanism.common.config.MekanismConfig;
 import mekanism.common.content.blocktype.BlockShapes;
 import mekanism.common.content.blocktype.BlockTypeTile;
@@ -88,87 +77,6 @@ public class MekNTBlockType {
                                 }
                         }).with(new AttributeStateFacing(BlockStateProperties.FACING, FacePlacementType.SELECTED_FACE))
                         .withCustomShape(MekNTShape.RTG).replace(Attributes.ACTIVE).build();
-
-        public static final BlockTypeTile<MSRCasing> MSR_CASING = BlockTileBuilder
-                        .createBlock(() -> MekNTTile.MSR_CASING, MekNTLang.DESC_MSR_CASING)
-                        .withGui(() -> MekNTContainer.MSR, MekNTLang.MSR)
-                        .withSound(GeneratorsSounds.FISSION_REACTOR)
-                        .externalMultiblock()
-                        .build();
-
-        public static final BlockTypeTile<MSRPort> MSR_PORT = BlockTileBuilder
-                        .createBlock(() -> MekNTTile.MSR_PORT, MekNTLang.DESC_MSR_PORT)
-                        .withGui(() -> MekNTContainer.MSR, MekNTLang.MSR)
-                        .withSound(GeneratorsSounds.FISSION_REACTOR)
-                        .externalMultiblock()
-                        .withComputerSupport("msrPort")
-                        .with(new Attribute[] { new AttrFissionPortMode() })
-                        .build();
-
-        @SuppressWarnings("null")
-        public static final BlockTypeTile<MSRLogicAdapter> MSR_LOGIC_ADAPTER = BlockTileBuilder
-                        .createBlock(() -> MekNTTile.MSR_LOGIC_ADAPTER, MekNTLang.DESC_MSR_LOGIC_ADAPTER)
-                        .withGui(() -> MekNTContainer.MSR_LOGIC_ADAPTER, MekNTLang.MSR_LOGIC_ADAPTER)
-                        .withSound(GeneratorsSounds.FISSION_REACTOR)
-                        .externalMultiblock()
-                        .withComputerSupport("msrLogicAdapter")
-                        .with(new Attribute[] { Attributes.REDSTONE })
-                        .with(new AttributeRedstoneEmitter<>(MSRLogicAdapter::getRedstoneLevel))
-                        .build();
-
-        public static final BlockTypeTile<PWRCasing> PWR_CASING = BlockTileBuilder
-                        .createBlock(() -> MekNTTile.PWR_CASING, MekNTLang.DESC_PWR_CASING)
-                        .withGui(() -> MekNTContainer.PWR, MekNTLang.PWR)
-                        .withSound(GeneratorsSounds.FISSION_REACTOR)
-                        .externalMultiblock()
-                        .build();
-
-        public static final BlockTypeTile<PWRPort> PWR_PORT = BlockTileBuilder
-                        .createBlock(() -> MekNTTile.PWR_PORT, MekNTLang.DESC_PWR_PORT)
-                        .withGui(() -> MekNTContainer.PWR, MekNTLang.PWR)
-                        .withSound(GeneratorsSounds.FISSION_REACTOR)
-                        .externalMultiblock()
-                        .withComputerSupport("pwrPort")
-                        .with(new Attribute[] { new AttrFissionPortMode() })
-                        .build();
-
-        @SuppressWarnings("null")
-        public static final BlockTypeTile<PWRLogicAdapter> PWR_LOGIC_ADAPTER = BlockTileBuilder
-                        .createBlock(() -> MekNTTile.PWR_LOGIC_ADAPTER, MekNTLang.DESC_PWR_LOGIC_ADAPTER)
-                        .withGui(() -> MekNTContainer.PWR_LOGIC_ADAPTER, MekNTLang.PWR_LOGIC_ADAPTER)
-                        .withSound(GeneratorsSounds.FISSION_REACTOR)
-                        .externalMultiblock()
-                        .withComputerSupport("pwrLogicAdapter")
-                        .with(new Attribute[] { Attributes.REDSTONE })
-                        .with(new AttributeRedstoneEmitter<>(PWRLogicAdapter::getRedstoneLevel))
-                        .build();
-
-        public static final BlockTypeTile<RBMKCasing> RBMK_CASING = BlockTileBuilder
-                        .createBlock(() -> MekNTTile.RBMK_CASING, MekNTLang.DESC_RBMK_CASING)
-                        .withGui(() -> MekNTContainer.RBMK, MekNTLang.RBMK)
-                        .withSound(GeneratorsSounds.FISSION_REACTOR)
-                        .externalMultiblock()
-                        .build();
-
-        public static final BlockTypeTile<RBMKPort> RBMK_PORT = BlockTileBuilder
-                        .createBlock(() -> MekNTTile.RBMK_PORT, MekNTLang.DESC_RBMK_PORT)
-                        .withGui(() -> MekNTContainer.RBMK, MekNTLang.RBMK)
-                        .withSound(GeneratorsSounds.FISSION_REACTOR)
-                        .externalMultiblock()
-                        .withComputerSupport("rbmkPort")
-                        .with(new Attribute[] { new AttrFissionPortMode() })
-                        .build();
-
-        @SuppressWarnings("null")
-        public static final BlockTypeTile<RBMKLogicAdapter> RBMK_LOGIC_ADAPTER = BlockTileBuilder
-                        .createBlock(() -> MekNTTile.RBMK_LOGIC_ADAPTER, MekNTLang.DESC_RBMK_LOGIC_ADAPTER)
-                        .withGui(() -> MekNTContainer.RBMK_LOGIC_ADAPTER, MekNTLang.RBMK_LOGIC_ADAPTER)
-                        .withSound(GeneratorsSounds.FISSION_REACTOR)
-                        .externalMultiblock()
-                        .withComputerSupport("rbmkLogicAdapter")
-                        .with(new Attribute[] { Attributes.REDSTONE })
-                        .with(new AttributeRedstoneEmitter<>(RBMKLogicAdapter::getRedstoneLevel))
-                        .build();
 
         public static final BlockTypeTile<ICFCasing> ICF_CASING = BlockTileBuilder
                         .createBlock(() -> MekNTTile.ICF_CASING, MekNTLang.DESC_ICF_CASING)
@@ -224,7 +132,7 @@ public class MekNTBlockType {
                         .build();
 
         public static final BlockTypeTile<MCFBounding> MCF_BOUNDING = BlockTileBuilder
-                        .createBlock(() -> MekNTTile.MCF_BOUNDING, MekNTLang.DESC_TECHNICAL_BLOCK)
+                        .createBlock(() -> MekNTTile.MCF_BOUNDING, MekNTLang.MEKNT)
                         .withGui(() -> MekNTContainer.MCF, MekNTLang.MCF)
                         .withSound(GeneratorsSounds.FUSION_REACTOR)
                         .externalMultiblock()
@@ -269,7 +177,7 @@ public class MekNTBlockType {
                         .build();
 
         public static final BlockTypeTile<PulseLaser> PULSE_LASER = BlockTileBuilder
-                        .createBlock(() -> MekNTTile.PULSE_LASER, MekNTLang.DESCRIPTION_PULSE_LASER)
+                        .createBlock(() -> MekNTTile.PULSE_LASER, MekNTLang.DESC_PULSE_LASER)
                         .withEnergyConfig(Supply.const_long(640000l))
                         .withSound(MekanismSounds.LASER)
                         .with(new Attribute[] { Attributes.ACTIVE,

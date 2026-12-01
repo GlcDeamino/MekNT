@@ -115,12 +115,10 @@ public class ICFPellet extends Item implements ICustomCreativeTabContents {
         var rmgr = ServerLifecycleHooks.getCurrentServer().getRecipeManager();
         for (var r : rmgr.getAllRecipesFor(MekNTRecipe.FUSION.type())) {
             var recipe = r.value();
-            for (int i : List.of(1, 2, 4, 8, 16, 32, 64)) {
-                ItemStack stack = getDefaultInstance();
-                IChemicalHandler gas = Capabilities.CHEMICAL.getCapability(stack);
-                gas.setChemicalInTank(0, recipe.in_chem().getStack(recipe.in_amount() * i));
-                tab.accept(stack);
-            }
+            ItemStack stack = getDefaultInstance();
+            IChemicalHandler gas = Capabilities.CHEMICAL.getCapability(stack);
+            gas.setChemicalInTank(0, recipe.in_chem().getStack(recipe.in_amount()));
+            tab.accept(stack);
         }
     }
     

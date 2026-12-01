@@ -42,10 +42,15 @@ public class MekNTItem {
 
     public static final ItemRegistryObject<Item> UO2 = REG.register("uo2");
     public static final ItemRegistryObject<Item> UF4 = REG.register("uf4");
+    public static final ItemRegistryObject<Item> THO2 = REG.register("tho2");
+    public static final ItemRegistryObject<Item> THF4 = REG.register("thf4");
 
-    public static final ItemRegistryObject<Item> ENRICHED_UF4 = REG.register("enriched_uf4");
+    public static final ItemRegistryObject<Item> SE_UF4 = REG.register("se_uf4");
+    public static final ItemRegistryObject<Item> LE_UF4 = REG.register("le_uf4");
+    public static final ItemRegistryObject<Item> ME_UF4 = REG.register("me_uf4");
     public static final ItemRegistryObject<Item> DEPLETED_UF4 = REG.register("depleted_uf4");
-    public static final ItemRegistryObject<Item> ENRICHED_UO2 = REG.register("enriched_uo2");
+    public static final ItemRegistryObject<Item> SE_UO2 = REG.register("se_uo2");
+    public static final ItemRegistryObject<Item> LE_UO2 = REG.register("le_uo2");
     public static final ItemRegistryObject<Item> DEPLETED_UO2 = REG.register("depleted_uo2");
 
     public static final ItemRegistryObject<Item> DEPLETED_URANIUM_INGOT = REG.register("depleted_uranium_ingot");

@@ -25,15 +25,6 @@ import mc.mod.meknt.tile.mcf.MCFCore;
 import mc.mod.meknt.tile.mcf.MCFPort;
 import mc.mod.meknt.tile.mcf.MCFTransformerCoil;
 import mc.mod.meknt.tile.mcf.MCFStellartorCoil;
-import mc.mod.meknt.tile.msr.MSRCasing;
-import mc.mod.meknt.tile.msr.MSRLogicAdapter;
-import mc.mod.meknt.tile.msr.MSRPort;
-import mc.mod.meknt.tile.pwr.PWRCasing;
-import mc.mod.meknt.tile.pwr.PWRLogicAdapter;
-import mc.mod.meknt.tile.pwr.PWRPort;
-import mc.mod.meknt.tile.rbmk.RBMKCasing;
-import mc.mod.meknt.tile.rbmk.RBMKLogicAdapter;
-import mc.mod.meknt.tile.rbmk.RBMKPort;
 import mekanism.common.capabilities.Capabilities;
 import mekanism.common.registration.impl.BlockRegistryObject;
 import mekanism.common.registration.impl.TileEntityTypeDeferredRegister;
@@ -46,69 +37,6 @@ public class MekNTTile {
 
       public static final TileEntityTypeRegistryObject<RTGTile> RTG = REG
                   .mekBuilder(MekNTBlock.RTG, RTGTile::new)
-                  .clientTicker(TileEntityMekanism::tickClient)
-                  .serverTicker(TileEntityMekanism::tickServer)
-                  .withSimple(Capabilities.CONFIGURABLE)
-                  .build();
-
-      public static final TileEntityTypeRegistryObject<MSRCasing> MSR_CASING = REG
-                  .mekBuilder(MekNTBlock.MSR_CASING, MSRCasing::new)
-                  .clientTicker(TileEntityMekanism::tickClient)
-                  .serverTicker(TileEntityMekanism::tickServer)
-                  .withSimple(Capabilities.CONFIGURABLE)
-                  .build();
-
-      public static final TileEntityTypeRegistryObject<MSRPort> MSR_PORT = REG
-                  .mekBuilder(MekNTBlock.MSR_PORT, MSRPort::new)
-                  .clientTicker(TileEntityMekanism::tickClient)
-                  .serverTicker(TileEntityMekanism::tickServer)
-                  .withSimple(Capabilities.CONFIGURABLE)
-                  .build();
-
-      public static final TileEntityTypeRegistryObject<MSRLogicAdapter> MSR_LOGIC_ADAPTER = REG
-                  .mekBuilder(MekNTBlock.MSR_LOGIC_ADAPTER, MSRLogicAdapter::new)
-                  .clientTicker(TileEntityMekanism::tickClient)
-                  .serverTicker(TileEntityMekanism::tickServer)
-                  .withSimple(Capabilities.CONFIGURABLE)
-                  .build();
-
-      public static final TileEntityTypeRegistryObject<PWRCasing> PWR_CASING = REG
-                  .mekBuilder(MekNTBlock.PWR_CASING, PWRCasing::new)
-                  .clientTicker(TileEntityMekanism::tickClient)
-                  .serverTicker(TileEntityMekanism::tickServer)
-                  .withSimple(Capabilities.CONFIGURABLE)
-                  .build();
-
-      public static final TileEntityTypeRegistryObject<PWRPort> PWR_PORT = REG
-                  .mekBuilder(MekNTBlock.PWR_PORT, PWRPort::new)
-                  .clientTicker(TileEntityMekanism::tickClient)
-                  .serverTicker(TileEntityMekanism::tickServer)
-                  .withSimple(Capabilities.CONFIGURABLE)
-                  .build();
-
-      public static final TileEntityTypeRegistryObject<PWRLogicAdapter> PWR_LOGIC_ADAPTER = REG
-                  .mekBuilder(MekNTBlock.PWR_LOGIC_ADAPTER, PWRLogicAdapter::new)
-                  .clientTicker(TileEntityMekanism::tickClient)
-                  .serverTicker(TileEntityMekanism::tickServer)
-                  .withSimple(Capabilities.CONFIGURABLE)
-                  .build();
-
-      public static final TileEntityTypeRegistryObject<RBMKCasing> RBMK_CASING = REG
-                  .mekBuilder(MekNTBlock.RBMK_CASING, RBMKCasing::new)
-                  .clientTicker(TileEntityMekanism::tickClient)
-                  .serverTicker(TileEntityMekanism::tickServer)
-                  .withSimple(Capabilities.CONFIGURABLE)
-                  .build();
-
-      public static final TileEntityTypeRegistryObject<RBMKPort> RBMK_PORT = REG
-                  .mekBuilder(MekNTBlock.RBMK_PORT, RBMKPort::new)
-                  .clientTicker(TileEntityMekanism::tickClient)
-                  .serverTicker(TileEntityMekanism::tickServer)
-                  .withSimple(Capabilities.CONFIGURABLE)
-                  .build();
-
-      public static final TileEntityTypeRegistryObject<RBMKLogicAdapter> RBMK_LOGIC_ADAPTER = REG
-                  .mekBuilder(MekNTBlock.RBMK_LOGIC_ADAPTER, RBMKLogicAdapter::new)
                   .clientTicker(TileEntityMekanism::tickClient)
                   .serverTicker(TileEntityMekanism::tickServer)
                   .withSimple(Capabilities.CONFIGURABLE)

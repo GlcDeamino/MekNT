@@ -1,0 +1,19 @@
+{
+  "type": "meknt:vapor_deposition",
+  "in1": {
+    "chemical": "meknt:me_uf6",
+    "amount": 1000
+  },
+  "in2": {
+    "chemical": "mekanism:hydrogen",
+    "amount": 1000
+  },
+  "out_solid": {
+    "id": "meknt:me_uf4",
+    "count": 1
+  },
+  "out_chem": {
+    "id": "mekanism:hydrofluoric_acid",
+    "amount": 2000
+  }
+}

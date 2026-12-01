@@ -27,7 +27,10 @@ public class MekNTChem {
     public static final DeferredChemical<Chemical> HE = REG.register(MekNTChemType.HE);
     public static final DeferredChemical<Chemical> DEPLETED_URANIUM = REG.register(MekNTChemType.DEPLETED_URANIUM);
 
-    public static final DeferredChemical<Chemical> ENRICHED_UF6 = REG.register(MekNTChemType.ENRICHED_UF6);
+    public static final DeferredChemical<Chemical> SE_UF6 = REG.register(MekNTChemType.SE_UF6);
+    public static final DeferredChemical<Chemical> LE_UF6 = REG.register(MekNTChemType.LE_UF6);
+    public static final DeferredChemical<Chemical> ME_UF6 = REG.register(MekNTChemType.ME_UF6);
+    public static final DeferredChemical<Chemical> HE_UF6 = REG.register(MekNTChemType.HE_UF6);
     public static final DeferredChemical<Chemical> DEPLETED_UF6 = REG.register(MekNTChemType.DEPLETED_UF6);
 
     public static final DeferredChemical<Chemical> NA2BEF4_NA3ALF6_SOLUTION = REG.register(MekNTChemType.NA2BEF4_NA3ALF6_SOLUTION);

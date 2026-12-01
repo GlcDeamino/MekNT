@@ -1,0 +1,15 @@
+{
+    "type": "meknt:mixing",
+    "in1": {
+        "fluid": "meknt:flibe",
+        "amount": 1
+    },
+    "in2": {
+        "fluid": "meknt:tbu_salt",
+        "amount": 1
+    },
+    "out": {
+        "id": "meknt:tbu_fuel",
+        "amount": 1
+    }
+}

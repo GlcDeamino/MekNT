@@ -8,6 +8,6 @@ package mc.mod.meknt;
 
 
 public class MekNTCompInfo {
-    public static final String VERSION = "2026.11.0-dev";
+    public static final String VERSION = "2026.12.0-dev";
     public static final boolean INDEV = true;
 }

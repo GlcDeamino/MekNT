@@ -1,6 +1,5 @@
 package mc.mod.meknt.holiday;
 
-interface KnownDate {
-
+public interface KnownDate {
     boolean isToday(YearlyDate today);
 }

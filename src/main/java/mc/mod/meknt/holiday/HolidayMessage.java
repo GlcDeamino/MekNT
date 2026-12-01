@@ -3,7 +3,7 @@ package mc.mod.meknt.holiday;
 import java.util.Arrays;
 import net.minecraft.network.chat.Component;
 
-record HolidayMessage(Component themedLines, Component... lines) {
+public record HolidayMessage(Component themedLines, Component... lines) {
 
     @Override
     public boolean equals(Object o) {

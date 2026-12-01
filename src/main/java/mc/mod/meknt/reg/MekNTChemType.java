@@ -16,7 +16,10 @@ public enum MekNTChemType implements IChemicalConstant {
     N2("n2", 0xff88ee88, 0, 300f, 1250.6f),
     NH3("nh3", 0xffeeee88, 0, 300f, 771f),
 
-    ENRICHED_UF6("enriched_uf6", 0xFFB8D890, 15, 300f, 5090f),
+    SE_UF6("se_uf6", 0xFF88A870, 15, 300f, 5090f),
+    LE_UF6("le_uf6", 0xFFB8D890, 15, 300f, 5090f),
+    ME_UF6("me_uf6", 0xFFC8E8A0, 15, 300f, 5090f),
+    HE_UF6("he_uf6", 0xFFD8F8B0, 15, 300f, 5090f),
     DEPLETED_UF6("depleted_uf6", 0xFF556B44, 15, 300f, 5090f),
 
     NA2BEF4_NA3ALF6_SOLUTION("na2bef4_na3alf6_solution", 0xff00ff30, 0, 300f, 2000f),
