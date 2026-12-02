@@ -37,6 +37,5 @@ public class InFluidTank<I extends FluidRecipeInput, R extends MekanismRecipe<I>
             l
         );
     }
-
     
 }

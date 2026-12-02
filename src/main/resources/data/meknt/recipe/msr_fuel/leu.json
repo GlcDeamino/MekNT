@@ -1,0 +1,11 @@
+{
+    "type": "meknt:mixing",
+    "in": {
+        "fluid": "meknt:leu_fuel",
+        "amount": 1
+    },
+    "out": {
+        "id": "meknt:depleted_leu_fuel",
+        "amount": 1
+    }
+}

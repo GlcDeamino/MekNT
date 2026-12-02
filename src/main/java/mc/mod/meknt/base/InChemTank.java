@@ -40,5 +40,4 @@ public class InChemTank<I extends ChemicalRecipeInput, R extends MekanismRecipe<
         );
     }
 
-    
 }

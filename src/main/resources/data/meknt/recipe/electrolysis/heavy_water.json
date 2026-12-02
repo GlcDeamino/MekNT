@@ -1,8 +1,11 @@
 {
     "type": "meknt:electrolysis",
-    "input_fluid": {
-        "amount": 2,
-        "tag": "c:heavy_water"
+    "input": {
+        "type": "fluid",
+        "fluid": {
+            "amount": 2,
+            "tag": "c:heavy_water"
+        }
     },
     "left": {
         "amount": 2,

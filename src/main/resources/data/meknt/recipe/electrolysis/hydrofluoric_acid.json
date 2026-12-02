@@ -1,8 +1,11 @@
 {
     "type": "meknt:electrolysis",
-    "input_chemical": {
-        "amount": 2,
-        "chemical": "mekanism:hydrofluoric_acid"
+    "input": {
+        "type": "chemical",
+        "chemical": {
+            "amount": 2,
+            "chemical": "mekanism:hydrofluoric_acid"
+        }
     },
     "left": {
         "amount": 1,

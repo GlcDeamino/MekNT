@@ -1,8 +1,11 @@
 {
     "type": "meknt:electrolysis",
-    "input_fluid": {
-        "amount": 2,
-        "tag": "c:brine"
+    "input": {
+        "type": "fluid",
+        "fluid": {
+            "amount": 2,
+            "tag": "c:brine"
+        }
     },
     "left": {
         "amount": 1,

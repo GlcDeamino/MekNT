@@ -1,5 +1,6 @@
 package mc.mod.meknt.util;
 
+import mc.mod.meknt.base.MergedStackIngredient;
 import mekanism.api.chemical.ChemicalStack;
 import mekanism.api.recipes.ingredients.ChemicalStackIngredient;
 import mekanism.api.recipes.ingredients.FluidStackIngredient;
@@ -21,6 +22,10 @@ public class util {
 
     public static ChemicalStackIngredient copy(ChemicalStackIngredient i) {
         return new ChemicalStackIngredient(i.ingredient(), i.amount());
+    }
+
+    public static MergedStackIngredient copy(MergedStackIngredient i) {
+        return MergedStackIngredient.of(i);
     }
 
     public static ChemicalStack copy(ChemicalStack s) {

@@ -18,12 +18,11 @@ public class ElectrolysisEMIRecipe extends MekanismEmiRecipe<Electrolysis> {
 
     public ElectrolysisEMIRecipe(Electrolysis recipe, ElectrolysisCategory category, ResourceLocation id) {
         super(category, id, recipe, -3, -12, 170, 64);
-        // 只有非空才注册输入！
-        if (recipe.in_chem() != null) {
-            addInputDefinition(recipe.in_chem());
+        if (recipe.in().isChemical()) {
+            addInputDefinition(recipe.in().chemical());
         }
-        if (recipe.in_fluid() != null) {
-            addInputDefinition(recipe.in_fluid());
+        if (recipe.in().isFluid()) {
+            addInputDefinition(recipe.in().fluid());
         }
         addChemicalOutputDefinition(List.of(recipe.left()));
         addChemicalOutputDefinition(List.of(recipe.right()));
@@ -37,28 +36,26 @@ public class ElectrolysisEMIRecipe extends MekanismEmiRecipe<Electrolysis> {
         Electrolysis r = recipe;
 
         // ===== 输入（和GUI一样，坐标5,10）二选一渲染 =====
-        if (r.in_chem() != null) {
+        if (r.in().isChemical()) {
             var inChemGauge = GuiChemicalGauge.getDummy(GaugeType.SMALL.with(DataType.INPUT), this, 5, 15);
             initTank(widgetHolder, inChemGauge, input(0)).recipeContext(this);
-        } else if (r.in_fluid() != null) {
+        } else if (r.in().isFluid()) {
             var inFluidGauge = GuiFluidGauge.getDummy(GaugeType.SMALL.with(DataType.INPUT), this, 5, 15);
             initTank(widgetHolder, inFluidGauge, input(0)).recipeContext(this);
         }
 
         // 左化学输出 58,18
-        GaugeType leftType = GaugeType.SMALL.with(DataType.OUTPUT);
+        GaugeType leftType = GaugeType.SMALL.with(DataType.OUTPUT_1);
         initTank(widgetHolder, GuiChemicalGauge.getDummy(leftType, this, 58, 18), output(0)).recipeContext(this);
 
-        // 右化学输出 100,18
-        GaugeType rightType = GaugeType.SMALL.with(DataType.OUTPUT);
+        GaugeType rightType = GaugeType.SMALL.with(DataType.OUTPUT_2);
         initTank(widgetHolder, GuiChemicalGauge.getDummy(rightType, this, 100, 18), output(1)).recipeContext(this);
 
         if (r.extra() != null) {
-            GaugeType extraType = GaugeType.SMALL.with(DataType.OUTPUT);
+            GaugeType extraType = GaugeType.SMALL.with(DataType.EXTRA);
             initTank(widgetHolder, GuiChemicalGauge.getDummy(extraType, this, 5, 45), output(2)).recipeContext(this);
         } else {
             GaugeType extraType = GaugeType.SMALL.with(DataType.EXTRA);
-        // 可选流体输出：5,45，配方有out_fluid才画DataType.OUTPUT);
             initTank(widgetHolder, GuiChemicalGauge.getDummy(extraType, this, 5, 45), EmiIngredient.of(Ingredient.EMPTY));
         }
 

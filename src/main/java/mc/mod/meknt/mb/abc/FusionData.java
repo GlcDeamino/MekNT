@@ -140,29 +140,17 @@ public abstract class FusionData<Casing extends FusionCasing<?>, PortMode> exten
         }
     }
 
-    // ===================================================================
-    //  [堆型] 堆型注入入口：成型校验成功后由对应的 XXXVali 调用。
-    //  不同堆型的 Vali 各用自己的校验逻辑产出 FusionFormSpec，这里只负责接收。
-    // ===================================================================
-
-    /**
-     * [堆型] 由对应堆型的 XXXVali 在成型成功后调用，注入该尺寸能维持的温度上限与容量。
-     * 注意：注入容量后，已存在的罐/容器会按新容量自动收敛（setStackSize 到容量上限），
-     *       因此不必担心成型后超容。
-     */
     public void applyForm(@NotNull FusionFormSpec form) {
         this.formMaxPlasmaTemp = form.maxPlasmaTemp();
         this.formFuelCapacity = form.fuelCapacity();
 
         clampCachesToForm();
-        // 堆型上限可能低于当前等离子温度（例如拆小重建），回压一次。
         if (formMaxPlasmaTemp > 0 && plasmaTemperature > formMaxPlasmaTemp) {
             setPlasmaTemp(formMaxPlasmaTemp);
         }
         markDirty();
     }
 
-    /** 成型/改容后把各缓存收敛到新的容量上限。 */
     private void clampCachesToForm() {
         for (IChemicalTank t : chemicalTanks) {
             if (t.getStack().getAmount() > t.getCapacity()) {
@@ -279,33 +267,7 @@ public abstract class FusionData<Casing extends FusionCasing<?>, PortMode> exten
 
     protected abstract void kill(Level world);
 
-    protected abstract long burnFuel(); /* {
-        var r = recipe();
-        if (r == null) return 0;
-        long rate = getBurnRate();
-        long in_p = r.in_amount();
-        long out_p = r.out_amount();
-        long in_remain = inTank.getStored();
-        long out_needed = outTank.getNeeded();
-        long op = 0;
-        for (op = 0; op < rate; ++op) {
-            long in_curr = in_p * op;
-            long out_curr = out_p * op;
-            if (in_curr >= in_remain)
-            if (out_curr <= out_needed)
-            continue;
-            break;
-        }
-
-        if (op == 0) return 0;
-
-        inTank.extract(in_p * op, Action.EXECUTE, AutomationType.INTERNAL);
-        outTank.insert(r.out.copyWithAmount(out_p * op), Action.EXECUTE, AutomationType.INTERNAL);
-
-        heatCapacitor.handleHeat(r.energy_per_op * op);
-
-        return op;
-    } */
+    protected abstract long burnFuel();
 
     private void transferHeat() {
         HeatTransfer heatTransfer = simulate();

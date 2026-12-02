@@ -7,6 +7,7 @@ import javax.annotation.Nullable;
 
 import mc.mod.meknt.base.InChemTank;
 import mc.mod.meknt.base.InFluidTank;
+import mc.mod.meknt.base.MergedStack;
 import mc.mod.meknt.base.OutChemTank;
 import mc.mod.meknt.base.Supply;
 import mc.mod.meknt.recipe.type.Electrolysis;
@@ -131,7 +132,7 @@ public class Electrolyzer extends Processor<Electrolyzer> {
     public IChemicalTankHolder getInitialChemicalTanks(IContentsListener l) {
         ChemicalTankHelper b = ChemicalTankHelper.forSideWithConfig(this);
         b.addTank(inChem = new InChemTank<>(Supply.const_long(2400L), l, MekNTRecipe.ELECTROLYSIS.type(),
-                r -> r.in_chem()));
+                r -> r.in().chemical()));
         b.addTank(left = new OutChemTank(Supply.const_long(2400L), l));
         b.addTank(right = new OutChemTank(Supply.const_long(2400L), l));
         b.addTank(extra = new OutChemTank(Supply.const_long(2400l), l));
@@ -143,7 +144,7 @@ public class Electrolyzer extends Processor<Electrolyzer> {
     public IFluidTankHolder getInitialFluidTanks(IContentsListener l) {
         FluidTankHelper b = FluidTankHelper.forSideWithConfig(this);
         b.addTank(inFluid = new InFluidTank<>(Supply.const_int(2400), l, MekNTRecipe.ELECTROLYSIS.type(),
-                r -> r.in_fluid()));
+                r -> r.in().fluid()));
         return b.build();
     }
 
@@ -175,22 +176,10 @@ public class Electrolyzer extends Processor<Electrolyzer> {
 
         for (var r : level.getRecipeManager().getAllRecipesFor(MekNTRecipe.ELECTROLYSIS.type())) {
             var recipe = r.value();
-            if (!recipe.validInput())
-                continue;
 
-            // 化学输入匹配
-            if (recipe.in_chem() != null) {
-                var req = recipe.in_chem();
-                if (req.test(chemStack)) {
-                    return recipe;
-                }
-            }
-            // 流体输入匹配
-            if (recipe.in_fluid() != null) {
-                var req = recipe.in_fluid();
-                if (req.test(fluidStack)) {
-                    return recipe;
-                }
+            var req = recipe.in();
+            if (req.test(MergedStack.of(chemStack)) || req.test(MergedStack.of(fluidStack))) {
+                return recipe;
             }
         }
         return null;
@@ -207,11 +196,8 @@ public class Electrolyzer extends Processor<Electrolyzer> {
         if (getEnergyContainer().getEnergy() < r.energy)
             return false;
 
-        if (r.in_chem() != null) {
-            if (r.in_chem_amount() > inChem.getStored())
-                return false;
-        } else if (r.in_fluid() != null) {
-            if (r.in_fluid_amount() > inFluid.getFluidAmount())
+        if (r.in() != null) {
+            if ((r.in_amount() > inChem.getStored() && r.in().isChemical()) && (r.in_amount() > inFluid.getFluidAmount() && r.in().isFluid()))
                 return false;
         }
 
@@ -240,10 +226,10 @@ public class Electrolyzer extends Processor<Electrolyzer> {
         if (!canFunction())
             return false;
 
-        if (recipe.in_chem() != null) {
-            inChem.extract(recipe.in_chem_amount(), Action.EXECUTE, AutomationType.INTERNAL);
-        } else if (recipe.in_fluid() != null) {
-            inFluid.extract(recipe.in_fluid_amount(), Action.EXECUTE, AutomationType.INTERNAL);
+        if (recipe.in().isChemical()) {
+            inChem.extract(recipe.in_amount(), Action.EXECUTE, AutomationType.INTERNAL);
+        } else if (recipe.in().isFluid()) {
+            inFluid.extract((int) recipe.in_amount(), Action.EXECUTE, AutomationType.INTERNAL);
         }
 
         if (recipe.left() != null) {

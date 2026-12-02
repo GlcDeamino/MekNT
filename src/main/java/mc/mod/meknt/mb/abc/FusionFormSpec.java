@@ -4,8 +4,8 @@ import mekanism.generators.common.config.MekanismGeneratorsConfig;
 
 
 public record FusionFormSpec(
-        double maxPlasmaTemp,   // 该尺寸能维持的等离子温度上限（<=0 视为"尚未设置/不设上限"）
-        long   fuelCapacity    // 燃料/产物罐容量
+        double maxPlasmaTemp,
+        long   fuelCapacity
 ) {
     public static FusionFormSpec scaled(double maxPlasmaTemp, double sizeFactor) {
         long fuel   = (long) (MekanismGeneratorsConfig.generators.fusionFuelCapacity.get()   * sizeFactor);

@@ -50,7 +50,6 @@ public class GUIElectrolyzer extends GuiConfigurableTile<Electrolyzer, MekanismT
         addRenderableWidget(new GuiChemicalGauge(() -> tile.right, () -> tile.getChemicalTanks(null), GaugeType.SMALL, this, 100, 18)
                 .warning(WarningType.NO_SPACE_IN_OUTPUT, tile.getWarningCheck(TileEntityElectrolyticSeparator.NOT_ENOUGH_SPACE_RIGHT_OUTPUT_ERROR)));
 
-        // 流体输出
         addRenderableWidget(new GuiChemicalGauge(() -> tile.extra, () -> tile.getChemicalTanks(null), GaugeType.SMALL, this, 5, 40)
                 .warning(WarningType.NO_SPACE_IN_OUTPUT, tile.getWarningCheck(RecipeError.NOT_ENOUGH_OUTPUT_SPACE)));
 
@@ -72,7 +71,7 @@ public class GUIElectrolyzer extends GuiConfigurableTile<Electrolyzer, MekanismT
 @Override
     protected void drawForegroundText(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY) {
         // 互斥渲染：判断当前配方是不是流体输入
-        boolean isFluidRecipe = tile.getRecipe() != null && tile.getRecipe().in_fluid() != null;
+        boolean isFluidRecipe = tile.getRecipe() != null && tile.getRecipe().in().isFluid();
         chemicalInputGauge.visible = !isFluidRecipe;
         fluidInputGauge.visible = isFluidRecipe;
 

@@ -1,8 +1,11 @@
 {
     "type": "meknt:electrolysis",
-    "input_fluid": {
-        "amount": 1,
-        "fluid": "minecraft:water"
+    "input": {
+        "type": "fluid",
+        "fluid": {
+            "amount": 1,
+            "fluid": "minecraft:water"
+        }
     },
     "left": {
         "amount": 2,

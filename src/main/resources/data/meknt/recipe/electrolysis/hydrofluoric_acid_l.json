@@ -1,8 +1,11 @@
 {
     "type": "meknt:electrolysis",
-    "input_fluid": {
-        "amount": 2,
-        "tag": "c:hydrofluoric_acid"
+    "input": {
+        "type": "fluid",
+        "fluid": {
+            "amount": 2,
+            "tag": "c:hydrofluoric_acid"
+        }
     },
     "left": {
         "amount": 1,
