@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "type=fuel": { "model": "meknt:block/pressure_pipe_port_fuel" },
+    "type=coolant": { "model": "meknt:block/pressure_pipe_port_coolant" },
+    "type=irradiation": { "model": "meknt:block/pressure_pipe_port_irradiation" }
+  }
+}

@@ -9,9 +9,11 @@ import mc.mod.meknt.tile.CombustionChamber;
 import mc.mod.meknt.tile.Compressor;
 import mc.mod.meknt.tile.Electrolyzer;
 import mc.mod.meknt.tile.IrradiationAssembly;
+import mc.mod.meknt.tile.CoolantAssembly;
 import mc.mod.meknt.tile.Melter;
 import mc.mod.meknt.tile.Mixer;
 import mc.mod.meknt.tile.PulseLaser;
+import mc.mod.meknt.tile.PressurePipePort;
 import mc.mod.meknt.tile.RTGTile;
 import mc.mod.meknt.tile.RadioactiveTank;
 import mc.mod.meknt.tile.icf.ICFCasing;
@@ -178,6 +180,16 @@ public class MekNTTile {
 
       public static final TileEntityTypeRegistryObject<IrradiationAssembly> IRRADIATION_ASSEMBLY = REG
                   .mekBuilder(MekNTBlock.IRRADIATION_ASSEMBLY, IrradiationAssembly::new)
+                  .serverTicker(TileEntityMekanism::tickServer)
+                  .build();
+
+      public static final TileEntityTypeRegistryObject<CoolantAssembly> COOLANT_ASSEMBLY = REG
+               .mekBuilder(MekNTBlock.COOLANT_ASSEMBLY, CoolantAssembly::new)
+               .serverTicker(TileEntityMekanism::tickServer)
+               .build();
+
+      public static final TileEntityTypeRegistryObject<PressurePipePort> PRESSURE_PIPE_PORT = REG
+                  .mekBuilder(MekNTBlock.PRESSURE_PIPE_PORT, PressurePipePort::new)
                   .serverTicker(TileEntityMekanism::tickServer)
                   .build();
 

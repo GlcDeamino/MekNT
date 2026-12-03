@@ -11,9 +11,9 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
-public class MSRHeatExchange extends MekanismRecipe<SingleMergedRecipeInput> {
+public class HeatExchange extends MekanismRecipe<SingleMergedRecipeInput> {
 
-    public static final RecipeType<MSRHeatExchange> TYPE = RecipeType.simple(MekNT.res("msr_heat_exchange"));
+    public static final RecipeType<HeatExchange> TYPE = RecipeType.simple(MekNT.res("msr_heat_exchange"));
 
     private final MergedStackIngredient m_in;
     private final ChemicalStack m_out;
@@ -34,7 +34,7 @@ public class MSRHeatExchange extends MekanismRecipe<SingleMergedRecipeInput> {
         return out().getAmount();
     }
 
-    public MSRHeatExchange(MergedStackIngredient in, ChemicalStack out) {
+    public HeatExchange(MergedStackIngredient in, ChemicalStack out) {
         m_in = in;
         m_out = out;
     }

@@ -1,0 +1,6 @@
+{
+    "parent": "minecraft:block/cube_all",
+    "textures": {
+        "all": "meknt:block/pressure_pipe_port"
+    }
+}

@@ -26,9 +26,11 @@ import mc.mod.meknt.tile.CombustionChamber;
 import mc.mod.meknt.tile.Compressor;
 import mc.mod.meknt.tile.Electrolyzer;
 import mc.mod.meknt.tile.IrradiationAssembly;
+import mc.mod.meknt.tile.CoolantAssembly;
 import mc.mod.meknt.tile.Melter;
 import mc.mod.meknt.tile.Mixer;
 import mc.mod.meknt.tile.PulseLaser;
+import mc.mod.meknt.tile.PressurePipePort;
 import mc.mod.meknt.tile.RTGTile;
 import mc.mod.meknt.tile.RadioactiveTank;
 import mc.mod.meknt.tile.icf.ICFCasing;
@@ -366,6 +368,18 @@ public final class MekNTBlock {
         public static final BlockRegistryObject<BlockTileModel<IrradiationAssembly, BlockTypeTile<IrradiationAssembly>>, ItemBlockTooltip<BlockTileModel<IrradiationAssembly, BlockTypeTile<IrradiationAssembly>>>> IRRADIATION_ASSEMBLY = REG
                         .registerDetails("irradiation_assembly", () -> new BlockTileModel<>(
                                         MekNTBlockType.IRRADIATION_ASSEMBLY,
+                                        (properties) -> properties.mapColor(MapColor.METAL).noOcclusion()));
+
+        @SuppressWarnings("null")
+        public static final BlockRegistryObject<BlockTileModel<CoolantAssembly, BlockTypeTile<CoolantAssembly>>, ItemBlockTooltip<BlockTileModel<CoolantAssembly, BlockTypeTile<CoolantAssembly>>>> COOLANT_ASSEMBLY = REG
+                        .registerDetails("coolant_assembly", () -> new BlockTileModel<>(
+                                        MekNTBlockType.COOLANT_ASSEMBLY,
+                                        (properties) -> properties.mapColor(MapColor.METAL).noOcclusion()));
+
+        @SuppressWarnings("null")
+        public static final BlockRegistryObject<BlockTileModel<PressurePipePort, BlockTypeTile<PressurePipePort>>, ItemBlockTooltip<BlockTileModel<PressurePipePort, BlockTypeTile<PressurePipePort>>>> PRESSURE_PIPE_PORT = REG
+                        .registerDetails("pressure_pipe_port", () -> new BlockTileModel<>(
+                                        MekNTBlockType.PRESSURE_PIPE_PORT,
                                         (properties) -> properties.mapColor(MapColor.METAL).noOcclusion()));
 
         public static final BlockRegistryObject<DiepiLeadBlock, ItemBlockTooltip<DiepiLeadBlock>> DEPLETED_URANIUM_BLOCK = REG

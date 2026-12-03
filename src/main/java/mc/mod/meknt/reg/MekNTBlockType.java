@@ -18,13 +18,16 @@ import mc.mod.meknt.tile.CombustionChamber;
 import mc.mod.meknt.tile.Compressor;
 import mc.mod.meknt.tile.Electrolyzer;
 import mc.mod.meknt.tile.IrradiationAssembly;
+import mc.mod.meknt.tile.CoolantAssembly;
 import mc.mod.meknt.tile.Melter;
 import mc.mod.meknt.tile.Mixer;
 import mc.mod.meknt.tile.PulseLaser;
+import mc.mod.meknt.tile.PressurePipePort;
 import mc.mod.meknt.tile.RTGTile;
 import mc.mod.meknt.tile.RadioactiveTank;
 import mc.mod.meknt.tile.attr.AttrICFPortMode;
 import mc.mod.meknt.tile.attr.AttrMCFPortMode;
+import mc.mod.meknt.tile.attr.AttrPressurePipePortType;
 import mc.mod.meknt.tile.attr.AttrHasMCFBounding;
 import mc.mod.meknt.tile.icf.ICFCasing;
 import mc.mod.meknt.tile.icf.ICFCtrl;
@@ -284,6 +287,19 @@ public class MekNTBlockType {
                         .createBlock(() -> MekNTTile.IRRADIATION_ASSEMBLY, MekNTLang.DESC_IRRADIATION_ASSEMBLY)
                         .internalMultiblock()
                         .withCustomShape(MekNTShape.BLOCK)
+                        .build();
+
+        public static final BlockTypeTile<CoolantAssembly> COOLANT_ASSEMBLY = BlockTileBuilder
+                        .createBlock(() -> MekNTTile.COOLANT_ASSEMBLY, MekNTLang.DESC_COOLANT_ASSEMBLY)
+                        .internalMultiblock()
+                        .withCustomShape(MekNTShape.BLOCK)
+                        .build();
+
+        public static final BlockTypeTile<PressurePipePort> PRESSURE_PIPE_PORT = BlockTileBuilder
+                        .createBlock(() -> MekNTTile.PRESSURE_PIPE_PORT, MekNTLang.DESC_PRESSURE_PIPE_PORT)
+                        .internalMultiblock()
+                        .withCustomShape(MekNTShape.BLOCK)
+                        .with(new Attribute[] { new AttrPressurePipePortType() })
                         .build();
 
         public static final Machine<RadioactiveTank> BASIC_RADIOACTIVE_TANK = createRadioactiveTank(

@@ -1,5 +1,5 @@
 {
-    "type": "meknt:mixing",
+    "type": "meknt:msr_fuel",
     "in": {
         "fluid": "meknt:leu_fuel",
         "amount": 1

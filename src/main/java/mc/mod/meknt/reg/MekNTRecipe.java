@@ -10,7 +10,7 @@ import mc.mod.meknt.recipe.ser.CompressSer;
 import mc.mod.meknt.recipe.ser.ElectrolysisSer;
 import mc.mod.meknt.recipe.ser.FusionSer;
 import mc.mod.meknt.recipe.ser.MSRFuelSer;
-import mc.mod.meknt.recipe.ser.MSRHeatExchangeSer;
+import mc.mod.meknt.recipe.ser.HeatExchangeSer;
 import mc.mod.meknt.recipe.ser.MeltingSer;
 import mc.mod.meknt.recipe.ser.MixingSer;
 import mc.mod.meknt.recipe.ser.NucXformSer;
@@ -22,7 +22,7 @@ import mc.mod.meknt.recipe.type.Compress;
 import mc.mod.meknt.recipe.type.Electrolysis;
 import mc.mod.meknt.recipe.type.Fusion;
 import mc.mod.meknt.recipe.type.MSRFuel;
-import mc.mod.meknt.recipe.type.MSRHeatExchange;
+import mc.mod.meknt.recipe.type.HeatExchange;
 import mc.mod.meknt.recipe.type.Melting;
 import mc.mod.meknt.recipe.type.Mixing;
 import mc.mod.meknt.recipe.type.NucXform;
@@ -93,5 +93,5 @@ public class MekNTRecipe {
     public static final RecipeHolder<Melting, MeltingSer> MELTING = REG.reg("melting", () -> Melting.TYPE, () -> MeltingSer.SER);
     public static final RecipeHolder<Mixing, MixingSer> MIXING = REG.reg("mixing", () -> Mixing.TYPE, () -> MixingSer.SER);
     public static final RecipeHolder<MSRFuel, MSRFuelSer> MSR_FUEL = REG.reg("msr_fuel", () -> MSRFuel.TYPE, () -> MSRFuelSer.SER);
-    public static final RecipeHolder<MSRHeatExchange, MSRHeatExchangeSer> MSR_HEAT_EXCHANGE = REG.reg("msr_heat_exchange", () -> MSRHeatExchange.TYPE, () -> MSRHeatExchangeSer.SER);
+    public static final RecipeHolder<HeatExchange, HeatExchangeSer> HEAT_EXCHANGE = REG.reg("heat_exchange", () -> HeatExchange.TYPE, () -> HeatExchangeSer.SER);
 }

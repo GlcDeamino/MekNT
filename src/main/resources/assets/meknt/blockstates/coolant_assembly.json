@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "meknt:block/coolant_assembly"
+    }
+  }
+}

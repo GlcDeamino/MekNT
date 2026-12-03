@@ -1,0 +1,11 @@
+{
+    "type": "meknt:msr_fuel",
+    "in": {
+        "fluid": "meknt:tbu_fuel",
+        "amount": 1
+    },
+    "out": {
+        "id": "meknt:depleted_tbu_fuel",
+        "amount": 1
+    }
+}
