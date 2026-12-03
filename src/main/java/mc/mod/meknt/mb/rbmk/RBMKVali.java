@@ -13,9 +13,11 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 
 public class RBMKVali implements IStructureValidator<RBMKData> {
 
+    public VoxelCuboid cuboid;
+
     @Override
     public IShape getShape() {
-        return new VoxelCuboid(0, 0, 0);
+        return this.cuboid;
     }
 
     @Override
